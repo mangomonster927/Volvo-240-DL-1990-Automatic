@@ -1709,19 +1709,22 @@
    ],
    "internal": [
     {
-     "type": "load",
+     "type": "coil",
      "id": "osc",
      "a": "49",
      "b": "31",
-     "ohms": 800
+     "ohms": 800,
+     "pull_in_v": 6
     },
     {
-     "type": "switch",
+     "type": "contact",
      "id": "pulse",
      "a": "49",
      "b": "49a",
+     "coil": "osc",
      "ohms": 0.05,
      "blink": true,
+     "fast_below": 2.5,
      "label": "Pulse"
     }
    ],
@@ -1736,7 +1739,7 @@
     },
     {
      "id": "gnd",
-     "label": "Flasher ground open",
+     "label": "Flasher ground open (no flashing at all)",
      "effect": {
       "element": "osc",
       "open": true

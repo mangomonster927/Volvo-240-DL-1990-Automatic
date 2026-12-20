@@ -98,14 +98,14 @@ P('M7', 'load', 'Starter motor with solenoid', 'Starter', 'Lower right of the en
   notes='Owner fitted a remanufactured Bosch SR437X (0 986 013 607). Wiring matches the factory starter.', sources=['H-12-29', 'B-390-50', 'OWNER', 'C-CHG'], w=110)
 
 P('INH24', 'switch', 'Start inhibitor and reverse-light switch (automatic)', 'Start inhibitor', 'At the gear selector, under the shift lever cover', (232, 4, 42),
-  [('in', 'a', 'From bridge connector (1.5 BL)', 'L'), ('out', 'b', 'Back to the bridge connector (1.5 BL)', 'R'),
+  [('in', 'a', 'Start signal in (1.5 P)', 'L'), ('out', 'b', 'Back to the bridge connector and starter (1.5 BL-Y)', 'R'),
    ('rin', 'R in', 'Reverse-light feed from fuse 5 (1.5 BL)', 'L'), ('rout', 'R out', 'To the reverse lights (1.0 SB)', 'R')], vnum='24',
   internal=[{'type': 'switch', 'id': 'pn', 'a': 'in', 'b': 'out', 'ohms': 0.02, 'when': {'gear': ['P', 'N']}, 'label': 'P/N'},
             {'type': 'switch', 'id': 'rev', 'a': 'rin', 'b': 'rout', 'ohms': 0.02, 'when': {'gear': ['R']}, 'label': 'R'}],
   faults=[{'id': 'misadj', 'label': 'Out of adjustment (no crank in P, sometimes works in N)', 'effect': {'element': 'pn', 'open': True}},
           {'id': 'revdead', 'label': 'Reverse contact worn', 'effect': {'element': 'rev', 'open': True}}],
   tests=[T('pn', 'Crank in N if it will not crank in P', 'Move the selector to N and try again, or wiggle the lever in P.', 'If it cranks in N only, adjust or replace the switch (two bolts under the shift cover).', src=('HAYNES',)),
-         T('out', 'Switch output while cranking', 'Back-probe the return BL wire at the switch, selector in P, key at start.', 'Battery voltage.', 'INH24.out', 'BODY', 'crank', ('H-12-29',))],
+         T('out', 'Switch output while cranking', 'Back-probe the return BL-Y wire at the switch, selector in P, key at start.', 'Battery voltage.', 'INH24.out', 'BODY', 'crank', ('H-12-29',))],
   sources=['H-12-29', 'HAYNES', 'B-390-50'], w=100)
 
 P('B112', 'connector', 'Bridge connector (start circuit)', 'Bridge connector 112', 'Engine bay, in the harness near the left side of the firewall (estimate)', (146, 46, 76), [], vnum='112', conf='estimate',
@@ -157,6 +157,8 @@ P('EZK211', 'module', 'EZ-116K ignition control unit', 'EZK unit', 'Below the gl
             {'type': 'contact', 'id': 'rpmok', 'a': '6', 'b': 'n1', 'coil': 'rpmdet', 'ohms': 0.01},
             {'type': 'logic_switch', 'id': 'drv16', 'a': 'n1', 'b': '16', 'ohms': 1500, 'states': ['crank', 'run'], 'needs': {'supply': '6', 'gnd': 'gnd', 'min_v': 8},
              'note': 'Stands in for the trigger pulses: only present when the engine turns'},
+            {'type': 'logic_switch', 'id': 'drv17', 'a': 'n1', 'b': '17', 'ohms': 1000, 'states': ['crank', 'run'], 'needs': {'supply': 'n1', 'gnd': 'gnd', 'min_v': 8},
+             'note': 'Stands in for the rpm pulses to the LH unit: only present when the engine turns and the rpm sensor circuit is intact'},
             {'type': 'load', 'id': 'rpmout', 'a': '17', 'b': 'gnd', 'ohms': 5000}, {'type': 'load', 'id': 'pin23', 'a': '23', 'b': 'gnd', 'ohms': 20000},
             {'type': 'resistor', 'id': 'r10', 'a': '10', 'b': 'gnd', 'ohms': 1}, {'type': 'resistor', 'id': 'r12', 'a': '12', 'b': 'gnd', 'ohms': 1},
             {'type': 'load', 'id': 'pin13', 'a': '13', 'b': 'gnd', 'ohms': 100000}, {'type': 'load', 'id': 'pin2', 'a': '2', 'b': 'gnd', 'ohms': 10000},
@@ -240,7 +242,7 @@ P('LH214', 'module', 'LH 2.4 fuel injection control unit', 'LH control unit', 'B
             {'type': 'resistor', 'id': 'g19', 'a': '19', 'b': 'gnd', 'ohms': 0.01}, {'type': 'resistor', 'id': 'g29', 'a': '29', 'b': 'gnd', 'ohms': 0.01},
             {'type': 'resistor', 'id': 'g6', 'a': '6', 'b': 'gnd', 'ohms': 0.05},
             {'type': 'load', 'id': 'keepalive', 'a': '4', 'b': 'gnd', 'ohms': 400}, {'type': 'load', 'id': 'ignsense', 'a': '35', 'b': 'gnd', 'ohms': 1000},
-            {'type': 'logic_switch', 'id': 'inj', 'a': '18', 'b': 'gnd', 'ohms': 16, 'states': ['crank', 'run'], 'needs': {'supply': '9', 'ign': '35', 'gnd': 'gnd', 'min_v': 8},
+            {'type': 'logic_switch', 'id': 'inj', 'a': '18', 'b': 'gnd', 'ohms': 16, 'states': ['crank', 'run'], 'needs': {'supply': '9', 'ign': '35', 'gnd': 'gnd', 'min_v': 8, 'sig': ['1', 3, ['crank', 'run']]},
              'note': 'Averages the injector pulses (about 4 % duty at idle)'},
             {'type': 'logic_switch', 'id': 'iac', 'a': '33', 'b': 'gnd', 'ohms': 9, 'states': ['on', 'crank', 'run'], 'needs': {'supply': '9', 'ign': '35', 'gnd': 'gnd', 'min_v': 8}},
             {'type': 'load', 'id': 'csi', 'a': '32', 'b': 'gnd', 'ohms': 1e6},
@@ -254,7 +256,8 @@ P('LH214', 'module', 'LH 2.4 fuel injection control unit', 'LH control unit', 'B
             {'type': 'logic_switch', 'id': 'cel', 'a': '22', 'b': 'gnd', 'ohms': 5, 'states': ['on', 'prime'], 'needs': {'supply': '9', 'ign': '35', 'gnd': 'gnd', 'min_v': 8},
              'note': 'Bulb check at key on; goes out once running with no lamp-type codes'},
             {'type': 'logic_switch', 'id': 'drvMain', 'a': '21', 'b': 'gnd', 'ohms': 8, 'states': ['prime', 'on', 'crank', 'run'], 'needs': {'supply': '4', 'ign': '35', 'gnd': 'gnd', 'min_v': 8}},
-            {'type': 'logic_switch', 'id': 'drvPump', 'a': '20', 'b': 'gnd', 'ohms': 7, 'states': ['prime', 'crank', 'run'], 'needs': {'supply': '9', 'ign': '35', 'gnd': 'gnd', 'min_v': 8}}],
+            {'type': 'logic_switch', 'id': 'drvPump', 'a': '20', 'b': 'gnd', 'ohms': 7, 'states': ['prime', 'crank', 'run'], 'needs': {'supply': '9', 'ign': '35', 'gnd': 'gnd', 'min_v': 8, 'sig': ['1', 3, ['crank', 'run']]},
+             'note': 'Primes the pump for a moment at key on; after that it needs the rpm signal on pin 1 (from EZK 17), so a dead rpm sensor stops the pump'}],
   faults=[{'id': 'noinj', 'label': 'Not pulsing the injectors', 'effect': {'element': 'inj', 'open': True}},
           {'id': 'dead', 'label': 'Module dead (no relay control)', 'effect': {'element': 'drvMain', 'open': True}}],
   tests=[T('p9', 'Pin 9 key on', 'Back-probe the plug from the side. Pin 9 to pin 5, key on.', 'Battery voltage (main relay output).', 'LH214.9', 'LH214.5', 'on', ('C-PINS',)),
@@ -411,7 +414,7 @@ bulb('SM_R', 'Right front side marker', 'R side marker', 'Right front fender, si
      notes='Drawn dashed on the 1990 diagram.')
 bulb('TL_L', 'Left tail light', 'L tail', 'Left rear cluster (wagon "TYP 245")', (484, 74, 84), 5, 'Feed (R) from the bulb-failure sensor', 'Cluster ground (SB)', '18', src=('B-390-51', 'REG'))
 bulb('TL_R', 'Right tail light', 'R tail', 'Right rear cluster (wagon "TYP 245")', (484, -74, 84), 5, 'Feed (BN) from the bulb-failure sensor', 'Cluster ground (SB)', '18', src=('B-390-51', 'REG'))
-bulb('PL20', 'License plate lights (pair, shown as one)', 'Plate lights', 'Tailgate, above the plate', (486, 0, 65), 10, 'Feed (GR) from fuse 16', 'Ground (SB) in the tailgate', '20', src=('B-390-51', 'REG'))
+bulb('PL20', 'License plate lights (pair, shown as one)', 'Plate lights', 'Tailgate, above the plate', (486, 0, 65), 10, 'Feed from fuse 15 (W in the body, GR in the tailgate)', 'Ground (SB) in the tailgate', '20', src=('B-390-1', 'B-390-51', 'REG'))
 bulb('BR_L', 'Left brake lights (outer and inner bulb)', 'L brake', 'Left rear cluster', (484, 74, 88), 42, 'Feed (1.0 Y-GR) from the bulb-failure sensor', 'Cluster ground (SB)', '22', src=('B-390-51', 'REG'),
      notes='Two 21 W bulbs, drawn as one. The owner confirmed both bulbs light when braking.')
 bulb('BR_R', 'Right brake lights (outer and inner bulb)', 'R brake', 'Right rear cluster', (484, -74, 88), 42, 'Feed (Y) from the bulb-failure sensor', 'Cluster ground (SB)', '22', src=('B-390-51', 'REG'),
@@ -452,10 +455,12 @@ P('BRSW21', 'switch', 'Brake light switch', 'Brake switch', 'At the brake pedal 
 
 P('FL28', 'relay', 'Turn-signal flasher', 'Flasher', 'Lower left side of the centre console', (205, 15, 55),
   [('49', '49', 'In (1.5 Y) from the hazard switch', 'L'), ('31', '31', 'Ground (SB)', 'L'), ('49a', '49a', 'Pulsed out to the hazard switch and stalk', 'R')], vnum='28',
-  internal=[{'type': 'load', 'id': 'osc', 'a': '49', 'b': '31', 'ohms': 800},
-            {'type': 'switch', 'id': 'pulse', 'a': '49', 'b': '49a', 'ohms': 0.05, 'blink': True, 'label': 'Pulse'}],
+  # The oscillator needs its own ground to run, so it is modelled as a coil from 49 to 31 that the pulse contact follows.
+  # fast_below: the flasher senses load current; with one bulb out (under about 2.5 A) it flashes at double rate.
+  internal=[{'type': 'coil', 'id': 'osc', 'a': '49', 'b': '31', 'ohms': 800, 'pull_in_v': 6},
+            {'type': 'contact', 'id': 'pulse', 'a': '49', 'b': '49a', 'coil': 'osc', 'ohms': 0.05, 'blink': True, 'fast_below': 2.5, 'label': 'Pulse'}],
   faults=[{'id': 'dead', 'label': 'Flasher dead (signals stay on or off)', 'effect': {'element': 'pulse', 'open': True}},
-          {'id': 'gnd', 'label': 'Flasher ground open', 'effect': {'element': 'osc', 'open': True}}],
+          {'id': 'gnd', 'label': 'Flasher ground open (no flashing at all)', 'effect': {'element': 'osc', 'open': True}}],
   tests=[T('fast', 'Fast flashing on one side', 'Turn signal on.', 'Fast flashing = a burnt bulb or bad ground on that side (the flasher senses load).', src=('EST',)),
          T('in', 'Feed at 49', 'Key on. Back-probe the Y wire at 49.', 'Battery voltage.', 'FL28.49', 'BODY', 'on', ('B-390-51',))],
   sources=['B-390-51', 'H-12-31', 'B-390-3'], w=110)

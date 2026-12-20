@@ -43,7 +43,7 @@ def headlights():
     W('R124.85', 'G_CONS.lug', 'SB', 1.0, id='w_124g', src=('B-390-50', 'B-390-4'))
     W('R124.87', 'STEP13.56', 'Y', 2.5, id='w_124_step', src=('B-390-50', 'REG'))
     W('STEP13.56a', 'S_HI.j', 'R', 1.5, id='w_hi', src=('B-390-50',))
-    W('STEP13.56b', 'BFS12.1', 'BL', 1.5, id='w_lo', src=('B-390-50', 'H-12-30'), sch=[[985, 232], [985, 266], [912, 266], [912, 322]])
+    W('STEP13.56b', 'BFS12.1', 'BL', 1.5, id='w_lo', src=('B-390-50', 'H-12-30'), conf='drawn as one path through the sensor; Haynes 12-30 shows the left and right low beams on separate sensor coils (the warning logic compares the two lamps either way)', sch=[[985, 232], [985, 266], [912, 266], [912, 322]])
     W('BFS12.2', 'S_LO.j', 'BL', 1.5, id='w_bfs_lo', src=('B-390-50',))
     W('BFS12.31', 'G_CONS.lug', 'SB', 0.75, id='w_bfsg', src=('B-390-4',))
     W('IGN3.15I', 'F13.in', 'BL-Y', 4.0, id='w_15i_f13', src=('B-390-10',))
@@ -64,9 +64,9 @@ def headlights():
 # ------------------------------------------------------------------ parking, tail, plate, panel
 def parking():
     c = Circuit('parking', 'Parking, tail, plate and panel lights', 'Lights',
-        'Light switch terminal 58 feeds fuse 15 (left side) and fuse 16 (right side, plate lights and the panel lights through the dimmer, including the gear selector and ashtray lights). The tail lights pass through the bulb-failure sensor.',
+        'Light switch terminal 58 feeds fuse 15 (left side and plate lights) and fuse 16 (right side and the panel lights through the dimmer, including the gear selector and ashtray lights). The tail lights pass through the bulb-failure sensor.',
         states=key5(), default_state='off', controls=[ctl(LIGHTS, 'park')], mystery_ctl={'lights': 'park'}, sheet=(1380, 1120),
-        notes=['These work with the key off.', 'Haynes and Bentley disagree on whether the plate lights are on fuse 15 or 16; this follows Bentley (GR from fuse 16).'])
+        notes=['These work with the key off.', 'The plate lights are on fuse 15 (Bentley fuse table and Haynes). Their feed is white up to the tailgate connector and grey (GR) inside the tailgate, which is easy to mistake for a fuse 16 wire.'])
     base(c)
     # lanes: x=665/680 fuse feeds into the sensor, 688 sensor ground, 640 fuse-16 feed down to the dimmer,
     # 955 warning-lamp return, 980 fuse-15 lamp feeds, 995 fuse-16 lamp feeds, 990 dimmer output; grounds stepped at the right
@@ -90,7 +90,9 @@ def parking():
     W('BFS12.17', 'TL_L.+', 'R', 0.75, id='w_tl_l', src=('B-390-51', 'REG')); W('BFS12.BN', 'TL_R.+', 'BN', 0.75, id='w_tl_r', src=('B-390-51', 'REG'))
     W('S15o.j', 'PK_L.+', 'W', 0.75, id='w_pk_l', src=('H-12-31',), sch=[[640, 262], [980, 262], [980, 302]]); W('S15o.j', 'SM_L.+', 'W', 0.75, id='w_sm_l', src=('B-390-50',), conf='feed colour simplified', sch=[[640, 262], [980, 262], [980, 372]])
     W('S16o.j', 'PK_R.+', 'GR', 0.75, id='w_pk_r', src=('B-390-50',), sch=[[995, 480], [995, 542]]); W('S16o.j', 'SM_R.+', 'GR', 0.75, id='w_sm_r', conf='feed colour simplified', sch=[[995, 480], [995, 612]])
-    W('S16o.j', 'PL20.+', 'GR', 0.75, id='w_pl', src=('B-390-51', 'REG'), sch=[[995, 480], [995, 682]])
+    # Fuse 15 per Bentley's 1990 fuse table and Haynes 12-31. On the wagon (390-51 G4) the body-side W feed meets
+    # the tailgate harness at a connector and continues as GR to the lamps; the GR is tailgate colour, not fuse 16.
+    W('S15o.j', 'PL20.+', 'W', 0.75, id='w_pl', src=('B-390-1', 'H-12-31', 'B-390-51'), note='White in the body, grey (GR) in the tailgate past the tailgate connector.', sch=[[640, 262], [980, 262], [980, 682]])
     W('S16o.j', 'RHEO50.58b', 'GR', 0.75, id='w_rheo', src=('H-12-32',), sch=[[640, 782]])
     W('RHEO50.58a', 'PNL51.+', 'BN', 0.75, id='w_pnl', src=('H-12-32',), sch=[[990, 782], [990, 802]])
     W('RHEO50.58a', 'ASH48.+', 'BN', 0.5, id='w_ash', src=('REG',), conf='colour from the register', sch=[[990, 782], [990, 872]])

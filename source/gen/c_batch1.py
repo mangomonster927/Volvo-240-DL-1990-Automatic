@@ -26,8 +26,10 @@ def power_start():
     c.add('G_STC', (1110, 780))
     c.add('INH24', (900, 678), w=100, pins=['in', 'out'])
     c.add('SS113', (560, 740), w=110, sides={'a': 'R'})
-    c.conn('B112', 820, [('1', 'Start signal: P from the ignition switch ↔ BL out to the inhibitor', {'dash': 'P', 'engine': 'BL'}),
-                         ('2', 'Inhibitor return: BL back ↔ BL-Y on to the starter (and LH pin 30)', {'engine': 'BL', 'dash': 'BL-Y'})], ys={'1': 700, '2': 760})
+    # Automatic: Bentley 390-50 shows P in to the inhibitor and BL-Y back out. Haynes 12-29 draws a BL loop, which is the
+    # manual-gearbox jumper at this connector; this car follows Bentley.
+    c.conn('B112', 820, [('1', 'Start signal: P from the ignition switch, on to the inhibitor', {'dash': 'P', 'engine': 'P'}),
+                         ('2', 'Inhibitor return: BL-Y back, on to the starter (and LH pin 30)', {'engine': 'BL-Y', 'dash': 'BL-Y'})], ys={'1': 700, '2': 760})
     c.add('G_BATT', (200, 700)); c.add('G_STRAP', (320, 790))
     W = c.wire
     W('BAT1.neg', 'G_BATT.lug', 'SB', 16, id='w_batneg', src=('B-390-4',))
@@ -49,8 +51,8 @@ def power_start():
     bus(5, 11, 600, 'Busbar inside the fuse block (15 group, live while cranking).')
     bus(12, 13, 608, 'Busbar inside the fuse block (15I group).')
     W('IGN3.50', 'B112.1.dash', 'P', 1.5, id='w_50', sch=[[470, 272], [470, 700]], src=('H-12-29', 'B-390-50'))
-    W('B112.1.engine', 'INH24.in', 'BL', 1.5, id='w_inh_in', src=('H-12-29',))
-    W('INH24.out', 'B112.2.engine', 'BL', 1.5, id='w_inh_out', sch=[[1030, 700], [1030, 760]], src=('H-12-29',))
+    W('B112.1.engine', 'INH24.in', 'P', 1.5, id='w_inh_in', src=('B-390-50', 'H-12-29'), note='Haynes draws this BL; on the automatic Bentley shows P.')
+    W('INH24.out', 'B112.2.engine', 'BL-Y', 1.5, id='w_inh_out', sch=[[1030, 700], [1030, 760]], src=('B-390-50', 'H-12-29'), note='Haynes draws this BL; on the automatic Bentley shows BL-Y.')
     W('B112.2.dash', 'M7.50', 'BL-Y', 1.5, id='w_st50', sch=[[780, 760], [780, 162]], src=('H-12-29', 'REG'), note='Runs through the 8-pin engine connector, pin 5. A branch (BL-Y) goes to LH pin 30 as the cranking signal.')
     W('B112.1.dash', 'SS113.a', 'P', 1.0, id='w_ss', src=('H-12-29', 'B-390-50'))
     c.watch = ['M7', 'F2', 'F5', 'F13']

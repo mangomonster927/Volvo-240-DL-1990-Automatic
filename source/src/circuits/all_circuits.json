@@ -3661,7 +3661,7 @@
     {
      "id": "in",
      "name": "a",
-     "fn": "From bridge connector (1.5 BL)",
+     "fn": "Start signal in (1.5 P)",
      "sch": [
       960,
       930
@@ -3670,7 +3670,7 @@
     {
      "id": "out",
      "name": "b",
-     "fn": "Back to the bridge connector (1.5 BL)",
+     "fn": "Back to the bridge connector and starter (1.5 BL-Y)",
      "sch": [
       1060,
       930
@@ -3755,7 +3755,7 @@
     {
      "id": "out",
      "title": "Switch output while cranking",
-     "how": "Back-probe the return BL wire at the switch, selector in P, key at start.",
+     "how": "Back-probe the return BL-Y wire at the switch, selector in P, key at start.",
      "expect": "Battery voltage.",
      "sources": [
       "H-12-29"
@@ -3860,25 +3860,25 @@
    "pins": [
     {
      "id": "1",
-     "fn": "Start signal: P from the ignition switch ↔ BL out to the inhibitor",
+     "fn": "Start signal: P from the ignition switch, on to the inhibitor",
      "sch": [
       880,
       930
      ],
      "colors": {
       "dash": "P",
-      "engine": "BL"
+      "engine": "P"
      }
     },
     {
      "id": "2",
-     "fn": "Inhibitor return: BL back ↔ BL-Y on to the starter (and LH pin 30)",
+     "fn": "Inhibitor return: BL-Y back, on to the starter (and LH pin 30)",
      "sch": [
       880,
       990
      ],
      "colors": {
-      "engine": "BL",
+      "engine": "BL-Y",
       "dash": "BL-Y"
      }
     }
@@ -5044,7 +5044,15 @@
       "supply": "9",
       "ign": "35",
       "gnd": "gnd",
-      "min_v": 8
+      "min_v": 8,
+      "sig": [
+       "1",
+       3,
+       [
+        "crank",
+        "run"
+       ]
+      ]
      },
      "note": "Averages the injector pulses (about 4 % duty at idle)"
     },
@@ -5181,8 +5189,17 @@
       "supply": "9",
       "ign": "35",
       "gnd": "gnd",
-      "min_v": 8
-     }
+      "min_v": 8,
+      "sig": [
+       "1",
+       3,
+       [
+        "crank",
+        "run"
+       ]
+      ]
+     },
+     "note": "Primes the pump for a moment at key on; after that it needs the rpm signal on pin 1 (from EZK 17), so a dead rpm sensor stops the pump"
     }
    ],
    "faults": [
@@ -6825,6 +6842,23 @@
       "min_v": 8
      },
      "note": "Stands in for the trigger pulses: only present when the engine turns"
+    },
+    {
+     "type": "logic_switch",
+     "id": "drv17",
+     "a": "n1",
+     "b": "17",
+     "ohms": 1000,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "n1",
+      "gnd": "gnd",
+      "min_v": 8
+     },
+     "note": "Stands in for the rpm pulses to the LH unit: only present when the engine turns and the rpm sensor circuit is intact"
     },
     {
      "type": "load",
@@ -10236,7 +10270,7 @@
     {
      "id": "+",
      "name": "+",
-     "fn": "Feed (GR) from fuse 16",
+     "fn": "Feed from fuse 15 (W in the body, GR in the tailgate)",
      "sch": [
       2620,
       2292
@@ -10289,6 +10323,7 @@
     }
    ],
    "sources": [
+    "B-390-1",
     "B-390-51",
     "REG"
    ],
@@ -11092,19 +11127,22 @@
    ],
    "internal": [
     {
-     "type": "load",
+     "type": "coil",
      "id": "osc",
      "a": "49",
      "b": "31",
-     "ohms": 800
+     "ohms": 800,
+     "pull_in_v": 6
     },
     {
-     "type": "switch",
+     "type": "contact",
      "id": "pulse",
      "a": "49",
      "b": "49a",
+     "coil": "osc",
      "ohms": 0.05,
      "blink": true,
+     "fast_below": 2.5,
      "label": "Pulse"
     }
    ],
@@ -11119,7 +11157,7 @@
     },
     {
      "id": "gnd",
-     "label": "Flasher ground open",
+     "label": "Flasher ground open (no flashing at all)",
      "effect": {
       "element": "osc",
       "open": true
@@ -21268,12 +21306,14 @@
    "id": "w_inh_in",
    "from": "B112.1.engine",
    "to": "INH24.in",
-   "color": "BL",
+   "color": "P",
    "size": 1.5,
    "layer": "factory",
    "sources": [
+    "B-390-50",
     "H-12-29"
    ],
+   "note": "Haynes draws this BL; on the automatic Bentley shows P.",
    "sch": [],
    "route": [
     [
@@ -21364,12 +21404,14 @@
    "id": "w_inh_out",
    "from": "INH24.out",
    "to": "B112.2.engine",
-   "color": "BL",
+   "color": "BL-Y",
    "size": 1.5,
    "layer": "factory",
    "sources": [
+    "B-390-50",
     "H-12-29"
    ],
+   "note": "Haynes draws this BL; on the automatic Bentley shows BL-Y.",
    "sch": [
     [
      1090,
@@ -28674,6 +28716,7 @@
     "B-390-50",
     "H-12-30"
    ],
+   "confidence": "drawn as one path through the sensor; Haynes 12-30 shows the left and right low beams on separate sensor coils (the warning logic compares the two lamps either way)",
    "sch": [
     [
      1045,
@@ -30639,30 +30682,36 @@
   },
   {
    "id": "w_pl",
-   "from": "S16o.j",
+   "from": "S15o.j",
    "to": "PL20.+",
-   "color": "GR",
+   "color": "W",
    "size": 0.75,
    "layer": "factory",
    "sources": [
-    "B-390-51",
-    "REG"
+    "B-390-1",
+    "H-12-31",
+    "B-390-51"
    ],
+   "note": "White in the body, grey (GR) in the tailgate past the tailgate connector.",
    "sch": [
     [
-     2575,
-     2090
+     2220,
+     1872
     ],
     [
-     2575,
+     2560,
+     1872
+    ],
+    [
+     2560,
      2292
     ]
    ],
    "route": [
     [
-     168,
+     175,
      60,
-     52
+     60
     ],
     [
      168,
@@ -36221,13 +36270,14 @@
    "id": "w_x_f1",
    "from": "IGN3.X",
    "to": "F1.in",
-   "color": "Y-SB",
+   "color": "Y",
    "size": 4.0,
    "layer": "factory",
    "sources": [
-    "B-390-10"
+    "B-390-10",
+    "B-390-50"
    ],
-   "confidence": "feed colour estimated",
+   "note": "Drawn straight to fuse 1 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 1 inside the block.",
    "sch": [],
    "route": [
     [
@@ -42114,13 +42164,14 @@
    "id": "w_x_f3",
    "from": "IGN3.X",
    "to": "F3.in",
-   "color": "W-SB",
+   "color": "Y",
    "size": 4.0,
    "layer": "factory",
    "sources": [
-    "B-390-10"
+    "B-390-10",
+    "B-390-50"
    ],
-   "confidence": "feed estimated",
+   "note": "Drawn straight to fuse 3 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 3 inside the block.",
    "sch": [],
    "route": [
     [
@@ -42246,13 +42297,12 @@
    "from": "FSW76.3",
    "to": "BLW75.+",
    "color": "BL",
-   "size": 2.5,
+   "size": 1.0,
    "layer": "factory",
    "sources": [
     "B-390-50",
     "HAYNES"
    ],
-   "confidence": "size estimated",
    "sch": [
     [
      3920,
@@ -42342,12 +42392,11 @@
    "from": "BRES76.out",
    "to": "BLW75.+",
    "color": "GN",
-   "size": 1.5,
+   "size": 1.0,
    "layer": "factory",
    "sources": [
     "B-390-50"
    ],
-   "confidence": "colour estimated",
    "sch": [],
    "route": [
     [
@@ -42363,7 +42412,7 @@
    "from": "BLW75.-",
    "to": "G_CONR.lug",
    "color": "SB",
-   "size": 2.5,
+   "size": 1.0,
    "layer": "factory",
    "sources": [
     "B-390-50",

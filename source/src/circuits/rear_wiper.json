@@ -2120,13 +2120,14 @@
    "id": "w_x_f1",
    "from": "IGN3.X",
    "to": "F1.in",
-   "color": "Y-SB",
+   "color": "Y",
    "size": 4.0,
    "layer": "factory",
    "sources": [
-    "B-390-10"
+    "B-390-10",
+    "B-390-50"
    ],
-   "confidence": "feed colour estimated",
+   "note": "Drawn straight to fuse 1 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 1 inside the block.",
    "sch": [],
    "route": [
     [

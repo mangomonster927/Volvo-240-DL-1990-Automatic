@@ -1529,6 +1529,23 @@
      "note": "Stands in for the trigger pulses: only present when the engine turns"
     },
     {
+     "type": "logic_switch",
+     "id": "drv17",
+     "a": "n1",
+     "b": "17",
+     "ohms": 1000,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "n1",
+      "gnd": "gnd",
+      "min_v": 8
+     },
+     "note": "Stands in for the rpm pulses to the LH unit: only present when the engine turns and the rpm sensor circuit is intact"
+    },
+    {
      "type": "load",
      "id": "rpmout",
      "a": "17",
