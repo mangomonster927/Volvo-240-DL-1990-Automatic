@@ -1,0 +1,4312 @@
+{
+ "format": "volvo240-wiring/0.2",
+ "meta": {
+  "id": "ignition",
+  "title": "Ignition (EZ-116K)",
+  "group": "Power and engine",
+  "summary": "The EZK unit reads the rpm and knock sensors and fires the coil through the power stage. It also sends the rpm signal the LH unit needs to run the pumps and injectors.",
+  "default_state": "crank",
+  "subtitle": "1990 Volvo 240 DL wagon",
+  "mystery_state": "crank",
+  "notes": [
+   "Sensor signals are pulses or AC; the meter here shows averages. Use the expected values in each test card.",
+   "The rpm sensor colours at firewall connector B (BL-Y, R-Y, SB screen) are from Haynes; which colour lands on which EZK pin is from 240turbo.com."
+  ]
+ },
+ "sheet": {
+  "w": 1240,
+  "h": 920
+ },
+ "vehicle": {
+  "name": "1990 Volvo 240 DL wagon, US, B230F, LH 2.4 + EZ-116K, automatic",
+  "dims_cm": {
+   "length": 484,
+   "width": 171,
+   "height": 146,
+   "wheelbase": 265,
+   "front_axle_x": 87,
+   "track_front": 143,
+   "track_rear": 136,
+   "wheel_radius": 31
+  },
+  "frame": "Positions are in cm. x = distance back from the front bumper, y = to the left (driver side, + left), z = height above the ground.",
+  "harness": {
+   "nodes": {
+    "EF_L": [
+     30,
+     50,
+     74
+    ],
+    "EF_C": [
+     28,
+     0,
+     84
+    ],
+    "EF_F": [
+     16,
+     0,
+     82
+    ],
+    "EF_R": [
+     30,
+     -50,
+     74
+    ],
+    "EL1": [
+     70,
+     56,
+     82
+    ],
+    "EL2": [
+     110,
+     56,
+     84
+    ],
+    "EL3": [
+     144,
+     48,
+     86
+    ],
+    "ER1": [
+     70,
+     -56,
+     82
+    ],
+    "ER2": [
+     110,
+     -56,
+     84
+    ],
+    "ER3": [
+     144,
+     -48,
+     86
+    ],
+    "EI0": [
+     96,
+     36,
+     86
+    ],
+    "EI1": [
+     104,
+     20,
+     87
+    ],
+    "EI2": [
+     144,
+     20,
+     87
+    ],
+    "ERD": [
+     92,
+     -48,
+     62
+    ],
+    "ELO1": [
+     104,
+     -28,
+     52
+    ],
+    "ELO2": [
+     144,
+     -20,
+     42
+    ],
+    "FWC": [
+     146,
+     0,
+     89
+    ],
+    "XL": [
+     84,
+     44,
+     36
+    ],
+    "XC": [
+     90,
+     0,
+     24
+    ],
+    "XR": [
+     104,
+     -27,
+     26
+    ],
+    "TR1": [
+     172,
+     -14,
+     38
+    ],
+    "TR2": [
+     198,
+     14,
+     34
+    ],
+    "GL": [
+     150,
+     42,
+     84
+    ],
+    "GR": [
+     150,
+     -42,
+     84
+    ],
+    "DL": [
+     164,
+     42,
+     80
+    ],
+    "DC": [
+     164,
+     0,
+     82
+    ],
+    "DR": [
+     164,
+     -42,
+     80
+    ],
+    "COL": [
+     184,
+     37,
+     76
+    ],
+    "DSH": [
+     184,
+     0,
+     80
+    ],
+    "CS": [
+     186,
+     8,
+     48
+    ],
+    "KL": [
+     168,
+     70,
+     60
+    ],
+    "KL2": [
+     168,
+     72,
+     32
+    ],
+    "KR": [
+     168,
+     -68,
+     60
+    ],
+    "KR2": [
+     168,
+     -70,
+     32
+    ],
+    "APB": [
+     160,
+     76,
+     92
+    ],
+    "AP": [
+     196,
+     77,
+     119.5
+    ],
+    "APT": [
+     229,
+     74,
+     139.5
+    ],
+    "RF1": [
+     234,
+     44,
+     140
+    ],
+    "RFC": [
+     234,
+     0,
+     140
+    ],
+    "RFL": [
+     350,
+     73,
+     140
+    ],
+    "RFL2": [
+     440,
+     71,
+     140
+    ],
+    "DFL": [
+     168,
+     82,
+     70
+    ],
+    "DFR": [
+     168,
+     -82,
+     70
+    ],
+    "SBL": [
+     264,
+     76,
+     30
+    ],
+    "SBR": [
+     264,
+     -76,
+     30
+    ],
+    "DRL": [
+     264,
+     82,
+     60
+    ],
+    "DRR": [
+     264,
+     -82,
+     60
+    ],
+    "SL1": [
+     184,
+     74,
+     27
+    ],
+    "SL2": [
+     300,
+     74,
+     27
+    ],
+    "SL3": [
+     400,
+     72,
+     30
+    ],
+    "SR1": [
+     184,
+     -74,
+     27
+    ],
+    "SR2": [
+     300,
+     -74,
+     27
+    ],
+    "SR3": [
+     400,
+     -72,
+     30
+    ],
+    "CON1": [
+     204,
+     8,
+     30
+    ],
+    "CON2": [
+     250,
+     8,
+     30
+    ],
+    "FLC": [
+     240,
+     12,
+     27
+    ],
+    "SEATL": [
+     240,
+     38,
+     28
+    ],
+    "SEATR": [
+     240,
+     -38,
+     28
+    ],
+    "UB1": [
+     330,
+     30,
+     22
+    ],
+    "UB2": [
+     360,
+     -20,
+     22
+    ],
+    "TANKH": [
+     398,
+     40,
+     46
+    ],
+    "RQL": [
+     450,
+     72,
+     50
+    ],
+    "RCL": [
+     478,
+     60,
+     58
+    ],
+    "RCC": [
+     480,
+     0,
+     58
+    ],
+    "RCR": [
+     478,
+     -60,
+     58
+    ],
+    "RQR": [
+     450,
+     -72,
+     50
+    ],
+    "DPB": [
+     477,
+     73,
+     92
+    ],
+    "DPL": [
+     475,
+     74,
+     118
+    ],
+    "DPT": [
+     470,
+     71,
+     140
+    ],
+    "RFT": [
+     471,
+     30,
+     140.5
+    ],
+    "TGH": [
+     472,
+     40,
+     141.5
+    ],
+    "TGS1": [
+     473,
+     61,
+     139
+    ],
+    "TGS2": [
+     482,
+     63.5,
+     98
+    ],
+    "TGHR": [
+     472,
+     -40,
+     141.5
+    ],
+    "TGS1R": [
+     473,
+     -61,
+     139
+    ],
+    "TGS2R": [
+     482,
+     -63.5,
+     98
+    ],
+    "TG2": [
+     481.5,
+     20,
+     90
+    ],
+    "TG3": [
+     481.5,
+     24,
+     66
+    ]
+   },
+   "edges": [
+    [
+     "EF_L",
+     "EF_C"
+    ],
+    [
+     "EF_C",
+     "EF_R"
+    ],
+    [
+     "EF_F",
+     "EF_C"
+    ],
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ERD"
+    ],
+    [
+     "ERD",
+     "ELO1"
+    ],
+    [
+     "ELO1",
+     "ELO2"
+    ],
+    [
+     "ER3",
+     "ELO2"
+    ],
+    [
+     "EL3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "XL"
+    ],
+    [
+     "XL",
+     "XC"
+    ],
+    [
+     "XC",
+     "XR"
+    ],
+    [
+     "XR",
+     "ELO1"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "ELO2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "TR2"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DL",
+     "COL"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CON2"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ],
+    [
+     "FLC",
+     "SEATL"
+    ],
+    [
+     "FLC",
+     "SEATR"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KL",
+     "DFL"
+    ],
+    [
+     "KR",
+     "DFR"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RF1"
+    ],
+    [
+     "RF1",
+     "RFC"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ],
+    [
+     "SL3",
+     "TANKH"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ],
+    [
+     "RCR",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ],
+    [
+     "DPB",
+     "DPL"
+    ],
+    [
+     "DPL",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFL2"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGH"
+    ],
+    [
+     "TGH",
+     "TGS1"
+    ],
+    [
+     "TGS1",
+     "TGS2"
+    ],
+    [
+     "TGS2",
+     "TG2"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ],
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ],
+    [
+     "TG2",
+     "TG3"
+    ]
+   ]
+  }
+ },
+ "states": [
+  {
+   "id": "off",
+   "label": "Key off",
+   "battery_v": 12.6,
+   "help": "Key out or at 0. Only always-hot circuits (fuses 6–10, lights switch) are live."
+  },
+  {
+   "id": "acc",
+   "label": "Key at I",
+   "battery_v": 12.5,
+   "help": "Accessory position: the X terminal is live (fuses 1–3: radio, wipers, horn, blower)."
+  },
+  {
+   "id": "on",
+   "label": "Key on",
+   "battery_v": 12.4,
+   "help": "Position II, engine off: everything on the ignition is live."
+  },
+  {
+   "id": "crank",
+   "label": "Cranking",
+   "battery_v": 10.2,
+   "help": "Position III: the starter cranks. X and 15I drop out to save current; 15 stays on."
+  },
+  {
+   "id": "run",
+   "label": "Engine running",
+   "battery_v": 14.0,
+   "help": "Engine running, alternator charging at about 14 V."
+  }
+ ],
+ "controls": [],
+ "sources": [
+  {
+   "id": "B-390-50",
+   "title": "Bentley 390-50, 1990 wiring diagram p3 (A–D)",
+   "file": "research/bentley_photos/closeups/390-50_1990_wiring_p3_AtoD_closeup.jpg"
+  },
+  {
+   "id": "B-390-52",
+   "title": "Bentley 390-52, 1990 wiring diagram p5 (H–L)",
+   "file": "research/bentley_photos/closeups/390-52_1990_wiring_p5_HtoL_closeup.jpg"
+  },
+  {
+   "id": "B-390-4",
+   "title": "Bentley 390-4 to 390-7, ground locations",
+   "file": "research/bentley_photos/390-4_grounds_main.jpg"
+  },
+  {
+   "id": "B-390-10",
+   "title": "Bentley 390-10, ignition switch power distribution 1990",
+   "file": "research/bentley_photos/390-10_ignition_switch_power_1990.jpg"
+  },
+  {
+   "id": "B-280-10",
+   "title": "Bentley 280-10, EZ-116K schematic (Fig. 19)",
+   "file": "research/bentley_photos/280-10_ezk116k_schematic.jpg"
+  },
+  {
+   "id": "B-280-11",
+   "title": "Bentley 280-11, EZK location and tests",
+   "file": "research/bentley_photos/280-11_ezk_ecu_location_tests.jpg"
+  },
+  {
+   "id": "REG",
+   "title": "Component register for this car (tile-by-tile read of the Bentley 1990 diagram)",
+   "file": "research/transcription/component_register.md"
+  },
+  {
+   "id": "H-4A-25",
+   "title": "Haynes 4A-25, LH 2.4 schematic 1987–91",
+   "file": "research/haynes_pages/4A-25_lh24_schematic_1987-91.png"
+  },
+  {
+   "id": "H-5-7",
+   "title": "Haynes 5-7, EZ-116K schematic and wiring",
+   "file": "research/haynes_pages/5-7_ezk116k_wiring_b230f.png"
+  },
+  {
+   "id": "HAYNES",
+   "title": "Haynes 240 manual notes for this car",
+   "file": "research/charm_notes/05_haynes_240_notes.md"
+  },
+  {
+   "id": "C-CHG",
+   "title": "CHARM charging and starting fault tracing",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "C-LH",
+   "title": "CHARM LH 2.4 / EZ-116K codes, specs and tests",
+   "file": "research/charm_notes/02_lh24_ezk_codes_and_tests.md"
+  },
+  {
+   "id": "C-PINS",
+   "title": "CHARM pin-by-pin voltages, relay checks, TSBs",
+   "file": "research/charm_notes/03_pinout_values_relays_tsbs.md"
+  },
+  {
+   "id": "C-VDROP",
+   "title": "CHARM general diagnostics: voltage-drop limits 0.3 V + / 0.1 V −",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "T-240",
+   "title": "240turbo.com pin functions 1989–93",
+   "file": "research/charm_notes/04_240turbo_pin_functions.md"
+  },
+  {
+   "id": "PDF",
+   "title": "volvo_240__1990.pdf (US circuit diagrams)",
+   "file": "volvo_240__1990.pdf"
+  },
+  {
+   "id": "OWNER",
+   "title": "Chris (photos and notes on this car)",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "EST",
+   "title": "Estimate, not from a source. Confirm on the car."
+  }
+ ],
+ "refs": [
+  {
+   "id": "BODY",
+   "label": "Body / chassis ground",
+   "sch": {
+    "y": 880,
+    "x1": 30,
+    "x2": 1210
+   },
+   "pos": [
+    250,
+    0,
+    25
+   ],
+   "help": "All sheet metal. The meter's black probe sits here by default (any clean bare-metal point)."
+  },
+  {
+   "id": "ENGINE",
+   "label": "Engine block ground",
+   "sch": {
+    "y": 838,
+    "x1": 30,
+    "x2": 1210
+   },
+   "pos": [
+    124,
+    16,
+    50
+   ],
+   "help": "The engine and intake manifold. Reaches the battery through the engine ground strap to the body, plus Chris's added alternator-to-battery cable."
+  }
+ ],
+ "components": [
+  {
+   "id": "BAT1",
+   "kind": "battery",
+   "name": "Battery",
+   "short": "Battery",
+   "vnum": "1",
+   "location": {
+    "text": "Engine bay, front left (driver side)",
+    "pos": [
+     55,
+     44,
+     72
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Battery positive",
+     "sch": [
+      130,
+      92
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Battery negative",
+     "sch": [
+      130,
+      122
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "source",
+     "id": "cell",
+     "pos": "pos",
+     "neg": "neg",
+     "rint": 0.015
+    }
+   ],
+   "faults": [
+    {
+     "id": "weak",
+     "label": "Weak battery (10.5 V rested)",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.85
+     }
+    },
+    {
+     "id": "terminal",
+     "label": "Corroded or loose terminal clamp (click, no crank; lights die when you turn the key)",
+     "effect": {
+      "element": "cell",
+      "rint_add": 0.06
+     }
+    },
+    {
+     "id": "sulfated",
+     "label": "Battery worn out (sulfated): slow crank on cold mornings",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.92,
+      "rint_add": 0.03
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rest",
+     "title": "Resting voltage",
+     "how": "Key off, engine off for an hour. Meter across the battery posts.",
+     "expect": "Full 12.7 V · half 12.3 V · flat 11.6 V (CHARM B3)",
+     "sources": [
+      "C-CHG"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "off"
+     }
+    },
+    {
+     "id": "crankv",
+     "title": "Voltage while cranking",
+     "how": "Meter across the posts while someone cranks for up to 10 s.",
+     "expect": "Stays at 9.5 V or more (CHARM B5). Under 9 V and slow = battery, cables or solenoid contacts.",
+     "sources": [
+      "C-CHG",
+      "HAYNES"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "drain",
+     "title": "Parasitic drain",
+     "how": "Everything off, doors shut. Meter on the 10 A range in series with the − cable.",
+     "expect": "Under about 0.05 A. The clock alone draws about 5 mA (CHARM B2).",
+     "sources": [
+      "C-CHG"
+     ]
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4",
+    "C-CHG"
+   ],
+   "sch": {
+    "x": 40,
+    "y": 70,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "F212",
+   "kind": "fuse",
+   "name": "In-line fuse 25A (fuel and ignition system)",
+   "short": "25A in-line fuse",
+   "vnum": "212",
+   "location": {
+    "text": "Left inner fender, engine bay, near the battery (red holder)",
+    "pos": [
+     70,
+     64,
+     82
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "From battery + (4.0 R)",
+     "sch": [
+      200,
+      92.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "To main relay 217, LH pin 4, EZK pin 5",
+     "sch": [
+      270,
+      92.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 25,
+     "ohms": 0.004
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded holder",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.2
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides",
+     "how": "Key off. Meter from each end of the fuse to body.",
+     "expect": "Battery voltage on both. Check this first in any no-start.",
+     "sources": [
+      "C-PINS"
+     ],
+     "probe": {
+      "red": "F212.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "B-280-11",
+    "PDF"
+   ],
+   "rating_a": 25,
+   "sch": {
+    "x": 200,
+    "y": 77,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "JB2",
+   "kind": "junction",
+   "name": "Junction box",
+   "short": "Junction box",
+   "vnum": "2",
+   "location": {
+    "text": "Front left inner fender next to the battery (probably the slim black box behind the step relay)",
+    "pos": [
+     84,
+     64,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "6.0 R from battery +",
+     "sch": [
+      200,
+      322
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Studs: 4.0 R to ignition switch 30, 4.0 R to the fuse block, 1.0 R to the delay relay",
+     "sch": [
+      270,
+      322
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "bus",
+     "a": "in",
+     "b": "out",
+     "ohms": 0.002
+    }
+   ],
+   "faults": [
+    {
+     "id": "loose",
+     "label": "Loose or corroded junction box stud",
+     "effect": {
+      "element": "bus",
+      "ohms_add": 0.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed on both studs",
+     "how": "Cover off. Red on each stud, black on body.",
+     "expect": "Battery voltage",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "JB2.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "OWNER"
+   ],
+   "w": 70,
+   "sch": {
+    "x": 200,
+    "y": 300,
+    "w": 70,
+    "h": 50
+   }
+  },
+  {
+   "id": "IGN3",
+   "kind": "switch",
+   "name": "Ignition switch",
+   "short": "Ignition switch",
+   "vnum": "3",
+   "location": {
+    "text": "Behind the steering column shroud",
+    "pos": [
+     188,
+     34,
+     79
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Battery feed (4.0 R from the junction box)",
+     "sch": [
+      340,
+      322
+     ]
+    },
+    {
+     "id": "15",
+     "name": "15",
+     "fn": "Run and start (2.5 BL): LH 35, EZK 6, coil, power stage, fuse 5",
+     "sch": [
+      430,
+      322
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "s15",
+     "a": "30",
+     "b": "15",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "crank",
+      "run"
+     ],
+     "label": "15"
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn15",
+     "label": "Worn contacts on 15 (intermittent stalling)",
+     "effect": {
+      "element": "s15",
+      "ohms_add": 0.8
+     }
+    },
+    {
+     "id": "stuckon",
+     "label": "Switch contacts stick at ON (X, 15 and 15I stay live with the key out)",
+     "effect": {
+      "element": "s15",
+      "stuck": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "t15",
+     "title": "Terminal 15 key on",
+     "how": "Back-probe the BL wire, key on.",
+     "expect": "Battery voltage, also while cranking.",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "IGN3.15",
+      "black": "BODY",
+      "state": "on"
+     }
+    }
+   ],
+   "notes": "Key positions (Bentley 390-10, 1990 on): I = X · II = X, 15I, 15 · III (start) = 15, 50. X and 15I drop out while cranking.",
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "T-240"
+   ],
+   "part": "Volvo 9447805 (1990–93)",
+   "w": 90,
+   "sch": {
+    "x": 340,
+    "y": 300,
+    "w": 90,
+    "h": 50
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "splice",
+   "name": "Ignition 15 splice",
+   "short": "Ignition 15 splice",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     180,
+     20,
+     60
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      520,
+      352
+     ]
+    }
+   ],
+   "sources": [
+    "REG"
+   ]
+  },
+  {
+   "id": "EZK211",
+   "kind": "module",
+   "name": "EZ-116K ignition control unit",
+   "short": "EZK unit",
+   "vnum": "211",
+   "location": {
+    "text": "Below the glove box, behind the trim panel (right side)",
+    "pos": [
+     172,
+     -50,
+     50
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "Battery +30 memory (from the 25A fuse)",
+     "sch": [
+      620,
+      82
+     ]
+    },
+    {
+     "id": "6",
+     "name": "6",
+     "fn": "Ignition +15 power",
+     "sch": [
+      620,
+      112
+     ]
+    },
+    {
+     "id": "20",
+     "name": "20",
+     "fn": "Signal ground (BN, intake manifold)",
+     "sch": [
+      620,
+      142
+     ]
+    },
+    {
+     "id": "16",
+     "name": "16",
+     "fn": "Trigger out to power stage pin 5",
+     "sch": [
+      870,
+      82
+     ]
+    },
+    {
+     "id": "17",
+     "name": "17",
+     "fn": "Rpm signal out to LH pin 1 (BN)",
+     "sch": [
+      870,
+      112
+     ]
+    },
+    {
+     "id": "23",
+     "name": "23",
+     "fn": "Rpm sensor signal",
+     "sch": [
+      870,
+      142
+     ]
+    },
+    {
+     "id": "10",
+     "name": "10",
+     "fn": "Rpm sensor return",
+     "sch": [
+      870,
+      172
+     ]
+    },
+    {
+     "id": "13",
+     "name": "13",
+     "fn": "Knock sensor signal",
+     "sch": [
+      870,
+      202
+     ]
+    },
+    {
+     "id": "12",
+     "name": "12",
+     "fn": "Knock sensor ground",
+     "sch": [
+      870,
+      232
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Coolant temperature",
+     "sch": [
+      870,
+      262
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "g20",
+     "a": "20",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "load",
+     "id": "keepalive",
+     "a": "5",
+     "b": "gnd",
+     "ohms": 500
+    },
+    {
+     "type": "load",
+     "id": "ignsense",
+     "a": "6",
+     "b": "gnd",
+     "ohms": 300
+    },
+    {
+     "type": "resistor",
+     "id": "trigpull",
+     "a": "16",
+     "b": "gnd",
+     "ohms": 10000
+    },
+    {
+     "type": "coil",
+     "id": "rpmdet",
+     "a": "6",
+     "b": "23",
+     "ohms": 1000,
+     "pull_in_v": 3,
+     "note": "Stands in for the EZK seeing rpm-sensor pulses: needs the sensor circuit intact"
+    },
+    {
+     "type": "contact",
+     "id": "rpmok",
+     "a": "6",
+     "b": "n1",
+     "coil": "rpmdet",
+     "ohms": 0.01
+    },
+    {
+     "type": "logic_switch",
+     "id": "drv16",
+     "a": "n1",
+     "b": "16",
+     "ohms": 1500,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "6",
+      "gnd": "gnd",
+      "min_v": 8
+     },
+     "note": "Stands in for the trigger pulses: only present when the engine turns"
+    },
+    {
+     "type": "load",
+     "id": "rpmout",
+     "a": "17",
+     "b": "gnd",
+     "ohms": 5000
+    },
+    {
+     "type": "load",
+     "id": "pin23",
+     "a": "23",
+     "b": "gnd",
+     "ohms": 20000
+    },
+    {
+     "type": "resistor",
+     "id": "r10",
+     "a": "10",
+     "b": "gnd",
+     "ohms": 1
+    },
+    {
+     "type": "resistor",
+     "id": "r12",
+     "a": "12",
+     "b": "gnd",
+     "ohms": 1
+    },
+    {
+     "type": "load",
+     "id": "pin13",
+     "a": "13",
+     "b": "gnd",
+     "ohms": 100000
+    },
+    {
+     "type": "load",
+     "id": "pin2",
+     "a": "2",
+     "b": "gnd",
+     "ohms": 10000
+    }
+   ],
+   "faults": [
+    {
+     "id": "dead",
+     "label": "Unit dead (no trigger to the power stage)",
+     "effect": {
+      "element": "drv16",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "p5",
+     "title": "Pin 5, key off",
+     "how": "Unplug or back-probe. Pin 5 to pin 20, key off.",
+     "expect": "Battery voltage (30 feed through the 25A fuse).",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "EZK211.5",
+      "black": "EZK211.20",
+      "state": "off"
+     }
+    },
+    {
+     "id": "p6",
+     "title": "Pin 6, key on and cranking",
+     "how": "Pin 6 to pin 20.",
+     "expect": "Battery voltage, also while cranking.",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "EZK211.6",
+      "black": "EZK211.20",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "p16",
+     "title": "Pin 16 while cranking",
+     "how": "Pin 16 to pin 20 while cranking.",
+     "expect": "At least 250 mV (pulsing). Zero = unit or rpm sensor.",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "EZK211.16",
+      "black": "EZK211.20",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "p20",
+     "title": "Ground pin 20",
+     "how": "Ohmmeter, key off, pin 20 to bare metal.",
+     "expect": "About 0 Ω. Check this before anything else (CHARM P4).",
+     "sources": [
+      "C-PINS"
+     ]
+    },
+    {
+     "id": "codes",
+     "title": "Read codes on socket 6",
+     "how": "Diagnostic unit behind the left strut tower: lead in socket 6, key on, press 1 s, count flashes.",
+     "expect": "1-1-1 = no codes. Write down every code before clearing.",
+     "sources": [
+      "C-PINS"
+     ]
+    }
+   ],
+   "notes": "Pin 17 wire is BN on the Bentley 1990 diagram (Haynes Fig. 6.12e draws Y-GR, probably a 1991–93 drawing). Pin 20 ground is also BN: tell them apart by position. Pin 4 BN-W to LH 28 is treated as live.",
+   "sources": [
+    "B-280-10",
+    "B-390-52",
+    "C-PINS",
+    "C-LH",
+    "H-5-7"
+   ],
+   "w": 150,
+   "sch": {
+    "x": 620,
+    "y": 60,
+    "w": 250,
+    "h": 224
+   }
+  },
+  {
+   "id": "PS216",
+   "kind": "module",
+   "name": "Ignition power stage (amplifier)",
+   "short": "Power stage",
+   "vnum": "216",
+   "location": {
+    "text": "Left front fender, behind the headlight",
+    "pos": [
+     40,
+     62,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "4",
+     "name": "4",
+     "fn": "+15 feed (BL)",
+     "sch": [
+      960,
+      352
+     ]
+    },
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "Trigger from EZK pin 16 (GR)",
+     "sch": [
+      960,
+      382
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Ground (SB) to manifold stud 3",
+     "sch": [
+      960,
+      412
+     ]
+    },
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "Switches coil terminal 1 (R-W)",
+     "sch": [
+      1150,
+      352
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "self",
+     "a": "4",
+     "b": "2",
+     "ohms": 400
+    },
+    {
+     "type": "logic_switch",
+     "id": "drive",
+     "a": "1",
+     "b": "2",
+     "ohms": 1.6,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "4",
+      "ign": "5",
+      "gnd": "2",
+      "min_v": 0.2
+     },
+     "note": "Averages the switching: roughly half the coil current"
+    },
+    {
+     "type": "load",
+     "id": "trigin",
+     "a": "5",
+     "b": "2",
+     "ohms": 4700
+    }
+   ],
+   "faults": [
+    {
+     "id": "dead",
+     "label": "Power stage failed (no spark)",
+     "effect": {
+      "element": "drive",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "p2",
+     "title": "Pin 2 ground",
+     "how": "Plug off. Ohmmeter pin 2 (harness) to ground.",
+     "expect": "0 Ω (manifold ground).",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Pin 4 key on",
+     "how": "Key on. Pin 4 to ground.",
+     "expect": "Battery voltage.",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "PS216.4",
+      "black": "BODY",
+      "state": "on"
+     }
+    },
+    {
+     "id": "p5",
+     "title": "Pin 5 key on",
+     "how": "Key on, engine stopped. Pin 5 to ground.",
+     "expect": "About 0.1 V; pulses while cranking.",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "PS216.5",
+      "black": "BODY",
+      "state": "on"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH",
+    "HAYNES"
+   ],
+   "w": 120,
+   "sch": {
+    "x": 960,
+    "y": 330,
+    "w": 190,
+    "h": 104
+   }
+  },
+  {
+   "id": "COIL4",
+   "kind": "load",
+   "name": "Ignition coil",
+   "short": "Coil",
+   "vnum": "4",
+   "location": {
+    "text": "Front of the left strut tower",
+    "pos": [
+     104,
+     56,
+     86
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "15",
+     "name": "15",
+     "fn": "+15 feed (BL)",
+     "sch": [
+      960,
+      542
+     ]
+    },
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "To the power stage (R-W), also the tach lead",
+     "sch": [
+      960,
+      572
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "prim",
+     "a": "15",
+     "b": "1",
+     "ohms": 0.8,
+     "min_run_v": 2
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Primary winding open",
+     "effect": {
+      "element": "prim",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "prim",
+     "title": "Primary resistance",
+     "how": "Key off, coil wires off. Ohmmeter across 15 and 1.",
+     "expect": "0.6–1.0 Ω (Haynes).",
+     "sources": [
+      "HAYNES"
+     ]
+    },
+    {
+     "id": "sec",
+     "title": "Secondary resistance",
+     "how": "Ohmmeter from 15 (or 1) to the centre HT tower.",
+     "expect": "6.5–8.5 kΩ (Haynes).",
+     "sources": [
+      "HAYNES"
+     ]
+    },
+    {
+     "id": "f15",
+     "title": "Feed key on",
+     "how": "Key on. Coil 15 to ground.",
+     "expect": "Battery voltage.",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "COIL4.15",
+      "black": "BODY",
+      "state": "on"
+     }
+    }
+   ],
+   "notes": "No ballast resistor on this system.",
+   "sources": [
+    "B-390-50",
+    "HAYNES"
+   ],
+   "icon": "solenoid",
+   "active": "prim",
+   "w": 110,
+   "sch": {
+    "x": 960,
+    "y": 520,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "RPM_S",
+   "kind": "load",
+   "name": "Rpm (impulse) sensor",
+   "short": "Rpm sensor",
+   "location": {
+    "text": "Rear of the engine block, reading the flywheel teeth",
+    "pos": [
+     150,
+     18,
+     46
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "a",
+     "name": "+",
+     "fn": "Signal to EZK 23",
+     "sch": [
+      1150,
+      132
+     ]
+    },
+    {
+     "id": "b",
+     "name": "−",
+     "fn": "Return to EZK 10",
+     "sch": [
+      1150,
+      162
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "coil",
+     "a": "a",
+     "b": "b",
+     "ohms": 1100
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Sensor open (no start, no pump)",
+     "effect": {
+      "element": "coil",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "ohm",
+     "title": "Resistance",
+     "how": "Unplug at the firewall connector. Ohmmeter across the sensor side.",
+     "expect": "950–1,250 Ω (Haynes).",
+     "sources": [
+      "HAYNES"
+     ]
+    },
+    {
+     "id": "ac",
+     "title": "Signal while cranking",
+     "how": "AC volts across EZK 23 and 10 while cranking.",
+     "expect": "About 1.6–2.3 V AC at idle (less while cranking).",
+     "sources": [
+      "C-PINS"
+     ]
+    }
+   ],
+   "sources": [
+    "C-PINS",
+    "HAYNES",
+    "H-5-7"
+   ],
+   "icon": "sensor",
+   "w": 110,
+   "sch": {
+    "x": 1040,
+    "y": 110,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "KNOCK224",
+   "kind": "load",
+   "name": "Knock sensor",
+   "short": "Knock sensor",
+   "vnum": "224",
+   "location": {
+    "text": "Engine block, under the no. 2 intake runner",
+    "pos": [
+     115,
+     20,
+     60
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "s",
+     "name": "sig",
+     "fn": "Signal (screened)",
+     "sch": [
+      1150,
+      242
+     ]
+    },
+    {
+     "id": "g",
+     "name": "gnd",
+     "fn": "Ground",
+     "sch": [
+      1150,
+      272
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "pz",
+     "a": "s",
+     "b": "g",
+     "ohms": 500000
+    }
+   ],
+   "tests": [
+    {
+     "id": "torque",
+     "title": "Mounting torque",
+     "how": "The sensor works by contact with the block.",
+     "expect": "Tighten to 20 N·m (15 ft-lb). A loose sensor sets code 1-4-3.",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-PINS"
+   ],
+   "icon": "sensor",
+   "w": 110,
+   "sch": {
+    "x": 1040,
+    "y": 220,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "CTS221",
+   "kind": "load",
+   "name": "Coolant temperature sensor (dual, for both control units)",
+   "short": "Coolant sensor",
+   "vnum": "221",
+   "location": {
+    "text": "Left side of the cylinder head, below the no. 3 intake port",
+    "pos": [
+     120,
+     22,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "ezk",
+     "name": "EZK",
+     "fn": "To EZK pin 2 (BL-R)",
+     "sch": [
+      480,
+      542
+     ]
+    },
+    {
+     "id": "g",
+     "name": "gnd",
+     "fn": "Ground",
+     "sch": [
+      360,
+      542
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "ntc2",
+     "a": "ezk",
+     "b": "g",
+     "ohms": 330
+    }
+   ],
+   "tests": [
+    {
+     "id": "ohm",
+     "title": "Resistance vs temperature",
+     "how": "Unplug, ohmmeter across the LH side.",
+     "expect": "−10 °C 8.3–10.6 kΩ · 0 °C 5.8–6 kΩ · 40 °C 1.05–1.2 kΩ · 80 °C 290–364 Ω.",
+     "sources": [
+      "C-LH"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH"
+   ],
+   "icon": "sensor",
+   "w": 120,
+   "sch": {
+    "x": 360,
+    "y": 520,
+    "w": 120,
+    "h": 50
+   }
+  },
+  {
+   "id": "LH214",
+   "kind": "module",
+   "name": "LH 2.4 fuel injection control unit",
+   "short": "LH control unit",
+   "vnum": "214",
+   "location": {
+    "text": "Behind the right (passenger) kick panel",
+    "pos": [
+     170,
+     -66,
+     42
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "Rpm signal from EZK 17",
+     "sch": [
+      490,
+      662
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "p1",
+     "a": "1",
+     "b": "gnd",
+     "ohms": 20000
+    }
+   ],
+   "tests": [
+    {
+     "id": "inj",
+     "title": "All four injectors from the plug",
+     "how": "Key off, plug off. Ohmmeter pin 9 to pin 18.",
+     "expect": "4 Ω (four 16 Ω in parallel). 5.3 Ω = one open, 8 Ω = two, 16 Ω = three.",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "codes",
+     "title": "Read codes on socket 2",
+     "how": "Diagnostic unit behind the left strut tower: lead in socket 2, key on, press 1 s.",
+     "expect": "1-1-1 = no codes. Only 1-1-2, 1-1-3, 1-2-1, 1-2-3, 2-1-2 and 2-2-1 light the CHECK ENGINE lamp.",
+     "sources": [
+      "C-PINS",
+      "HAYNES"
+     ]
+    }
+   ],
+   "notes": "Probe the plug from the side, never the terminal faces. Pin 1 is top right of the plug face, 18 top left, 19 bottom right, 35 bottom left.",
+   "sources": [
+    "C-PINS",
+    "T-240",
+    "B-390-52",
+    "H-4A-25"
+   ],
+   "w": 150,
+   "sch": {
+    "x": 360,
+    "y": 640,
+    "w": 130,
+    "h": 50
+   }
+  },
+  {
+   "id": "G_MAN2",
+   "kind": "ground",
+   "name": "Intake manifold ground stud 2",
+   "short": "Intake manifold ground stud 2",
+   "location": {
+    "text": "Intake manifold, stud 2 of 3 (EZK unit, O2 heater, throttle switch)",
+    "pos": [
+     124,
+     22,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      590,
+      760
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_MAN2.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4",
+    "HAYNES"
+   ],
+   "base": "ENGINE",
+   "tag": "Manifold 2"
+  },
+  {
+   "id": "G_MAN3",
+   "kind": "ground",
+   "name": "Intake manifold ground stud 3",
+   "short": "Intake manifold ground stud 3",
+   "location": {
+    "text": "Intake manifold, stud 3 of 3 (ignition power stage)",
+    "pos": [
+     130,
+     22,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      1150,
+      720
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_MAN3.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "ENGINE",
+   "tag": "Manifold 3"
+  },
+  {
+   "id": "G_BATT",
+   "kind": "ground",
+   "name": "Battery ground to body",
+   "short": "Battery ground to body",
+   "location": {
+    "text": "Left front wheelhousing, next to the battery",
+    "pos": [
+     70,
+     58.5,
+     66
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      170,
+      760
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_BATT.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Battery to body"
+  },
+  {
+   "id": "G_STRAP",
+   "kind": "ground",
+   "name": "Engine ground strap",
+   "short": "Engine ground strap",
+   "location": {
+    "text": "Between the engine and the body, left side (exact spot not confirmed)",
+    "pos": [
+     110,
+     42,
+     56
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      260,
+      800
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_STRAP.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Engine strap"
+  }
+ ],
+ "wires": [
+  {
+   "id": "w_batneg",
+   "from": "BAT1.neg",
+   "to": "G_BATT.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     150.0,
+     122
+    ],
+    [
+     150.0,
+     760
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     66
+    ],
+    [
+     55,
+     58.5,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "w_strap",
+   "from": "ENGINE",
+   "to": "G_STRAP.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     124,
+     16,
+     56
+    ],
+    [
+     110,
+     16,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_f212",
+   "from": "BAT1.pos",
+   "to": "F212.in",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     70,
+     44,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "w_f212_ezk5",
+   "from": "F212.out",
+   "to": "EZK211.5",
+   "color": "R",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "note": "Battery memory feed (+30) through the 25A system fuse.",
+   "size_confidence": "estimate",
+   "sch": [
+    [
+     445.0,
+     92.0
+    ],
+    [
+     445.0,
+     82
+    ]
+   ],
+   "route": [
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_jb",
+   "from": "BAT1.pos",
+   "to": "JB2.in",
+   "color": "R",
+   "size": 6.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     160,
+     92
+    ],
+    [
+     160,
+     322
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     55,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     84
+    ],
+    [
+     70,
+     64,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_ign",
+   "from": "JB2.out",
+   "to": "IGN3.30",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     34,
+     76
+    ],
+    [
+     184,
+     34,
+     79
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_ign15",
+   "from": "IGN3.15",
+   "to": "S15.j",
+   "color": "BL",
+   "size": 2.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-50"
+   ],
+   "sch": [
+    [
+     475.0,
+     322
+    ],
+    [
+     475.0,
+     352
+    ]
+   ],
+   "route": [
+    [
+     180,
+     34,
+     79
+    ],
+    [
+     180,
+     20,
+     79
+    ]
+   ]
+  },
+  {
+   "id": "w_s15_ezk6",
+   "from": "S15.j",
+   "to": "EZK211.6",
+   "color": "BL",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "C-LH"
+   ],
+   "note": "Through pin 1 of the white 9-pole connector under the right dash (1989–90).",
+   "sch": [
+    [
+     570.0,
+     352
+    ],
+    [
+     570.0,
+     112
+    ]
+   ],
+   "route": [
+    [
+     186,
+     20,
+     60
+    ],
+    [
+     186,
+     8,
+     60
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_s15_ps4",
+   "from": "S15.j",
+   "to": "PS216.4",
+   "color": "BL",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "size_confidence": "estimate",
+   "sch": [],
+   "route": [
+    [
+     186,
+     20,
+     60
+    ],
+    [
+     186,
+     8,
+     60
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     30,
+     50,
+     74
+    ],
+    [
+     30,
+     50,
+     78
+    ],
+    [
+     40,
+     50,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL1"
+    ],
+    [
+     "EL1",
+     "EF_L"
+    ]
+   ]
+  },
+  {
+   "id": "w_s15_coil",
+   "from": "S15.j",
+   "to": "COIL4.15",
+   "color": "BL",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-50"
+   ],
+   "size_confidence": "estimate",
+   "sch": [
+    [
+     540,
+     352
+    ],
+    [
+     540,
+     542
+    ]
+   ],
+   "route": [
+    [
+     186,
+     20,
+     60
+    ],
+    [
+     186,
+     8,
+     60
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     110,
+     56,
+     86
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_trig",
+   "from": "EZK211.16",
+   "to": "PS216.5",
+   "color": "GR",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "note": "Screened lead; the screen is grounded at power stage pin 3.",
+   "sch": [
+    [
+     915.0,
+     82
+    ],
+    [
+     915.0,
+     382
+    ]
+   ],
+   "route": [
+    [
+     168,
+     -50,
+     50
+    ],
+    [
+     168,
+     -50,
+     60
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     30,
+     50,
+     74
+    ],
+    [
+     30,
+     50,
+     78
+    ],
+    [
+     40,
+     50,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL1"
+    ],
+    [
+     "EL1",
+     "EF_L"
+    ]
+   ]
+  },
+  {
+   "id": "w_ps_coil",
+   "from": "PS216.1",
+   "to": "COIL4.1",
+   "color": "R-W",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "HAYNES"
+   ],
+   "note": "Also runs to the cluster as the tach lead (this car has a clock, not a tach).",
+   "sch": [
+    [
+     1170,
+     352
+    ],
+    [
+     1170,
+     480
+    ],
+    [
+     930,
+     480
+    ],
+    [
+     930,
+     572
+    ]
+   ],
+   "route": [
+    [
+     40,
+     62,
+     74
+    ],
+    [
+     30,
+     62,
+     74
+    ],
+    [
+     30,
+     50,
+     74
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     110,
+     56,
+     86
+    ]
+   ],
+   "harness": [
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_ps_gnd",
+   "from": "PS216.2",
+   "to": "G_MAN3.lug",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1085.0,
+     412
+    ],
+    [
+     1085.0,
+     720
+    ]
+   ],
+   "route": [
+    [
+     40,
+     62,
+     74
+    ],
+    [
+     30,
+     62,
+     74
+    ],
+    [
+     30,
+     50,
+     74
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     96,
+     36,
+     86
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     22,
+     87
+    ],
+    [
+     144,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ]
+   ]
+  },
+  {
+   "id": "w_ezk20",
+   "from": "EZK211.20",
+   "to": "G_MAN2.lug",
+   "color": "BN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-280-10",
+    "T-240"
+   ],
+   "note": "BN, same colour as the pin 17 wire: tell them apart by position.",
+   "sch": [
+    [
+     605.0,
+     142
+    ],
+    [
+     605.0,
+     760
+    ]
+   ],
+   "route": [
+    [
+     168,
+     -50,
+     50
+    ],
+    [
+     168,
+     -50,
+     60
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_rpm23",
+   "from": "RPM_S.a",
+   "to": "EZK211.23",
+   "color": "R-Y",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "HAYNES",
+    "T-240"
+   ],
+   "sch": [
+    [
+     1010.0,
+     132
+    ],
+    [
+     1010.0,
+     142
+    ]
+   ],
+   "route": [
+    [
+     150,
+     20,
+     46
+    ],
+    [
+     144,
+     20,
+     46
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_rpm10",
+   "from": "RPM_S.b",
+   "to": "EZK211.10",
+   "color": "BL-Y",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "HAYNES",
+    "T-240"
+   ],
+   "sch": [
+    [
+     1010.0,
+     162
+    ],
+    [
+     1010.0,
+     172
+    ]
+   ],
+   "route": [
+    [
+     150,
+     20,
+     46
+    ],
+    [
+     144,
+     20,
+     46
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_knock",
+   "from": "KNOCK224.s",
+   "to": "EZK211.13",
+   "color": "GN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "sch": [
+    [
+     1010.0,
+     242
+    ],
+    [
+     1010.0,
+     202
+    ]
+   ],
+   "route": [
+    [
+     104,
+     20,
+     60
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_knockg",
+   "from": "KNOCK224.g",
+   "to": "EZK211.12",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "note": "Screen of the knock sensor lead.",
+   "sch": [
+    [
+     1020.0,
+     272
+    ],
+    [
+     1020.0,
+     232
+    ]
+   ],
+   "route": [
+    [
+     104,
+     20,
+     60
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_cts",
+   "from": "CTS221.ezk",
+   "to": "EZK211.2",
+   "color": "R-BL",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     665.0,
+     542
+    ],
+    [
+     665.0,
+     262
+    ]
+   ],
+   "route": [
+    [
+     120,
+     20,
+     70
+    ],
+    [
+     104,
+     20,
+     70
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     60
+    ],
+    [
+     172,
+     -68,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_ctsg",
+   "from": "CTS221.g",
+   "to": "ENGINE",
+   "color": "MET",
+   "size": 4,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "note": "The sensor body grounds through its thread in the head.",
+   "sch": [
+    [
+     340,
+     542
+    ]
+   ],
+   "route": []
+  },
+  {
+   "id": "w_rpmout",
+   "from": "EZK211.17",
+   "to": "LH214.1",
+   "color": "BN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-280-10",
+    "B-390-52"
+   ],
+   "note": "Rpm signal to the LH unit. Without it: no pump, no injection, no start.",
+   "sch": [
+    [
+     680.0,
+     112
+    ],
+    [
+     680.0,
+     662
+    ]
+   ],
+   "route": [
+    [
+     170,
+     -50,
+     50
+    ],
+    [
+     170,
+     -50,
+     42
+    ]
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "t_coil",
+   "label": "Coil primary: key → coil → power stage → ground",
+   "for": [
+    "COIL4",
+    "PS216"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_jb",
+    "JB2",
+    "w_jb_ign",
+    "IGN3",
+    "w_ign15",
+    "S15",
+    "w_s15_coil",
+    "COIL4",
+    "w_ps_coil",
+    "PS216",
+    "w_ps_gnd",
+    "G_MAN3",
+    "ENGINE",
+    "w_strap",
+    "G_STRAP",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_ezk",
+   "label": "EZK power, ground and trigger",
+   "for": [
+    "EZK211"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_f212",
+    "F212",
+    "w_f212_ezk5",
+    "EZK211",
+    "w_s15_ezk6",
+    "S15",
+    "w_ezk20",
+    "G_MAN2",
+    "w_trig",
+    "PS216"
+   ]
+  }
+ ],
+ "watch": [
+  "COIL4",
+  "F212"
+ ],
+ "mystery_pool": [
+  "PS216.dead",
+  "EZK211.dead",
+  "RPM_S.open",
+  "G_MAN3.loose",
+  "G_MAN2.loose",
+  "F212.blown",
+  "COIL4.open",
+  "IGN3.worn15",
+  "w_trig.open",
+  "w_s15_ezk6.open"
+ ],
+ "labels3d": [
+  "EZK211",
+  "PS216",
+  "COIL4",
+  "RPM_S",
+  "F212",
+  "G_MAN2",
+  "G_MAN3",
+  "IGN3"
+ ],
+ "scenarios": [
+  {
+   "id": "ig_ps",
+   "circuit": "ignition",
+   "title": "Cranks fine, no spark (often when hot)",
+   "complaint": "The engine spins over normally but there's no spark at the plugs. Sometimes it comes back after cooling.",
+   "faults": [
+    "PS216.dead"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "COIL4",
+     "expect": false
+    }
+   ],
+   "cause": "The ignition power stage (amplifier) has failed. It switches the coil and runs hot.",
+   "checks": [
+    "Spark tester on the coil lead while cranking. Check power stage feed and ground, then swap a known-good unit."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    },
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    }
+   ],
+   "state": "crank"
+  },
+  {
+   "id": "ig_rpm",
+   "circuit": "ignition",
+   "title": "No spark and no fuel pump while cranking",
+   "complaint": "Cranks, no start. The pumps prime at key on but stop while cranking, and there's no spark.",
+   "faults": [
+    "RPM_S.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "COIL4",
+     "expect": false
+    }
+   ],
+   "cause": "The rpm (crank) sensor at the flywheel is open. Without its signal the EZK fires nothing and the LH unit drops the pump.",
+   "checks": [
+    "Unplug the sensor: about 200–270 Ω across the pins (check the CHARM notes).",
+    "The lead often cracks near the bellhousing."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    }
+   ],
+   "state": "crank"
+  },
+  {
+   "id": "ig_coil",
+   "circuit": "ignition",
+   "title": "Cranks, no spark, power stage OK",
+   "complaint": "No spark. The power stage tested fine.",
+   "faults": [
+    "COIL4.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "COIL4",
+     "expect": false
+    }
+   ],
+   "cause": "The coil primary winding is open.",
+   "checks": [
+    "Coil primary resistance: about 0.6–1 Ω. Open = coil."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "crank"
+  },
+  {
+   "id": "ig_psgnd",
+   "circuit": "ignition",
+   "title": "Intermittent no-spark after engine work",
+   "complaint": "Since the intake was off, it sometimes cranks without firing.",
+   "faults": [
+    "G_MAN3.loose"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "COIL4",
+     "expect": false
+    }
+   ],
+   "cause": "The power stage ground is loose. It shares the ground studs disturbed by intake work.",
+   "checks": [
+    "Voltage drop from the power stage ground pin to battery − while cranking: under 0.1 V."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "crank"
+  },
+  {
+   "id": "ig_ezk",
+   "circuit": "ignition",
+   "title": "No spark, power stage and coil test good",
+   "complaint": "No spark while cranking. The power stage and coil both tested good on the bench.",
+   "faults": [
+    "EZK211.dead"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "COIL4",
+     "expect": false
+    },
+    {
+     "kind": "v",
+     "what": [
+      "PS216.5",
+      "PS216.2"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "The EZK ignition unit has stopped sending the trigger signal to the power stage.",
+   "checks": [
+    "Trigger at power stage pin 5 while cranking (a logic probe or LED test light flickers).",
+    "Check EZK feeds (pins 5 and 6) and ground (pin 20) before condemning the unit."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    }
+   ],
+   "state": "crank"
+  },
+  {
+   "id": "ig_15",
+   "circuit": "ignition",
+   "title": "Stalls over bumps, restarts right away",
+   "complaint": "The engine cuts out over bumps or railway crossings and restarts straight away.",
+   "faults": [
+    "IGN3.worn15"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "COIL4.15",
+      "BODY"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "Worn contacts on terminal 15 in the ignition switch. The coil, EZK and LH unit feeds drop out for a moment.",
+   "checks": [
+    "Voltage at the coil + while cranking and while running: should be close to battery voltage.",
+    "Replace the electrical part of the ignition switch."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    },
+    {
+     "title": "VolvoForums: 240 DL wagon stalls in traffic",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/scarey-240-dl-wagon-stalls-traffic-4329"
+    }
+   ],
+   "state": "crank"
+  }
+ ]
+}

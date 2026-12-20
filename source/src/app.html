@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volvo 240 DL (1990) interactive wiring diagram</title>
+<meta name="description" content="Interactive wiring diagrams for a 1990 Volvo 240 wagon, one circuit at a time: power feeds and starting, charging, fuel pump, ignition, fuel injection, lighting and the body circuits. Pick a circuit, tap any part or wire to light up what it connects to in a 2D service-manual schematic and a see-through 3D car, set the key position and switches, read simulated volts, amps and ohms, and hunt simulated faults.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#0f1316);--paper:light-dark(#ffffff,#151b20);--ink:light-dark(#16191d,#e6eaee);--mut:light-dark(#5d6670,#9aa6b2);
+--line:light-dark(#d9dcd8,#2a333b);--acc:light-dark(#1b4f9e,#78a6ff);--amp:#f0a500;--ok:light-dark(#1d7a45,#4cc282);--bad:light-dark(#b42318,#ff7a6b);
+--case:light-dark(#2b2f33,#000000);--chip:light-dark(#eef0ec,#1d252c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;padding:14px max(2vw,12px) 10px;border-bottom:1px solid var(--line);background:var(--paper)}
+header h1{font-size:30px}header .sub{color:var(--mut);font-size:14px}
+.seg{display:flex;gap:4px;overflow-x:auto;margin-left:auto;padding:2px}
+.seg button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.state-help{width:100%;color:var(--mut);font-size:14px;margin:0}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:8px max(2vw,12px);border-bottom:1px solid var(--line)}
+.chip{flex:none;display:flex;gap:6px;align-items:center;border-radius:999px;background:var(--chip);padding:5px 12px;font-size:14px;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--mut);display:inline-block}
+.chip.on i{background:var(--amp);box-shadow:0 0 0 3px color-mix(in srgb,var(--amp) 30%,transparent)}
+.chip.bad{border-color:var(--bad);color:var(--bad)}.chip.bad i{background:var(--bad)}
+.chip.act{background:var(--acc);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:calc(100vh - 150px)}
+.stage{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--paper)}
+.tab,.tb{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tb[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.tools .gap{flex:1}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px;cursor:pointer}
+.tools input{width:18px;height:18px;accent-color:var(--acc)}
+.view{position:relative;flex:1;min-height:420px;background:var(--paper);overflow:hidden;touch-action:none}
+.view>svg,.view>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#v3{display:none}
+.lab3{position:absolute;transform:translate(-50%,calc(-100% - var(--dy,10px)));font:600 12px/1.2 "Barlow Condensed",sans-serif;background:var(--paper);border:1px solid var(--line);padding:2px 6px;border-radius:5px;pointer-events:none;white-space:nowrap}
+.lab3.sel{border-color:var(--acc);color:var(--acc);z-index:2}
+.lab3::after{content:'';position:absolute;left:50%;top:100%;height:var(--dy,10px);border-left:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.lab3.car::after,.lab3.val3::after{display:none}
+.lab3 .st{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0;background:var(--mut)}.lab3 .st.on{background:#f0a500;box-shadow:0 0 6px #f0a500}.lab3 .st.bad{background:var(--bad)}
+.lab3.tri{background:var(--ink);color:var(--paper);border-color:var(--ink);z-index:3}
+.lab3.flt{border-color:var(--bad);color:var(--bad)}
+#v3{background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#24303a),light-dark(#e3e7eb,#141a1f) 75%,light-dark(#d3d8de,#0d1114))}
+.look{gap:8px;flex-wrap:wrap}.look .seg2 button{font-size:13px;min-height:32px;padding:3px 9px}.look input[hidden]{display:none}
+.paintrow{gap:6px}.paintrow button{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.paintrow button[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:2px}
+.leg3{position:absolute;left:10px;bottom:10px;right:64px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;background:color-mix(in srgb,var(--paper) 88%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 10px;pointer-events:none}
+.leg3 i{display:inline-block;vertical-align:-1px;margin-right:5px}.leg3 .flow{width:22px;height:5px;background:repeating-linear-gradient(90deg,#f0a500 0 6px,transparent 6px 10px);border-radius:3px}
+.leg3 .dot{width:9px;height:9px;border-radius:50%;background:var(--mut)}.leg3 .dot.on{background:#f0a500}.leg3 .dot.bad{background:var(--bad)}.leg3 .ring{width:10px;height:10px;border-radius:50%;border:2px solid var(--bad)}
+@media(max-width:600px){.leg3{display:none}}
+#clabs{position:absolute;inset:0;pointer-events:none;overflow:hidden}.lab3.car{font-weight:500;font-size:11px;color:var(--mut);background:color-mix(in srgb,var(--paper) 80%,transparent);border-color:transparent;transform:translate(-50%,-50%)}
+.ov3{position:absolute;left:10px;top:10px;right:64px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}.ov3>*{pointer-events:auto}
+.pre{display:flex;flex-wrap:wrap;gap:4px}.pre button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 10px;min-height:40px;cursor:pointer;font-size:14px}
+.xr{display:flex;gap:8px;align-items:center;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px}.xr input{width:120px;accent-color:var(--acc)}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:20px;cursor:pointer}
+.meter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);background:var(--paper)}
+.meter select{max-width:240px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:4px 6px;font-size:16px}
+.mmode{display:flex;gap:2px;background:var(--chip);border-radius:9px;padding:2px}.mmode button{border:0;background:none;border-radius:7px;padding:6px 12px;min-height:40px;cursor:pointer}.mmode button[aria-pressed=true]{background:#20262b;color:#b8f5c8}
+.pick{border:1px dashed var(--acc);color:var(--acc);background:none;border-radius:8px;padding:4px 10px;min-height:40px;cursor:pointer;white-space:nowrap}.pick[aria-pressed=true]{background:var(--acc);color:#fff;border-style:solid}
+.mhint{width:100%;margin:0;font-size:13px;color:var(--mut)}.picking .view{outline:3px solid var(--acc);outline-offset:-3px}
+.meter .read{font:600 28px/1 "Barlow Condensed",sans-serif;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;padding:6px 12px;border-radius:8px;background:#20262b;color:#b8f5c8;min-width:130px;text-align:right}
+.probe{display:flex;gap:6px;align-items:center;font-size:14px}.probe b{width:12px;height:12px;border-radius:50%;display:inline-block}
+.panel{padding:16px 18px 40px;overflow:auto;max-height:calc(100vh - 150px);background:var(--bg)}
+.panel h2{font-size:28px;margin:4px 0 6px}.panel h3{font-size:19px;margin:20px 0 8px}
+.kind{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;font-size:12px;border-radius:5px;padding:1px 7px;border:1px solid var(--line);margin-left:4px;white-space:nowrap}
+.badge.est{border-color:#c98a00;color:#9a6a00}.badge.doc{border-color:var(--ok);color:var(--ok)}
+.loc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.kv span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv .m{color:var(--mut)}
+.test{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.test h4{margin:0 0 4px;font-size:16px}.test p{margin:2px 0;font-size:15px}
+.test .exp{font-weight:600}.test .sim{font-size:14px;color:var(--acc);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.test .sim button,.lnk{border:1px solid var(--acc);color:var(--acc);background:none;border-radius:7px;padding:4px 10px;min-height:36px;cursor:pointer}
+.src{font-size:12px;color:var(--mut)}
+.fault{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;cursor:pointer;min-height:40px}
+.fault input{width:20px;height:20px;accent-color:var(--bad)}
+.list a{color:var(--acc);cursor:pointer;text-decoration:none}.list li{margin:3px 0}
+.note{font-size:15px;color:var(--mut)}
+.swatch{display:inline-block;width:46px;height:12px;border-radius:3px;border:1px solid var(--case);vertical-align:middle;margin-right:6px}
+.steps{counter-reset:s;padding:0;list-style:none}.steps li{counter-increment:s;display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.steps li::before{content:counter(s);font:600 14px "Barlow Condensed";width:22px;height:22px;border-radius:50%;background:var(--chip);display:grid;place-items:center;flex:none}
+.steps li.bad::before{background:var(--bad);color:#fff}.steps li span:last-child{margin-left:auto;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.intro p{margin:0 0 10px}.howto{padding-left:20px;margin:6px 0 12px}.howto li{margin-bottom:8px}
+svg text{font-family:"Barlow Condensed",Barlow,sans-serif;fill:var(--ink)}
+svg text.h{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.ent{cursor:pointer}
+.box{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.sel .box,.sel .gsym,.sel .cbox{stroke:var(--acc);stroke-width:3}
+.dim{opacity:.16}
+.flow{fill:none;stroke:var(--amp);stroke-width:2.2;stroke-dasharray:3 9;stroke-linecap:round;animation:fl .9s linear infinite}
+.flow.rev{animation-direction:reverse}
+@keyframes fl{to{stroke-dashoffset:-12}}
+.spin{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flow,.spin{animation:none}}
+.pinv{font-size:11px;fill:var(--acc)}
+.metermode .pinhit{r:9;fill:color-mix(in srgb,var(--acc) 25%,transparent)}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.stage{border-right:0}.view{min-height:70vh;flex:none;height:70vh}.panel{max-height:none;border-top:1px solid var(--line)}}
+@media(max-width:600px){header h1{font-size:24px}.seg{margin-left:0;width:100%;flex-wrap:wrap;overflow:visible}.meter .read{font-size:22px;min-width:100px}.meter select{max-width:44vw}}
+.search{position:relative;flex:1 1 220px;max-width:420px}
+.search input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 12px 6px 36px;font:inherit;font-size:16px;color:inherit}
+.search::before{content:"";position:absolute;left:13px;top:13px;width:11px;height:11px;border:2px solid var(--mut);border-radius:50%}
+.search::after{content:"";position:absolute;left:24px;top:25px;width:6px;height:2px;background:var(--mut);transform:rotate(45deg)}
+.qres{position:absolute;z-index:20;left:0;right:0;top:46px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);max-height:60vh;overflow:auto;padding:4px}
+.qres button{display:flex;width:100%;text-align:left;gap:10px;align-items:baseline;border:0;background:none;padding:9px 10px;border-radius:7px;cursor:pointer;min-height:44px}
+.qres button[aria-selected=true],.qres button:hover{background:var(--chip)}
+.qres small{color:var(--mut);margin-left:auto;white-space:nowrap;font-size:13px}
+.vals{display:flex;align-items:center;gap:2px;background:var(--chip);border-radius:9px;padding:2px;font-size:14px}
+.vals span{padding:0 6px;color:var(--mut)}
+.vals button{border:0;background:none;border-radius:7px;padding:6px 10px;min-height:38px;cursor:pointer}
+.vals button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.val{font-size:12.5px;font-weight:600;fill:var(--acc);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.hlglow{fill:none;stroke:var(--acc);stroke-opacity:.22;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.conn{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.conn a{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:14px;cursor:pointer;color:inherit;text-decoration:none}
+.conn a:hover{border-color:var(--acc);color:var(--acc)}
+.big{display:inline-block;border:0;background:var(--acc);color:#fff;border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600;margin:12px 6px 0 0}
+.big.ghost{background:none;color:var(--acc);border:1px solid var(--acc)}
+.lab3.val3{border-color:transparent;background:color-mix(in srgb,var(--paper) 85%,transparent);color:var(--acc);transform:translate(-50%,-50%)}
+@media(max-width:600px){.vals span{display:none}.search{order:5;flex-basis:100%;max-width:none}}
+.ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.circ{display:flex;gap:8px;align-items:center}.circ select{font:600 15px Barlow,sans-serif;min-height:40px;max-width:min(78vw,380px);border:1px solid var(--acc);color:var(--acc);border-radius:8px;background:var(--bg);padding:4px 8px}
+.ctls{display:flex;flex-wrap:wrap;gap:8px 18px;width:100%}.ctl{display:flex;gap:8px;align-items:center;min-width:0}.ctl>span{font-size:14px;color:var(--mut);white-space:nowrap}
+.seg2{display:flex;gap:3px;overflow-x:auto;background:var(--chip);border-radius:9px;padding:2px}.seg2 button{flex:none;border:0;background:none;border-radius:7px;padding:6px 11px;min-height:40px;cursor:pointer;white-space:nowrap;font-size:15px}
+.seg2 button[aria-pressed=true]{background:var(--amp);color:#1b1300;font-weight:600}
+.scen{background:light-dark(#fff6e5,#2a2213);border:1px solid light-dark(#e9b44c,#8a6a2a);border-radius:10px;padding:10px 12px;margin:0 0 14px}.scen h3{margin:4px 0 6px}.scen h4{margin:10px 0 4px}.scen ol{padding-left:20px;margin:4px 0 8px}.scen p{margin:0 0 8px}.sgrp{margin:12px 0 2px;font-size:14px;color:var(--mut)}
+/* shared parts between systems */
+#shared{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}body.shopen{overflow:hidden}
+.shin{max-width:980px;margin:0 auto;padding:16px max(2vw,14px) 60px}.shin>p{max-width:70ch}
+.shtop{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:1}.shtop h2{font-size:28px}.shtop .big{margin:0}
+.shpick{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0 16px}.shpick label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.shpick select{min-height:44px;border:1px solid var(--acc);border-radius:8px;background:var(--paper);color:var(--ink);padding:6px 8px;font-size:15px}
+.shv{border:1px solid var(--line);border-left:5px solid var(--amp);background:var(--paper);border-radius:10px;padding:10px 14px;margin:0 0 14px}.shv.ok{border-left-color:var(--ok)}.shv.no{border-left-color:var(--mut)}.shv ul{margin:6px 0 0;padding-left:20px}
+.shc h4{font-size:17px}.shf{list-style:none;margin:4px 0 6px;padding:0}.shf>li{border-top:1px solid var(--line);padding:8px 0}
+.sheff{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:3px 12px;font-size:15px;margin:4px 0 6px}.sheff .m{color:var(--mut)}
+#shared details{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}#shared summary{cursor:pointer;font-weight:600;min-height:32px}
+.shmap{overflow:auto;max-width:100%}.shmap table{border-collapse:collapse;font-size:12px}.shmap th{font-weight:500;text-align:right;padding:2px 6px;white-space:nowrap}
+.shmap thead th{height:150px;vertical-align:bottom;padding:0}.shmap thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);padding:4px 0;white-space:nowrap}
+.shmap td{padding:1px}.shmap td button{width:28px;height:28px;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:11px;padding:0}.shmap td.d{background:var(--line)}
+.shline{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}.shline .lnk{margin-top:6px}
+.shfuse{border-collapse:collapse;width:100%;font-size:15px}.shfuse th,.shfuse td{text-align:left;border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}.lnk3{color:var(--acc);cursor:pointer;text-decoration:underline}
+.trisyms{list-style:none;padding:0;margin:6px 0}.trisyms li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.trisyms li>span:nth-child(2){flex:1}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;margin-right:4px;vertical-align:-2px}
+#triSys{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:6px 10px}
+.trirows{margin:8px 0 4px}.trirow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}.trirow .seg2 button{font-size:14px}
+.tricard{display:flex;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;background:var(--paper)}.tricard>div:last-child{flex:1;min-width:0}
+.trinum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700}
+.triex{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.triex .tag{border:2px solid;border-radius:999px;padding:2px 10px;font-size:14px}
+.tribad{color:var(--bad);font-weight:600;margin:4px 0}.triback{margin:0 0 10px!important;display:inline-block}
+.tribadge{pointer-events:none}.trist{margin-top:4px;font-size:14px;min-height:34px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);max-width:100%}
+.circrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sharebtn{margin:0!important;min-height:40px;padding:6px 12px}
+@media(max-width:640px){.shpick{grid-template-columns:1fr}.shtop h2{font-size:22px}.sheff{grid-template-columns:1fr;gap:0}.sheff>.m{margin-top:6px;font-weight:600}}
+.warn{border:2px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+@media(max-width:600px){header h1,.ttl>.sub{display:none}.state-help{display:none}.seg button{padding:5px 10px;min-height:38px;font-size:15px}
+  .seg2 button{min-height:36px;padding:4px 10px}.tools{gap:5px;padding:6px 8px}.tab,.tb{min-height:38px;padding:4px 10px}.vals button{min-height:34px;padding:4px 8px}
+  .strip{padding:6px 8px}.chip{font-size:13px;padding:4px 10px}.tools label{font-size:13px;min-height:34px}.circ>.sub{display:none}.circ select{max-width:100%;width:calc(100vw - 24px)}
+  .ctl{width:100%;flex-direction:column;align-items:flex-start;gap:3px}.seg2{max-width:100%}.circ select{font-size:16px}.view{height:62vh;min-height:360px}header{padding:10px 10px 8px}.state-help{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="ttl"><div class="circrow"><label class="circ"><span class="sub">Circuit</span><select id="circ" aria-label="Choose a circuit"></select></label><button class="big ghost sharebtn" id="bShare" type="button" title="See which parts two systems share, and whether one fault could explain two problems">Shared parts</button><button class="big sharebtn" id="bTri" type="button" title="Mark what works and what doesn't in each system; the diagram overlays them and ranks the likely causes">Find the cause</button></div><h1 id="h1"></h1><div class="sub" id="sub"></div></div>
+  <div class="seg" id="states" role="group" aria-label="Key position"></div>
+  <p class="state-help" id="stateHelp"></p>
+  <div class="ctls" id="ctls" hidden></div>
+</header>
+<div class="strip" id="strip"></div>
+<main>
+  <section class="stage">
+    <div class="tools">
+      <button class="tab" id="tab2" aria-selected="true">2D diagram</button>
+      <button class="tab" id="tab3" aria-selected="false">3D car</button>
+      <div class="search"><input id="q" type="search" placeholder="Find a part: name, number, colour…" autocomplete="off" aria-label="Find a part"><div class="qres" id="qres" hidden role="listbox"></div></div>
+      <div class="vals" role="group" aria-label="Show values"><span>Show</span><button data-v="off" aria-pressed="true">Off</button><button data-v="V" aria-pressed="false">Volts</button><button data-v="A" aria-pressed="false">Amps</button><button data-v="O" aria-pressed="false">Ohms</button></div>
+      <button class="tb" id="bReset" title="Back to the start">Reset</button>
+      <label><input type="checkbox" id="cMods" checked> Owner mods</label>
+    </div>
+    <div class="view" id="view">
+      <svg id="v2" viewBox="0 0 1240 920" aria-label="Circuit diagram"></svg>
+      <canvas id="v3"></canvas>
+      <div id="clabs"></div><div id="labs"></div>
+      <div class="ov3" id="ov3" hidden><div class="pre"><button data-pre="overview">Whole car</button><button data-pre="engine">Engine bay</button><button data-pre="dash">Under dash</button><button data-pre="rear">Rear seat &amp; cargo</button><button data-pre="under">Underneath</button></div><div class="xr look"><span class="seg2" id="look"><button type="button" data-look="solid">Solid car</button><button type="button" data-look="xray">See-through</button><button type="button" data-look="wires">Wiring only</button></span><input type="range" id="xray" min="0.04" max="0.7" step="0.02" value="0.2" aria-label="How see-through"></div>
+      <div class="xr paintrow" id="paintrow"><span>Paint</span></div><label class="xr"><input type="checkbox" id="ident" style="width:18px;height:18px"> Tap car parts to name them</label><label class="xr"><input type="checkbox" id="cnames" style="width:18px;height:18px"> Label car parts</label></div>
+      <div class="leg3" id="leg3" hidden><span><i class="flow"></i>current flowing (moves in its direction)</span><span><i class="dot on"></i>on</span><span><i class="dot off"></i>off</span><span><i class="dot bad"></i>blown or faulted</span><span><i class="ring"></i>fault you switched on</span></div>
+      <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Show all" style="font-size:14px">All</button></div>
+    </div>
+  </section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+</div>
+<script type="application/json" id="circuits">/*__DATA__*/</script>
+<script>
+const ALL=JSON.parse(document.getElementById('circuits').textContent);
+const TPL=document.getElementById('app').innerHTML;
+const PARTIN={};for(const c of ALL.circuits)for(const p of c.components)(PARTIN[p.id]=PARTIN[p.id]||[]).push(c.meta.id);
+const GLOBAL={state:null,ctl:{},mods:true,tab:'2d',gen:0};
+/* ---------- shared parts between systems (data from test/overlap.js) ---------- */
+const OV=ALL.overlap||{effects:{},labels:{},repro:{},shared:{}};
+const SYS=ALL.circuits.filter(c=>c.meta.view!=='all');const SYSBY=Object.fromEntries(SYS.map(c=>[c.meta.id,c]));
+const SCN={};for(const c of SYS)for(const s of c.scenarios||[])SCN[s.id]=s;
+const EVERY=new Set(['BAT1','JB2','G_BATT','w_batneg','w_bat_jb']);// in every system: listed once, at the end
+const shEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shTitle=cid=>(SYSBY[cid]||{meta:{title:cid}}).meta.title;
+const shShort=cid=>shTitle(cid).replace(/ \(.*\)$/,'').replace(/^Gauges, warning lamps and belt reminder$/,'Gauges and warning lamps').replace(/^Parking, tail, plate and panel lights$/,'Parking and panel lights');
+function shEnt(cid,id){const c=SYSBY[cid];if(!c)return null;return c.components.find(x=>x.id===id)||c.wires.find(x=>x.id===id)||null}
+function shAny(id){for(const c of SYS){const e=shEnt(c.meta.id,id);if(e)return e}return null}
+function shName(id){const e=shAny(id);if(!e)return id;if(e.from){const a=shAny(e.from.split('.')[0]),b=shAny(e.to.split('.')[0]);const n=x=>x&&!x.from?(x.short||x.name):'';return 'Wire '+e.color+(a||b?' ('+[n(a),n(b)].filter(Boolean).join(' → ')+')':'')}return e.short||e.name}
+function shKind(id){const e=shAny(id);if(!e)return '';if(e.from)return 'wire';return {fuse:'fuse',ground:'ground',splice:'hidden splice',relay:'relay',switch:'switch',connector:'connector',module:'control unit',battery:'battery',busbar:'busbar'}[e.kind]||'part'}
+function shUse(cid,id){const e=shEnt(cid,id);if(!e||e.from||!e.pins)return '';if(!['switch','relay','module','connector'].includes(e.kind))return '';const p=e.pins.map(p=>p.name||p.id).filter(x=>x!=='30'&&x!=='31');return p.length?(e.kind==='switch'?'terminal ':'pins ')+p.join(', '):''}
+const SHWORD={lamp:['lit','dark'],motor:['runs','stopped'],pump:['runs','stopped'],heater:['heats','cold'],horn:['sounds','silent'],solenoid:['pulled in','released'],clutch:['engaged','released'],relay:['pulled in','released'],fuse:['ok','blown'],alternator:['charging','not charging']};
+function shWord(cid,id,on){const e=shEnt(cid,id)||{};const w=SHWORD[e.icon]||SHWORD[e.kind]||['on','off'];return on?w[0]:w[1]}
+function shSt(cid,st){const s=(SYSBY[cid].states||[]).find(x=>x.id===st);return s?s.label.toLowerCase():st}
+/* what a fault does in one system, in words */
+function shEff(fid,cid){const d=((OV.effects[fid]||{})[cid])||[];const by={};for(const [st,id,b,f] of d){const k=id+'|'+f;(by[k]=by[k]||{id,b,f,st:[]}).st.push(st)}
+  return Object.values(by).map(x=>{const e=shEnt(cid,x.id)||{};const all=x.st.length===(SYSBY[cid].states||[]).length;
+    return `${shEsc(e.short||e.name||x.id)} <b>${shWord(cid,x.id,x.f)}</b>${all?'':' ('+x.st.map(s=>shSt(cid,s)).join(', ')+')'} <span class="note">normally ${shWord(cid,x.id,x.b)}</span>`})}
+function shFaults(id){const out=[];for(const fid in OV.labels)if(fid.slice(0,id.length+1)===id+'.')out.push(fid);return out}
+function shPick(v){if(!v)return null;const [t,x]=v.split(':');if(t==='scn'&&SCN[x])return {kind:'scn',id:x,cid:SCN[x].circuit,label:SCN[x].title};if(t==='sys'&&SYSBY[x])return {kind:'sys',id:x,cid:x,label:shTitle(x)};return null}
+function shOptions(sel){let h=`<option value="">Pick a problem or a system…</option><optgroup label="Systems">${SYS.map(c=>`<option value="sys:${c.meta.id}" ${sel==='sys:'+c.meta.id?'selected':''}>${shEsc(c.meta.title)}</option>`).join('')}</optgroup>`;
+  for(const c of SYS)if((c.scenarios||[]).length)h+=`<optgroup label="Problems: ${shEsc(shShort(c.meta.id))}">${c.scenarios.map(s=>`<option value="scn:${s.id}" ${sel==='scn:'+s.id?'selected':''}>${shEsc(s.title)}</option>`).join('')}</optgroup>`;return h}
+function shCount(a,b){return Object.keys(OV.shared).filter(k=>!EVERY.has(k)&&OV.shared[k].includes(a)&&OV.shared[k].includes(b)).length}
+function shCard(id,A,B,match){const sys=OV.shared[id]||[];const others=sys.filter(x=>x!==A.cid&&x!==B.cid);
+  const uA=shUse(A.cid,id),uB=shUse(B.cid,id);
+  const use=A.cid===B.cid?'':(uA||uB)&&uA!==uB?`<p class="note">${shEsc(shShort(A.cid))}: ${shEsc(uA||'—')} · ${shEsc(shShort(B.cid))}: ${shEsc(uB||'—')}${uA&&uB?'. Same part, different contacts.':''}</p>`:'';
+  let f='';for(const fid of shFaults(id)){const ea=shEff(fid,A.cid),eb=A.cid===B.cid?[]:shEff(fid,B.cid);if(!ea.length&&!eb.length)continue;const m=match[fid]||[];
+    f+=`<li><b>${shEsc(OV.labels[fid])}</b>${m.map(x=>` <span class="badge doc">matches “${shEsc(x)}”</span>`).join('')}
+      <div class="sheff"><span class="m">${shEsc(shShort(A.cid))}</span><span>${ea.join('<br>')||'<span class="note">no visible change</span>'}</span>${A.cid===B.cid?'':`<span class="m">${shEsc(shShort(B.cid))}</span><span>${eb.join('<br>')||'<span class="note">no visible change</span>'}</span>`}</div>
+      <button class="lnk" data-shtry="${A.cid}|${fid}|${id}">Try it in ${shEsc(shShort(A.cid))}</button>${A.cid===B.cid?'':` <button class="lnk" data-shtry="${B.cid}|${fid}|${id}">Try it in ${shEsc(shShort(B.cid))}</button>`}</li>`}
+  return `<div class="test shc"><h4>${shEsc(shName(id))} <span class="badge">${shKind(id)}</span></h4>${use}
+    ${f?`<p class="note" style="margin-top:6px">If it fails:</p><ul class="shf">${f}</ul>`:`<p class="note">None of its simulated faults changes anything you'd notice in these two systems.</p>`}
+    <p class="note">${others.length?`Also used by ${others.length} other system${others.length>1?'s':''}: ${others.map(shShort).join(', ')}. If those still work, that makes this part less likely.`:'Only these two systems use it.'}</p>
+    <button class="lnk" data-shwhole="${id}">Show it in the whole car</button></div>`}
+function shCompare(A,B){
+  if(!A||!B)return `<p class="note">Pick two things above. A problem you have now and another one, or two systems you think might be related.</p>`;
+  const ids=A.cid===B.cid?Object.keys(OV.shared).filter(k=>OV.shared[k].includes(A.cid)):Object.keys(OV.shared).filter(k=>OV.shared[k].includes(A.cid)&&OV.shared[k].includes(B.cid));
+  const rA=A.kind==='scn'?(OV.repro[A.id]||[]):[],rB=B.kind==='scn'?(OV.repro[B.id]||[]):[];
+  const match={};for(const f of rA)(match[f]=match[f]||[]).push(A.label);for(const f of rB)if(B.id!==A.id)(match[f]=match[f]||[]).push(B.label);
+  const hasEff=(f,cid)=>((OV.effects[f]||{})[cid]||[]).length>0;
+  let v='';
+  if(A.kind==='scn'||B.kind==='scn'){const both=A.kind==='scn'&&B.kind==='scn'?rA.filter(f=>rB.includes(f)):[];
+    const half=[...rA.filter(f=>!both.includes(f)&&A.cid!==B.cid&&hasEff(f,B.cid)),...rB.filter(f=>!both.includes(f)&&A.cid!==B.cid&&hasEff(f,A.cid))];
+    const nm=f=>`${shEsc(shName(f.slice(0,f.indexOf('.'))))}: ${shEsc(OV.labels[f])}`;
+    if(both.length)v=`<div class="shv ok"><b>One shared fault can cause both.</b><ul>${both.map(f=>`<li>${nm(f)}</li>`).join('')}</ul></div>`;
+    else if(half.length)v=`<div class="shv"><b>Possibly linked.</b> These cause one of the problems and also change something in the other system. Check whether that matches what you see:<ul>${[...new Set(half)].map(f=>`<li>${nm(f)}</li>`).join('')}</ul></div>`;
+    else v=`<div class="shv no"><b>No single shared part explains both.</b> The simulator finds no fault in a part the two share that causes ${A.kind==='scn'&&B.kind==='scn'?'both complaints':'this complaint and shows up in the other system'}. They are most likely two separate faults. The shared parts below are still worth a look if more things start acting up.</div>`}
+  const list=ids.filter(k=>!EVERY.has(k)).sort((x,y)=>{const mx=shFaults(x).some(f=>match[f]),my=shFaults(y).some(f=>match[f]);if(mx!==my)return mx?-1:1;return OV.shared[x].length-OV.shared[y].length});
+  const n=list.length;
+  return v+`<h3>${A.cid===B.cid?'Shared parts in this system':`${n} shared part${n===1?'':'s'}`} <span class="note" style="font-weight:400">most specific first</span></h3>`+
+    (n?list.map(k=>shCard(k,A,B,match)).join(''):`<p>These two systems share nothing beyond the battery, its ground and the junction box.</p>`)+
+    `<p class="note">Every system also runs through the battery, the battery ground strap and the junction box. If several unrelated things act up at once, check those first: battery voltage, then the ground strap and the junction-box stud.</p>`}
+function shMap(){const ids=SYS.map(c=>c.meta.id);let mx=1;const M={};for(const a of ids)for(const b of ids)if(a<b){const n=shCount(a,b);M[a+'|'+b]=n;mx=Math.max(mx,n)}
+  const cell=(a,b)=>{if(a===b)return '<td class="d"></td>';const n=M[a<b?a+'|'+b:b+'|'+a];return `<td><button data-shab="sys:${a}|sys:${b}" style="background:color-mix(in srgb,var(--acc) ${Math.round(n/mx*70)}%,transparent);color:${n/mx>.5?'#fff':'inherit'}" title="${shEsc(shShort(a))} and ${shEsc(shShort(b))}: ${n} shared">${n||''}</button></td>`};
+  return `<div class="shmap"><table><thead><tr><th></th>${ids.map(b=>`<th><span>${shEsc(shShort(b))}</span></th>`).join('')}</tr></thead><tbody>${ids.map(a=>`<tr><th>${shEsc(shShort(a))}</th>${ids.map(b=>cell(a,b)).join('')}</tr>`).join('')}</tbody></table></div>`}
+function shFuses(){const F=[];for(const c of SYS)for(const x of c.components)if(x.kind==='fuse'&&!F.some(f=>f.id===x.id))F.push(x);
+  const num=x=>parseInt(x.id.slice(1))||999;F.sort((a,b)=>num(a)-num(b));
+  return `<table class="shfuse"><thead><tr><th>Fuse</th><th>Amps</th><th>Feeds</th></tr></thead><tbody>${F.map(f=>`<tr><td><a class="lnk3" data-shpart="${f.id}">${shEsc(f.short||f.name)}</a></td><td>${f.rating_a||''}</td><td>${SYS.filter(c=>c.components.some(x=>x.id===f.id)).map(c=>shEsc(shShort(c.meta.id))).join(', ')}</td></tr>`).join('')}</tbody></table>`}
+function shPart(id,from){const sys=OV.shared[id]||SYS.filter(c=>shEnt(c.meta.id,id)).map(c=>c.meta.id);
+  let h=`<h3>${shEsc(shName(id))} <span class="badge">${shKind(id)}</span></h3><p>Used by ${sys.length} system${sys.length>1?'s':''}. Here is what each of its faults does in every one of them, so you can see which symptoms show up together.</p>`;
+  h+=`<ul class="conn">${sys.map(c=>`<li><a data-shopen="${c}|${id}">${shEsc(shShort(c))}${shUse(c,id)?' · '+shEsc(shUse(c,id)):''}</a></li>`).join('')}</ul>`;
+  for(const fid of shFaults(id)){const rows=sys.map(c=>[c,shEff(fid,c)]).filter(x=>x[1].length);
+    h+=`<div class="test"><h4>${shEsc(OV.labels[fid])}</h4>${rows.length?`<div class="sheff">${rows.map(([c,e])=>`<span class="m">${shEsc(shShort(c))}</span><span>${e.join('<br>')}</span>`).join('')}</div>`:'<p class="note">No visible change anywhere.</p>'}
+      ${rows.length?`<button class="lnk" data-shtry="${(rows.find(r=>r[0]===from)||rows[0])[0]}|${fid}|${id}">Try it</button>`:''}</div>`}
+  return h}
+function openShared(o){o=o||{};let box=document.getElementById('shared');if(!box){box=document.createElement('div');box.id='shared';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Shared parts between systems');document.body.appendChild(box)}
+  const st=openShared.st=Object.assign(openShared.st||{a:'',b:''},o.a!==undefined?{a:o.a}:{},o.b!==undefined?{b:o.b}:{},{part:o.part||null,from:o.from||null});
+  const A=shPick(st.a),B=shPick(st.b);
+  box.innerHTML=`<div class="shin"><div class="shtop"><h2>Shared parts between systems</h2><button class="big ghost" data-shclose="1" aria-label="Close">Close</button></div>
+  ${st.part?`<button class="lnk" data-shback="1">← Compare two problems</button>`+shPart(st.part,st.from):
+  `<p>Two things wrong at once? Pick them here. You'll see every part the two systems share, what each of that part's faults does in both, and whether one fault could explain both problems.</p>
+  <div class="shpick"><label>First<select data-sha="1">${shOptions(st.a)}</select></label><label>Second<select data-shb="1">${shOptions(st.b)}</select></label></div>
+  ${shCompare(A,B)}
+  <details><summary>Overlap map: how many parts each pair of systems share</summary><p class="note">Darker means more shared parts. Tap a square to compare those two systems.</p>${shMap()}</details>
+  <details><summary>What each fuse feeds</summary>${shFuses()}</details>`}</div>`;
+  box.hidden=false;document.body.classList.add('shopen');box.scrollTop=o.keepScroll?box.scrollTop:0;
+  if(!box.dataset.wired){box.dataset.wired=1;
+    box.addEventListener('change',e=>{if(e.target.dataset.sha)openShared({a:e.target.value});if(e.target.dataset.shb)openShared({b:e.target.value})});
+    box.addEventListener('click',e=>{const t=e.target.closest('[data-shclose],[data-shtry],[data-shwhole],[data-shab],[data-shpart],[data-shopen],[data-shback]');if(!t)return;
+      if(t.dataset.shclose)return closeShared();
+      if(t.dataset.shback)return openShared({part:null});
+      if(t.dataset.shab){const [a,b]=t.dataset.shab.split('|');openShared({a,b});return}
+      if(t.dataset.shpart)return openShared({part:t.dataset.shpart});
+      if(t.dataset.shwhole){closeShared();return openCircuit('all_circuits',t.dataset.shwhole)}
+      if(t.dataset.shopen){const [c,id]=t.dataset.shopen.split('|');closeShared();return openCircuit(c,id)}
+      if(t.dataset.shtry){const [c,fid,id]=t.dataset.shtry.split('|');const d=((OV.effects[fid]||{})[c])||[];GLOBAL.pending={fault:fid,sel:id,state:d.length?d[0][0]:null};closeShared();return openCircuit(c,id)}});
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)closeShared()})}
+  box.querySelector('[data-shclose]').focus({preventScroll:true})}
+function closeShared(){const b=document.getElementById('shared');if(b)b.hidden=true;document.body.classList.remove('shopen')}
+/* ---------- Find the cause: triangulate one fault from several symptoms (data from test/faultmap.js) ---------- */
+const FM=ALL.faultmap||{circuits:{},labels:{}};
+const TRI={open:false,syms:[],sys:''};// syms: {cid,part,kind:'dead'|'stuck'|'fine'}
+const TRICOL=['#e8590c','#7048e8','#0c8599','#d6336c','#2f9e44','#1971c2'];
+const TRIKEY={};for(const cid in FM.circuits){const M=FM.circuits[cid];for(const f in M.f){const k=(M.key||{})[f]||f;(TRIKEY[k]=TRIKEY[k]||new Set()).add(cid)}}
+const triBad=()=>TRI.syms.filter(s=>s.kind!=='fine');
+const triCol=s=>s.kind==='fine'?'var(--ok)':TRICOL[triBad().indexOf(s)%TRICOL.length];
+function triKinds(cid,part){const M=FM.circuits[cid];const e=shEnt(cid,part)||{};const wi=M?M.watch.indexOf(part):-1;const any=v=>M&&M.base.some(r=>r[wi]===v);
+  if(e.kind==='fuse')return [['dead','Keeps blowing'],['fine','Fine']];
+  const w=SHWORD[e.icon]||SHWORD[e.kind];const k=[];if(any(1))k.push(['dead',w&&w[0]==='lit'?'Never lights':w&&w[0]==='pulled in'?'Never clicks':"Doesn't work"]);
+  if(any(0))k.push(['stuck',w&&w[0]==='lit'?'Stays lit':"Won't switch off"]);k.push(['fine','Works']);return k}
+function triText(s){const e=shEnt(s.cid,s.part)||{};const n=e.short||e.name||s.part;const k=triKinds(s.cid,s.part).find(x=>x[0]===s.kind);
+  return n+': '+(s.kind==='fine'?'works normally':(k?k[1]:s.kind).toLowerCase())+(s.st?' ('+shSt(s.cid,s.st)+')':'')}
+/* every fault that explains at least one symptom, best first */
+function triRank(){const S=TRI.syms;if(!triBad().length)return [];const agg={};
+  for(const cid of new Set(S.map(s=>s.cid))){const M=FM.circuits[cid];if(!M)continue;
+    for(const fid in M.f){const k=(M.key||{})[fid]||fid;const a=agg[k]||(agg[k]={k,ent:fid.split('.')[0],where:{},ex:new Set(),bad:new Set(),hit:{}});a.where[cid]=fid;
+      for(const [ci,wi] of M.f[fid]){const part=M.watch[wi],b=M.base[ci][wi];
+        S.forEach((s,i)=>{if(s.cid!==cid||s.part!==part||(s.st&&M.conds[ci][0]!==s.st))return;if(s.kind==='fine')a.bad.add(i);else if((s.kind==='dead')===(b===1)){a.ex.add(i);if(a.hit[i]==null)a.hit[i]=ci}})}}}
+  const spread=a=>(TRIKEY[a.k]||new Set()).size;
+  return Object.values(agg).filter(a=>a.ex.size).sort((x,y)=>y.ex.size-x.ex.size||x.bad.size-y.bad.size||spread(x)-spread(y)||(x.k<y.k?-1:1))}
+function triName(a){const cid=Object.keys(a.where)[0],e=shEnt(cid,a.ent);if(!e)return shName(a.ent);if(!e.from)return e.short||e.name;
+  const n=r=>{const x=shEnt(cid,r.split('.')[0]);return x&&!x.from?(x.short||x.name):''};return 'Wire '+e.color+' ('+[n(e.from),n(e.to)].filter(Boolean).join(' → ')+')'}
+/* the parts and wires one symptom's circuit runs through, in its own system */
+function triSteps(s){const c=SYSBY[s.cid];if(!c)return new Set();let tr=c.traces.filter(t=>t.for.includes(s.part));if(!tr.length)tr=c.traces.filter(t=>t.steps.includes(s.part));
+  const st=new Set([s.part]);for(const t of tr)for(const x of t.steps)if(!EVERY.has(x)&&x!=='BODY')st.add(x);return st}
+function openCircuit(cid,selId){cid=(cid||'').replace(/-/g,'_');const D=ALL.circuits.find(c=>c.meta.id===cid)||ALL.circuits[0];GLOBAL.gen++;
+  document.getElementById('app').innerHTML=TPL;try{history.replaceState(null,'','#'+D.meta.id.replace(/_/g,'-'))}catch(e){}boot(D,selId);window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).replace(/-/g,'_');if(h&&h!==window.__app?.D.meta.id&&ALL.circuits.some(c=>c.meta.id===h))openCircuit(h)});
+function boot(D,selId){
+const GEN=GLOBAL.gen;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS={MET:'#a7adb4',R:'#d42a20',Y:'#f2c500',BL:'#1f5fd1',GN:'#2b9a3f',SB:'#1b1b1b',W:'#f4f4f4',BN:'#7a4a21',GR:'#8c8c8c',OR:'#f07f13',VO:'#7d3fb5',P:'#f08fb5'};
+const CNAME={MET:'busbar / metal',R:'red',Y:'yellow',BL:'blue',GN:'green',SB:'black',W:'white',BN:'brown',GR:'grey',OR:'orange',VO:'violet',P:'pink'};
+const colName=c=>{const [a,b]=c.split('-');return CNAME[a]+(b?' with '+CNAME[b]+' stripe':'')};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const SRC=Object.fromEntries(D.sources.map(s=>[s.id,s]));
+const C=Object.fromEntries(D.components.map(c=>[c.id,c]));
+const REF=Object.fromEntries(D.refs.map(r=>[r.id,r]));
+const W=Object.fromEntries(D.wires.map(w=>[w.id,w]));
+const KIND={busbar:'Busbar',sensor:'Sensor',lamp:'Bulb',motor:'Motor',battery:'Battery',fuse:'Fuse',splice:'Splice (hidden inside the harness)',relay:'Relay',connector:'Connector',module:'Control unit',pump:'Pump',load:'Load',junction:'Junction box',switch:'Switch',ground:'Ground point'};
+let state=D.states.some(s=>s.id===GLOBAL.state)?GLOBAL.state:(D.meta.default_state||D.states[0].id),sel=null,trace=null,faults=new Set(),mystery=null,scen=null,scenShow=false,hid=new Set(),mods=GLOBAL.mods,valMode='off',tab='2d',HL=null,CTX=null,TICK=0;
+const CTL={};for(const k of D.controls||[])CTL[k.id]=k.options.some(o=>o.id===GLOBAL.ctl[k.id])?GLOBAL.ctl[k.id]:(k.default||k.options[0].id);
+const HASBLINK=D.components.some(c=>(c.internal||[]).some(e=>e.blink));
+
+/* ---------- node naming ---------- */
+function nodeOf(ref){
+  if(REF[ref])return ref;
+  const p=ref.split('.');const c=C[p[0]];
+  if(!c)throw Error('bad ref '+ref);
+  if(c.kind==='connector'){const [,pin,side]=p;
+    if(c.mates&&side===c.mates.side)return c.mates.component+'.'+((c.mates.pinmap||{})[pin]||pin);
+    return c.id+'.'+pin+'.'+side}
+  return c.id+'.'+p[1];
+}
+function nodeLabel(n){
+  if(REF[n])return REF[n].label;
+  const p=n.split('.');const c=C[p[0]];
+  if(c.kind==='connector'){const pin=c.pins.find(x=>x.id===p[1]);return (c.short||c.name)+' pin '+p[1]+' ('+p[2]+' side)'}
+  if(c.kind==='splice'||c.kind==='ground')return c.short||c.name;
+  const pin=(c.pins||[]).find(x=>x.id===p[1]);return (c.short||c.name)+' · '+(pin?(pin.name||pin.id):p[1]);
+}
+/* ---------- positions ---------- */
+const pos3=id=>{if(REF[id])return REF[id].pos;const [c,p]=id.split('.'),t=C[c].term3;return t&&t[p]||C[c].location.pos};
+function wirePts3(w){const a=pos3(w.from),b=pos3(w.to);return [a,...(w.route||[]),b]}
+function wireLen(w){const p=wirePts3(w);let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]);return Math.max(.1,L/100)}
+
+/* ---------- fault catalogue ---------- */
+const FAULTS={};// entityId -> [{id,label,note,eff}]
+for(const c of D.components){const L=FAULTS[c.id]=[];
+  for(const f of c.faults||[])L.push({id:c.id+'.'+f.id,label:f.label,note:f.note,eff:[].concat(f.effect).map(x=>({...x,element:c.id+':'+x.element}))});
+  if(c.kind==='ground'){L.push({id:c.id+'.corroded',label:'Corroded ring terminal or stud',eff:{element:c.id,ohms_add:0.8}});L.push({id:c.id+'.loose',label:'Loose or broken ground',eff:{element:c.id,open:true}})}
+  if(c.kind==='connector')for(const p of c.pins){L.push({id:c.id+'.'+p.id+'.corroded',label:'Pin '+p.id+': corroded contact',eff:{element:c.id+'#'+p.id,ohms_add:1.0}});L.push({id:c.id+'.'+p.id+'.open',label:'Pin '+p.id+': pushed out or open',eff:{element:c.id+'#'+p.id,open:true}})}
+}
+for(const w of D.wires){if(w.color==='MET'||w.no_faults){FAULTS[w.id]=[];continue}FAULTS[w.id]=[{id:w.id+'.open',label:'Broken wire',eff:{element:w.id,open:true}},{id:w.id+'.short',label:'Chafed through, shorted to body',eff:{element:w.id,short:true}}]}
+const FBYID={};for(const k in FAULTS)for(const f of FAULTS[k])FBYID[f.id]={...f,owner:k};
+
+/* ---------- netlist ---------- */
+function buildElements(){
+  const E=[];
+  for(const w of D.wires){if(w.layer==='owner_mod'&&!mods)continue;
+    E.push({id:w.id,owner:w.id,t:'r',a:nodeOf(w.from),b:nodeOf(w.to),ohms:0.0172*wireLen(w)/w.size})}
+  for(const c of D.components){
+    if(c.kind==='connector')for(const p of c.pins)E.push({id:c.id+'#'+p.id,owner:c.id,t:'r',a:nodeOf(c.id+'.'+p.id+'.'+c.sides[0]),b:nodeOf(c.id+'.'+p.id+'.'+c.sides[1]),ohms:0.002});
+    if(c.kind==='ground')E.push({id:c.id,owner:c.id,t:'r',a:c.id+'.lug',b:c.base,ohms:0.002});
+    for(const e of c.internal||[]){const x={...e,id:c.id+':'+e.id,owner:c.id,t:e.type};
+      for(const k of ['a','b','pos','neg'])if(e[k])x[k]=c.id+'.'+e[k];
+      if(e.needs)x.needs=Object.fromEntries(Object.entries(e.needs).map(([k,v])=>[k,k==='min_v'||k==='imbalance'?v:k==='loop_ohms'?[c.id+'.'+v[0],c.id+'.'+v[1],v[2],v[3],v[4]]:c.id+'.'+v]));
+      if(e.coil)x.coil=c.id+':'+e.coil;
+      if(x.t==='source'){x.a=x.pos;x.b=x.neg}
+      E.push(x)}
+  }
+  for(const fid of faults){const f=FBYID[fid];if(!f)continue;for(const ef of [].concat(f.eff)){const el=E.find(e=>e.id===ef.element);if(!el)continue;
+    if(ef.open)el.open=true;if(ef.ohms_add)el.ohms=(el.ohms||0)+ef.ohms_add;if(ef.ohms)el.ohms=ef.ohms;if(ef.emf_scale)el.emfScale=ef.emf_scale;if(ef.stuck)el.stuck=true;if(ef.rint_add)el.rint=(el.rint||0)+ef.rint_add;
+    if(ef.short)E.push({id:el.id+'~short',owner:el.owner,t:'r',a:el.b,b:'BODY',ohms:0.02})}}
+  return E;
+}
+function solve(st,ohm){
+  if(ohm)st='off';
+  const E=buildElements();const S=D.states.find(s=>s.id===st);
+  const nodes=new Map();const ni=n=>{if(!nodes.has(n))nodes.set(n,nodes.size);return nodes.get(n)};
+  const ref=ohm?ni(ohm[1]):ni('BAT1.neg');if(ohm)ni(ohm[0]);E.forEach(e=>{ni(e.a);ni(e.b);if(e.needs){ni(e.needs.supply);if(e.needs.ign)ni(e.needs.ign);ni(e.needs.gnd)}});
+  const N=nodes.size;const energ={},blown={},logic={};let V=new Float64Array(N),I={};
+  const closed=e=>{if(e.open)return false;
+    if(e.stuck)return true;
+    if(e.states&&!e.states.includes(st))return false;
+    if(e.when)for(const k in e.when)if(!e.when[k].includes(CTL[k]))return false;
+    if(e.blink&&!(TICK%2))return false;
+    if(e.t==='contact')return e.nc?!energ[e.coil]:!!energ[e.coil];
+    if(e.t==='logic_switch')return !!logic[e.id];
+    if(e.t==='fuse')return !blown[e.id];
+    return true};
+  for(let it=0;it<20;it++){
+    const n=N-1,G=Array.from({length:n},()=>new Float64Array(n)),J=new Float64Array(n);
+    const idx=k=>k===ref?-1:(k>ref?k-1:k);
+    const stamp=(a,b,g)=>{const i=idx(a),j=idx(b);if(i>=0)G[i][i]+=g;if(j>=0)G[j][j]+=g;if(i>=0&&j>=0){G[i][j]-=g;G[j][i]-=g}};
+    for(let k=0;k<n;k++)G[k][k]+=1e-9;
+    for(const e of E){if(!closed(e))continue;const a=nodes.get(e.a),b=nodes.get(e.b);
+      if(e.t==='source'){if(ohm)continue;const emf=(e.emf||S.battery_v)*(e.emfScale||1),g=1/e.rint;stamp(a,b,g);const i=idx(a),j=idx(b);if(i>=0)J[i]+=emf*g;if(j>=0)J[j]-=emf*g}
+      else stamp(a,b,1/Math.max(e.ohms||0.001,1e-4))}
+    if(ohm){const i=idx(nodes.get(ohm[0]));if(i>=0)J[i]+=1}
+    // gaussian elimination
+    for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(G[r][c])>Math.abs(G[p][c]))p=r;
+      [G[c],G[p]]=[G[p],G[c]];[J[c],J[p]]=[J[p],J[c]];const d=G[c][c];
+      for(let r=c+1;r<n;r++){const f=G[r][c]/d;if(!f)continue;for(let k=c;k<n;k++)G[r][k]-=f*G[c][k];J[r]-=f*J[c]}}
+    const x=new Float64Array(n);for(let r=n-1;r>=0;r--){let s=J[r];for(let k=r+1;k<n;k++)s-=G[r][k]*x[k];x[r]=s/G[r][r]}
+    V=new Float64Array(N);for(const v of nodes.values())V[v]=v===ref?0:x[idx(v)];
+    I={};for(const e of E){const a=V[nodes.get(e.a)],b=V[nodes.get(e.b)];
+      if(!closed(e)){I[e.id]=0;continue}
+      if(e.t==='source'){const emf=(e.emf||S.battery_v)*(e.emfScale||1);I[e.id]=(emf-(a-b))/e.rint}else I[e.id]=(a-b)/Math.max(e.ohms||0.001,1e-4)}
+    if(ohm)break;
+    let ch=false;
+    for(const e of E){const a=V[nodes.get(e.a)],b=V[nodes.get(e.b)];
+      if(e.t==='coil'){const on=closed(e)&&Math.abs(a-b)>=(energ[e.id]?3:e.pull_in_v);if(on!==!!energ[e.id]){energ[e.id]=on;ch=true}}
+      if(e.t==='logic_switch'){const v=k=>V[nodes.get(k)];const g=v(e.needs.gnd);let on=!e.open&&v(e.needs.supply)-g>=e.needs.min_v&&(!e.needs.ign||v(e.needs.ign)-g>=e.needs.min_v);if(on&&e.needs.imbalance){const has=id=>E.some(q=>q.id===id),cur=id=>Math.abs(I[id]||0);on=e.needs.imbalance.some(([p,q])=>{if(!has(p)||!has(q))return false;const a=cur(p),b=cur(q),m=Math.max(a,b);return m>0.1&&Math.abs(a-b)>0.3*m})}if(on&&e.needs.loop_ohms){const[lp,lq,rm,lo,hi]=e.needs.loop_ohms;const x=v(lp)-v(lq),y=v(e.needs.supply)-v(lp);const r=y>1e-9?rm*x/y:1e9;on=r<lo||r>hi}if(on!==!!logic[e.id]){logic[e.id]=on;ch=true}}
+      if(e.t==='fuse'&&!blown[e.id]&&Math.abs(I[e.id])>e.rating_a*1.6){blown[e.id]=true;ch=true}}
+    if(!ch)break;
+  }
+  // reachability for floating detection
+  const adj=new Map();for(const e of E){if(!closed(e))continue;for(const [p,q] of [[e.a,e.b],[e.b,e.a]]){if(!adj.has(p))adj.set(p,[]);adj.get(p).push(q)}}
+  const r0=ohm?ohm[1]:'BAT1.neg';const reach=new Set([r0]);const st2=[r0];while(st2.length){const p=st2.pop();for(const q of adj.get(p)||[])if(!reach.has(q)){reach.add(q);st2.push(q)}}
+  const v=k=>{const i=nodes.get(k);return i==null?null:V[i]};
+  return {E,V,I,v,energ,blown,logic,reach,closed};
+}
+let R=solve(state);
+function vOf(n){return R.reach.has(n)?R.v(n):null}
+function fmtV(x){return x==null?'open':(Math.abs(x)<0.095?(x*1000).toFixed(0)+' mV':x.toFixed(2)+' V')}
+function elI(id){return R.I[id]||0}
+function actEl(cid){const c=C[cid];if(!c)return null;const k=c.active;if(Array.isArray(k)){const L=k.map(x=>R.E.find(e=>e.id===cid+':'+x)).filter(Boolean);return L.find(e=>R.closed(e)&&Math.abs(R.v(e.a)-R.v(e.b))>=(e.min_run_v||3))||L[0]||null}return R.E.find(e=>k?e.id===cid+':'+k:(e.id===cid+':motor'||e.id===cid+':heater'||(e.owner===cid&&e.t==='load')))}
+function running(cid){const e=actEl(cid);if(!e||!R.closed(e))return false;const d=Math.abs(R.v(e.a)-R.v(e.b));return d>=(e.min_run_v||3)}
+
+
+
+/* ---------- connections (what is wired to what) ---------- */
+const UF=new Map();const find=n=>{let p=UF.get(n)??n;if(p!==n){p=find(p);UF.set(n,p)}return p};const uni=(a,b)=>{a=find(a);b=find(b);if(a!==b)UF.set(a,b)};
+const COND=[];
+for(const w of D.wires)COND.push([w.id,nodeOf(w.from),nodeOf(w.to)]);
+for(const c of D.components){if(c.kind==='connector')for(const p of c.pins)COND.push([c.id,nodeOf(c.id+'.'+p.id+'.'+c.sides[0]),nodeOf(c.id+'.'+p.id+'.'+c.sides[1])]);
+  if(c.kind==='ground')COND.push([c.id,c.id+'.lug',c.id+'.lug']);if(c.kind==='splice')COND.push([c.id,c.id+'.j',c.id+'.j'])}
+for(const [,a,b] of COND)if(!REF[a]&&!REF[b])uni(a,b);
+function entNodes(id){if(REF[id])return [id];if(W[id])return [nodeOf(W[id].from),nodeOf(W[id].to)];const c=C[id];
+  if(c.kind==='connector')return c.pins.flatMap(p=>c.sides.map(s=>nodeOf(c.id+'.'+p.id+'.'+s)));return c.pins.map(p=>c.id+'.'+p.id)}
+const PARTNODES=D.components.filter(c=>!['connector','ground','splice'].includes(c.kind)).map(c=>[c.id,entNodes(c.id)]);
+const modOff=id=>!mods&&W[id]&&W[id].layer==='owner_mod';
+function connected(id){
+  const H=new Set([id]);
+  if(REF[id]){for(const c of D.components)if(c.kind==='ground'&&c.base===id)H.add(c.id);for(const w of D.wires)if((w.from===id||w.to===id)&&!modOff(w.id))H.add(w.id);return H}
+  const nets=new Set(entNodes(id).filter(n=>!REF[n]).map(find));
+  for(const [e,a,b] of COND){if(modOff(e))continue;const ina=!REF[a]&&nets.has(find(a)),inb=!REF[b]&&nets.has(find(b));if(ina||inb){H.add(e);if(REF[a])H.add(a);if(REF[b])H.add(b)}}
+  for(const [cid,ns] of PARTNODES)if(ns.some(n=>nets.has(find(n))))H.add(cid);
+  for(const c of D.components)if(c.kind==='ground'&&H.has(c.id))H.add(c.base);
+  return H}
+function computeHL(){HL=trace?new Set(trace.steps):sel&&!CTX?connected(sel):null}
+
+/* ---------- names ---------- */
+function entName(id){if(C[id])return C[id].name;if(REF[id])return REF[id].label;if(W[id])return cap(colName(W[id].color))+' wire';return id}
+function entShort(id){if(C[id])return C[id].short||C[id].name;if(REF[id])return REF[id].label;if(W[id])return W[id].color+' wire';return id}
+function fmtO(x){return x==null||!isFinite(x)?'OL':x<1?x.toFixed(3)+' Ω':x<1000?x.toFixed(1)+' Ω':(x/1000).toFixed(1)+' kΩ'}
+function fmtS(v){return v==null?'open':(Math.abs(v)<1?v.toFixed(2):v.toFixed(1))+' V'}
+function elOf(id){if(W[id])return R.E.find(e=>e.id===id);const c=C[id];if(!c)return null;
+  if(c.kind==='ground')return R.E.find(e=>e.id===id);return R.E.find(e=>e.owner===id&&['load','fuse','resistor'].includes(e.t)&&!/:(g\d+|keepalive|ignsense|injload)$/.test(e.id))||R.E.find(e=>e.owner===id&&e.t==='coil')}
+function valueOf(id,mode){const e=elOf(id);
+  if(mode==='A'){if(C[id]&&C[id].kind==='connector'){const i=Math.max(...C[id].pins.map(p=>Math.abs(elI(id+'#'+p.id))));return i.toFixed(2)+' A'}return e?Math.abs(elI(e.id)).toFixed(2)+' A':''}
+  if(mode==='O'){if(!e)return '';return e.open?'OL':fmtO(e.ohms)}
+  if(mode==='V'){if(REF[id])return fmtS(vOf(id));const c=C[id];if(!c)return '';if(c.kind==='pump'||c.kind==='load'){const a=vOf(c.id+'.'+c.pins[0].id),b=vOf(c.id+'.'+c.pins[1].id);return a==null||b==null?'open':fmtS(a-b)+' across'}
+    if(c.kind==='connector')return fmtS(vOf(nodeOf(c.id+'.'+c.pins[0].id+'.'+c.sides[1])));return fmtS(vOf(nodeOf(c.id+'.'+c.pins[0].id)))}
+  return ''}
+
+/* ---------- 2D ---------- */
+const SW=(D.sheet||{}).w||1240,SH=(D.sheet||{}).h||920;const svg=$('#v2');let vb=[0,0,SW,SH];svg.setAttribute('viewBox',vb.join(' '));
+function pinPt(ref){
+  if(REF[ref])return null;
+  const p=ref.split('.');const c=C[p[0]];const pin=c.pins.find(x=>x.id===p[1]);
+  if(c.kind==='connector'){const i=c.sides.indexOf(p[2]);return [pin.sch[0]+(i===0?-8:8),pin.sch[1]]}
+  return pin.sch;
+}
+function refY(id,x,y){const L=REF[id].bars||[REF[id].sch];let best=null;
+  for(const b of L){if(x<b.x1-80||x>b.x2+80||b.y<y-1)continue;if(!best||b.y<best.y)best=b}
+  if(!best)best=L.reduce((m,b)=>{const d=Math.abs(b.y-y)+Math.max(0,b.x1-x,x-b.x2);return !m||d<m.d?{b,d}:m},null).b;return best.y}
+/* a wire whose two ends sit in different panels of the whole-car sheet: a short lead at each end plus a tag */
+function stubLead(ref,ext=0){const p=pinPt(ref),c=C[ref.split('.')[0]];let dx=-1,dy=0;
+  if(c.kind==='connector')dx=c.sides.indexOf(ref.split('.')[2])===0?-1:1;
+  else if(c.kind==='ground'){dx=0;dy=-1}
+  else if(c.kind==='splice')dx=1;
+  else if(c.sch)dx=p[0]<=c.sch.x+1?-1:1;
+  const L=34+ext+(c.kind==='fuse'&&c.lab==='right'&&dx>0?66:0);return {p,q:[p[0]+dx*L,p[1]+dy*L],dx,dy}}
+function stubTag(ref){if(REF[ref])return REF[ref].label;const [cid,pid]=ref.split('.'),c=C[cid];const pin=(c.pins||[]).find(x=>x.id===pid);
+  return (c.short||c.name)+(pin&&c.kind!=='splice'&&c.kind!=='ground'?' '+(pin.name||pin.id):'')}
+function wirePts2(w){
+  if(w.stub){const s=stubLead(w.from);return [s.p,s.q]}
+  const mid=w.sch||[];let a=pinPt(w.from),b=pinPt(w.to);
+  if(!a){const nx=(mid[0]||b);a=[nx[0],refY(w.from,nx[0],nx[1])]}
+  if(!b){const px=(mid[mid.length-1]||a);b=[px[0],refY(w.to,px[0],px[1])]}
+  if(!mid.length&&a[1]!==b[1]){const mx=(a[0]+b[0])/2;return [a,[mx,a[1]],[mx,b[1]],b]}
+  return [a,...mid,b];
+}
+const ptsStr=p=>p.map(q=>q.join(',')).join(' ');
+function compSVG(c){
+  const s=c.sch;let g='';const nm=esc(c.short||c.name);
+  if(c.kind==='splice'){const p=c.pins[0].sch;return `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--ink)"/><circle cx="${p[0]}" cy="${p[1]}" r="12" fill="transparent"/>`}
+  if(c.kind==='ground'){const [x,y]=c.pins[0].sch;const by=refY(c.base,x,y);
+    return `<line x1="${x}" y1="${y}" x2="${x}" y2="${by}" stroke="var(--case)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" class="gsym"/>
+    <g class="gsym" stroke="var(--ok)" stroke-width="3"><line x1="${x-12}" y1="${y+14}" x2="${x+12}" y2="${y+14}"/><line x1="${x-8}" y1="${y+20}" x2="${x+8}" y2="${y+20}"/><line x1="${x-4}" y1="${y+26}" x2="${x+4}" y2="${y+26}"/></g>
+    <text class="h" x="${c.tag_left?x-16:x+16}" y="${y+25}" font-size="11.5" text-anchor="${c.tag_left?'end':'start'}">${esc(c.tag||c.short||c.name)}<title>${esc(c.name)}</title></text><rect x="${x-16}" y="${y-14}" width="32" height="46" fill="transparent"/>`}
+  if(c.kind==='connector'){const ys=c.pins.map(p=>p.sch[1]),x=c.pins[0].sch[0],y0=Math.min(...ys)-14,y1=Math.max(...ys)+14;
+    g=`<rect class="cbox" x="${x-9}" y="${y0}" width="18" height="${y1-y0}" rx="4" fill="var(--chip)" stroke="var(--ink)" stroke-width="1.5"/>`;
+    for(const p of c.pins)g+=`<rect x="${x-5}" y="${p.sch[1]-4}" width="10" height="8" rx="1.5" fill="var(--paper)" stroke="var(--ink)"/><text x="${x}" y="${p.sch[1]+3.5}" font-size="9" text-anchor="middle">${esc(p.id)}</text>`;
+    const la=c.lab_anchor||'middle',lx=la==='end'?x+12:la==='start'?x-12:x;return g+`<text class="h" x="${lx}" y="${c.lab_pos==='below'?y1+16:y0-6}" font-size="13" text-anchor="${la}">${nm}</text>`}
+  g=`<rect class="box" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6"/>`;
+  const cx=s.x+s.w/2;
+  if(c.kind==='fuse'){const col=c.rating_a>=25?'#3b6fd6':c.rating_a>=16?'#d94a3a':'#f4f4f4';const bl=R.blown[c.id+':elem']||(!mystery&&faults.has(c.id+'.blown'));
+    g=`<rect class="box" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="12" style="fill:${col}"/><line x1="${s.x+10}" y1="${s.y+s.h/2}" x2="${s.x+s.w-10}" y2="${s.y+s.h/2}" stroke="#222" stroke-width="2" ${bl?'stroke-dasharray="8 10"':''}/>`+(bl?`<text x="${cx}" y="${s.y+s.h/2+6}" font-size="18" text-anchor="middle" style="fill:var(--bad)">✕</text>`:'')+(c.lab==='right'?`<text x="${s.x+s.w+8}" y="${s.y+s.h/2+5}" font-size="14">${nm}</text>`:`<text class="h" x="${cx}" y="${s.y-6}" font-size="14" text-anchor="middle">${nm}</text>`);return g}
+  if(c.kind==='battery'){g+=`<rect x="${s.x+14}" y="${s.y-8}" width="14" height="8" fill="var(--ink)"/><rect x="${s.x+s.w-28}" y="${s.y-8}" width="14" height="8" fill="var(--ink)"/><text x="${cx}" y="${s.y+s.h/2-4}" font-size="16" text-anchor="middle">${nm}</text><text x="${cx}" y="${s.y+s.h/2+16}" font-size="14" text-anchor="middle" class="pinv">${fmtV(R.v('BAT1.pos'))}</text>`;return g}
+  const pinLabs=(sz=11)=>{let t='';for(const pin of c.pins){const left=pin.sch[0]<=s.x+1;t+=`<text x="${left?s.x+5:s.x+s.w-5}" y="${pin.sch[1]+4}" font-size="${sz}" text-anchor="${left?'start':'end'}" fill-opacity=".8">${esc(pin.name)}</text>`}return t};
+  if(c.kind==='relay'||c.kind==='switch'){const cs=(c.internal||[]).filter(e=>e.type==='contact'||e.type==='switch');
+    g+=`<text class="h" x="${cx}" y="${s.y-8}" font-size="15" text-anchor="middle">${nm}</text>`;
+    const n=Math.max(1,cs.length),x0=cx-14;
+    cs.forEach((e,i)=>{if(cs.length>6)return;const y=s.y+(i+.5)*s.h/n+4;const el=R.E.find(q=>q.id===c.id+':'+e.id);const on=el&&R.closed(el);
+      g+=`<circle cx="${x0}" cy="${y}" r="2.6" fill="var(--ink)"/><line x1="${x0}" y1="${y}" x2="${x0+26}" y2="${on?y:y-11}" stroke="${on?'var(--amp)':'var(--ink)'}" stroke-width="2.6"/><circle cx="${x0+28}" cy="${y}" r="2.6" fill="var(--ink)"/>`+(e.label?`<text x="${cx}" y="${y+14}" font-size="10" text-anchor="middle" fill-opacity=".7">${esc(e.label)}</text>`:'')});
+    if(cs.length>6){const on=cs.filter(e=>{const el=R.E.find(q=>q.id===c.id+':'+e.id);return el&&R.closed(el)}).map(e=>e.label||e.id);g+=`<text x="${cx}" y="${s.y+s.h/2}" font-size="11" text-anchor="middle" style="fill:var(--amp)">${esc(on.join(', ').slice(0,30))}</text>`}
+    return g+pinLabs()}
+  if(c.kind==='alternator'){const e=R.E.find(q=>q.id===c.id+':gen');const on=e&&R.closed(e)&&elI(e.id)>0.5;
+    g+=`<circle cx="${cx}" cy="${s.y+s.h/2}" r="18" fill="none" stroke="${on?'var(--amp)':'var(--ink)'}" stroke-width="3"/><text x="${cx}" y="${s.y+s.h/2+6}" font-size="17" text-anchor="middle">G</text><text class="h" x="${cx}" y="${s.y-8}" font-size="15" text-anchor="middle">${nm}</text>`;return g+pinLabs()}
+  if(c.kind==='load'&&c.icon&&c.icon!=='motor'){const on=running(c.id),col=on?'var(--amp)':'var(--ink)',ix=c.pins.some(p=>p.sch[0]>s.x+1&&(p.name||'').length>1)?cx+14:s.x+s.w-24,iy=s.y+s.h/2;let ic='';
+    if(c.icon==='lamp')ic=`<circle cx="${ix}" cy="${iy}" r="12" fill="${on?'#ffd75a':'none'}" stroke="${col}" stroke-width="2.5"/><path d="M${ix-8} ${iy-8}L${ix+8} ${iy+8}M${ix+8} ${iy-8}L${ix-8} ${iy+8}" stroke="${col}" stroke-width="2"/>`+(on?`<circle cx="${ix}" cy="${iy}" r="19" fill="none" stroke="#ffc400" stroke-opacity=".45" stroke-width="5"/>`:'');
+    else if(c.icon==='heater')ic=`<path d="M${ix-14} ${iy}l4-8l5 16l5-16l5 16l4-8" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    else if(c.icon==='horn')ic=`<path d="M${ix-12} ${iy-5}h6l10-8v26l-10-8h-6z" fill="${on?'#ffd75a':'none'}" stroke="${col}" stroke-width="2"/>`;
+    else if(c.icon==='solenoid'||c.icon==='clutch')ic=`<rect x="${ix-12}" y="${iy-9}" width="24" height="18" rx="3" fill="none" stroke="${col}" stroke-width="2.5"/><path d="M${ix-8} ${iy-9}v18M${ix-2} ${iy-9}v18M${ix+4} ${iy-9}v18" stroke="${col}" stroke-width="1.5"/>`;
+    else if(c.icon==='gauge')ic=`<path d="M${ix-13} ${iy+6}a13 13 0 0 1 26 0" fill="none" stroke="${col}" stroke-width="2.5"/><line x1="${ix}" y1="${iy+6}" x2="${ix+(on?7:-9)}" y2="${iy-6}" stroke="${col}" stroke-width="2.5"/>`;
+    else ic=`<circle cx="${ix}" cy="${iy}" r="9" fill="none" stroke="var(--mut)" stroke-width="2"/><text x="${ix}" y="${iy+4}" font-size="10" text-anchor="middle">${esc((c.icon||'').slice(0,1).toUpperCase())}</text>`;
+    return g+ic+`<text class="h" x="${cx}" y="${s.y-6}" font-size="14" text-anchor="middle">${nm}</text>`+pinLabs()}
+  if(c.kind==='pump'||(c.kind==='load'&&c.icon==='motor')){const on=running(c.id);
+    g+=`<g class="${on?'spin':''}"><circle cx="${s.x+s.w-34}" cy="${s.y+s.h/2}" r="20" fill="none" stroke="${on?'var(--amp)':'var(--ink)'}" stroke-width="3"/><path d="M${s.x+s.w-34} ${s.y+s.h/2-20}v12" stroke="${on?'var(--amp)':'var(--ink)'}" stroke-width="3"/></g><text x="${s.x+s.w-34}" y="${s.y+s.h/2+5}" font-size="15" text-anchor="middle">M</text><text x="${s.x+6}" y="${s.y+s.h+16}" font-size="15">${nm}</text>`;
+    return g+pinLabs(12)}
+  if(c.kind==='module'){g+=`<text class="h" x="${cx}" y="${s.y-8}" font-size="15" text-anchor="middle">${nm}</text>`;for(const pin of c.pins){const left=pin.sch[0]<=s.x+1,opp=c.pins.some(q=>q!==pin&&(q.sch[0]<=s.x+1)!==left&&Math.abs(q.sch[1]-pin.sch[1])<12),mx=Math.max(pin.name.length,Math.floor(((opp?s.w/2:s.w)-12)/5.4));
+      let tt=pin.name+' · '+(pin.label||pin.fn.split(/[(,]/)[0].replace(/ (control|from main relay.*)$/i,'')).slice(0,15);if(tt.length>mx)tt=mx-pin.name.length<5?pin.name:tt.slice(0,mx-1)+'…';const t=esc(tt);g+=`<text x="${left?s.x+6:s.x+s.w-6}" y="${pin.sch[1]+4}" font-size="11" text-anchor="${left?'start':'end'}">${t}</text>`}
+    const ls=(c.internal||[]).filter(e=>e.type==='logic_switch');if(ls.length){const onE=ls.filter(e=>R.logic[c.id+':'+e.id]);const gr=[...new Set(onE.filter(e=>!e.needs||e.b===e.needs.gnd).map(e=>e.a))],pw=[...new Set(onE.filter(e=>e.needs&&e.b!==e.needs.gnd).map(e=>e.b))];const tx=[gr.length?'Grounding pin'+(gr.length>1?'s ':' ')+gr.join(', '):'',pw.length?'Powering pin'+(pw.length>1?'s ':' ')+pw.join(', '):''].filter(Boolean).join(' · ');g+=`<text class="h" x="${s.x+6}" y="${s.y+s.h+16}" font-size="12" style="fill:${onE.length?'var(--ok)':'var(--mut)'}">${onE.length?tx:'Not driving any outputs'}</text>`}return g}
+  g+=`<text class="h" x="${cx}" y="${s.y-6}" font-size="14" text-anchor="middle">${nm}</text>`;
+  for(const pin of c.pins){const left=pin.sch[0]<=s.x+1;g+=`<text x="${left?s.x+5:s.x+s.w-5}" y="${pin.sch[1]+4}" font-size="11" text-anchor="${left?'start':'end'}">${esc(pin.name)}</text>`}
+  return g;
+}
+
+function midPt(p){let L=0;const s=[];for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);s.push(d);L+=d}
+  let t=L/2;for(let i=1;i<p.length;i++){if(t<=s[i-1]){const k=s[i-1]?t/s[i-1]:0;return [p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k]}t-=s[i-1]}return p[0]}
+function render2D(){
+  const inH=id=>!HL||HL.has(id),bold=id=>HL&&HL.has(id);
+  let h='';render2D.used={};
+  for(const z of (D.sheet&&D.sheet.zones)||[])h+=`<g class="zone" data-zone="${z.id}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="18" fill="none" stroke="var(--line)" stroke-width="3"/><text x="${z.x+24}" y="${z.y+62}" font-size="46" font-weight="600" class="ztitle">${esc(z.title)} <tspan font-size="30" fill="var(--acc)">open ›</tspan></text><rect x="${z.x}" y="${z.y}" width="${z.w}" height="84" fill="transparent" style="cursor:pointer"/></g>`;
+  h+=triUnder();
+  for(const r of D.refs)h+=`<g class="ent ${sel===r.id?'sel':''} ${inH(r.id)?'':'dim'}" data-id="${r.id}">`+(r.bars||[r.sch]).map(b=>`<line x1="${b.x1}" y1="${b.y}" x2="${b.x2}" y2="${b.y}" stroke="var(--ok)" stroke-width="${bold(r.id)?8:5}"/><line x1="${b.x1}" y1="${b.y}" x2="${b.x2}" y2="${b.y}" stroke="transparent" stroke-width="18"/><text x="${b.x1}" y="${b.y+20}" font-size="14">${esc(r.label)}</text>`).join('')+`</g>`;
+  for(const w of D.wires){if(modOff(w.id))continue;
+    if(w.stub){const used=render2D.used||(render2D.used={});const [a,b]=w.color.split('-'),isSel=sel===w.id,B=bold(w.id);let sw=w.size>=10?6:w.size>=4?4.6:w.size>=2.5?4:3.2;if(B)sw+=2;let g='';
+      for(const [me,far] of [[w.from,w.to],[w.to,w.from]]){const t=stubTag(far),tw=t.length*7.4+18,s=stubLead(me,used[me]||0),pp=ptsStr([s.p,s.q]);used[me]=(used[me]||0)+(s.dy?30:tw+10);const tx=s.dx<0?s.q[0]-tw:s.dx>0?s.q[0]:s.q[0]-tw/2,ty=s.dy<0?s.q[1]-22:s.q[1]-11;
+        g+=(B?`<polyline class="hlglow" points="${pp}" stroke-width="${sw+14}"/>`:'')+`<polyline points="${pp}" fill="none" stroke="${isSel?'var(--acc)':'var(--case)'}" stroke-width="${sw+(isSel?5:2)}"/><polyline points="${pp}" fill="none" stroke="${COLS[a]}" stroke-width="${sw}"/>`+(b?`<polyline points="${pp}" fill="none" stroke="${COLS[b]}" stroke-width="${sw}" stroke-dasharray="7 7"/>`:'')+
+          `<g class="jump" data-jump="${esc(far.split('.')[0])}" data-w="${w.id}"><rect x="${tx}" y="${ty}" width="${tw}" height="22" rx="11" fill="var(--chip)" stroke="${isSel||B?'var(--acc)':'var(--line)'}" stroke-width="1.5"/><text x="${tx+tw/2}" y="${ty+15.5}" font-size="12" text-anchor="middle">${esc(t)} ↗</text></g><polyline points="${pp}" fill="none" stroke="transparent" stroke-width="16"/>`}
+      h+=`<g class="ent ${isSel?'sel':''} ${inH(w.id)?'':'dim'}" data-id="${w.id}">${g}</g>`;continue}
+    const p=ptsStr(wirePts2(w)),[a,b]=w.color.split('-'),i=elI(w.id),isSel=sel===w.id,B=bold(w.id);let sw=w.size>=10?6:w.size>=4?4.6:w.size>=2.5?4:3.2;if(B)sw+=2;
+    h+=`<g class="ent ${isSel?'sel':''} ${inH(w.id)?'':'dim'}" data-id="${w.id}">`+(B?`<polyline class="hlglow" points="${p}" stroke-width="${sw+14}"/>`:'')+`<polyline points="${p}" fill="none" stroke="${isSel?'var(--acc)':'var(--case)'}" stroke-width="${sw+(isSel?5:2)}" stroke-linejoin="round" ${w.layer==='owner_mod'?'stroke-dasharray="10 5"':''}/><polyline points="${p}" fill="none" stroke="${COLS[a]}" stroke-width="${sw}" stroke-linejoin="round"/>`+(b?`<polyline points="${p}" fill="none" stroke="${COLS[b]}" stroke-width="${sw}" stroke-dasharray="7 7" stroke-linejoin="round"/>`:'')+(Math.abs(i)>0.02?`<polyline class="flow ${i<0?'rev':''}" points="${p}"/>`:'')+`<polyline points="${p}" fill="none" stroke="transparent" stroke-width="16"/></g>`}
+  for(const c of D.components)h+=`<g class="ent ${sel===c.id?'sel':''} ${inH(c.id)?'':'dim'}" data-id="${c.id}">${compSVG(c)}</g>`;
+  for(const c of D.components){if(c.kind==='splice'||c.kind==='ground'||c.kind==='connector')continue;for(const p of c.pins)h+=`<circle cx="${p.sch[0]}" cy="${p.sch[1]}" r="3.2" fill="var(--ink)" class="${inH(c.id)?'':'dim'}"/>`}
+  if(valMode!=='off'){const lab=(x,y,t,an='start')=>t?`<text class="val" x="${x}" y="${y}" text-anchor="${an}">${esc(t)}</text>`:'';
+    if(valMode==='V'){for(const c of D.components){if(!inH(c.id))continue;
+        if(c.kind==='connector'){for(const p of c.pins){const r=c.id+'.'+p.id+'.'+c.sides[1],pt=pinPt(r);h+=lab(pt[0]+5,pt[1]-6,fmtS(vOf(nodeOf(r))))}}
+        else for(const p of c.pins)h+=lab(p.sch[0]+5,p.sch[1]-6,fmtS(vOf(nodeOf(c.id+'.'+p.id))))}}
+    else{for(const w of D.wires){if(!inH(w.id)||modOff(w.id))continue;const m=midPt(wirePts2(w));h+=lab(m[0],m[1]-7,valueOf(w.id,valMode),'middle')}
+      for(const c of D.components){if(!inH(c.id)||c.kind==='splice'||c.kind==='connector')continue;const v=valueOf(c.id,valMode);if(!v)continue;
+        if(c.kind==='ground'){const p=c.pins[0].sch;h+=lab(p[0]+10,p[1]-10,v)}else if(c.sch)h+=lab(c.sch.x+c.sch.w/2,c.sch.y+c.sch.h+(c.kind==='pump'||c.kind==='module'?34:16),v,'middle')}}}
+  h+=triFade()+triBadges();
+  svg.innerHTML=h;
+}
+/* ---- 2D pan, zoom, centring ---- */
+const setVB=()=>svg.setAttribute('viewBox',vb.map(x=>x.toFixed(1)).join(' '));
+function zoomAt(f,cx,cy){const nw=Math.min(Math.max(2600,SW*1.3,SH*1.3),Math.max(200,vb[2]*f)),k=nw/vb[2];vb=[cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,nw,vb[3]*k];setVB()}
+let slice=false;
+const scl=r=>slice?Math.min(vb[2]/r.width,vb[3]/r.height):Math.max(vb[2]/r.width,vb[3]/r.height);
+const toSvg=(x,y)=>{const r=svg.getBoundingClientRect(),s=scl(r),ox=slice?0:(r.width*s-vb[2])/2,oy=(r.height*s-vb[3])/2;return [vb[0]+(x-r.left)*s-ox,vb[1]+(y-r.top)*s-oy]};
+const roSvg=new ResizeObserver(()=>{const r=svg.getBoundingClientRect();if(!r.width)return;slice=r.width/r.height<0.9;svg.setAttribute('preserveAspectRatio',slice?'xMinYMid slice':'xMidYMid meet')});roSvg.observe(svg);
+let vbAnim=null;
+function animVB(to){const from=vb.slice(),t0=performance.now();cancelAnimationFrame(vbAnim);const st=()=>{const k=Math.min(1,(performance.now()-t0)/350),e=1-(1-k)**3;vb=from.map((v,i)=>v+(to[i]-v)*e);setVB();if(k<1)vbAnim=requestAnimationFrame(st)};st()}
+function center2D(ids){
+  const P=[];for(const id of ids){if(W[id]){if(!modOff(id))P.push(...wirePts2(W[id]))}else if(C[id]){const c=C[id];if(c.sch)P.push([c.sch.x,c.sch.y-20],[c.sch.x+c.sch.w,c.sch.y+c.sch.h+20]);for(const p of c.pins)P.push(p.sch)}}
+  if(!P.length)return;let x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
+  // keep the current zoom; just pan so the selection sits in the middle
+  const w=vb[2],hh=vb[3],cx=(x0+x1)/2,cy=(y0+y1)/2;animVB([cx-w/2,cy-hh/2,w,hh])}
+function fit2D(){const r=svg.getBoundingClientRect(),A=r.width/r.height||1.3;if(slice){animVB([0,0,SW,SH]);return}let w=SW,hh=SH;if(w/hh<A)w=hh*A;else hh=w/A;animVB([SW/2-w/2,SH/2-hh/2,w,hh])}
+const ptrs=new Map();let moved=0,pinch=null;
+svg.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
+svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId);
+  if(ptrs.size===1){const s=scl(svg.getBoundingClientRect());const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){if(!svg.hasPointerCapture(e.pointerId))svg.setPointerCapture(e.pointerId);vb[0]-=dx*s;vb[1]-=dy*s;setVB()}}
+  ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2&&pinch){moved=99;const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const c=toSvg((a[0]+b[0])/2,(a[1]+b[1])/2);zoomAt(pinch.d/d,c[0],c[1]);pinch.d=d}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null};
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',e=>{e.preventDefault();const c=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY>0?1.12:1/1.12,c[0],c[1])},{passive:false});
+svg.addEventListener('click',e=>{if(moved>6)return;
+  const z=e.target.closest('[data-zone]');if(z&&e.target.tagName==='rect'&&e.target.getAttribute('fill')==='transparent'||z&&e.target.closest('.ztitle'))return openCircuit(z.dataset.zone);
+  const j=e.target.closest('[data-jump]');if(j&&C[j.dataset.jump]){select(j.dataset.w);center2D([j.dataset.jump]);return}
+  const g=e.target.closest('[data-id]');select(g?g.dataset.id:null)});
+$('#zIn').onclick=()=>{if(tab==='3d')return t3.zoom(0.8);zoomAt(0.8,vb[0]+vb[2]/2,vb[1]+vb[3]/2)};
+$('#zOut').onclick=()=>{if(tab==='3d')return t3.zoom(1.25);zoomAt(1.25,vb[0]+vb[2]/2,vb[1]+vb[3]/2)};
+$('#zFit').onclick=()=>{if(tab==='3d')return t3.fit();fit2D()};
+
+/* ---------- search ---------- */
+const IDX=[];
+for(const c of D.components)IDX.push({id:c.id,t:c.name,sub:(KIND[c.kind]||c.kind).split(' (')[0]+(c.vnum?' · no. '+c.vnum:''),hay:[c.name,c.short,c.vnum,c.vnum&&'#'+c.vnum,c.id,c.kind,KIND[c.kind],c.part].join(' ').toLowerCase()});
+for(const r of D.refs)IDX.push({id:r.id,t:r.label,sub:'Ground',hay:(r.label+' ground earth').toLowerCase()});
+for(const w of D.wires)IDX.push({id:w.id,t:cap(colName(w.color))+' wire',sub:w.color+' · '+w.size+' mm² · '+entShort(w.from.split('.')[0])+' → '+entShort(w.to.split('.')[0]),hay:[w.color,colName(w.color),'wire',entShort(w.from.split('.')[0]),entShort(w.to.split('.')[0])].join(' ').toLowerCase()});
+for(const t of D.traces)IDX.push({trace:t.id,id:t.for[0],t:'Follow: '+t.label,sub:'Whole circuit',hay:('follow trace circuit '+t.label).toLowerCase()});
+let qi=0,qr=[];
+function runQ(){const q=$('#q').value.trim().toLowerCase();if(!q){$('#qres').hidden=true;return}
+  const toks=q.split(/\s+/);const sc=x=>{const t=x.t.toLowerCase();return (t.startsWith(q)?8:0)+(new RegExp('\\b'+q.replace(/[^a-z0-9 ]/g,'')).test(t)?4:0)+(t.includes(q)?2:0)+(C[x.id]&&!['splice','connector'].includes(C[x.id].kind)&&!x.trace?3:0)+(W[x.id]?-3:0)+(C[x.id]&&C[x.id].vnum===q&&!x.trace?20:0)+(C[x.id]&&C[x.id].kind==='splice'?-9:0)+(C[x.id]&&!x.trace&&(C[x.id].short||'').toLowerCase().includes(q)?3:0)};
+  qr=IDX.filter(x=>toks.every(t=>x.hay.includes(t))).sort((a,b)=>sc(b)-sc(a)).slice(0,9);qi=0;
+  $('#qres').innerHTML=qr.length?qr.map((x,i)=>`<button role="option" data-i="${i}" aria-selected="${i===qi}"><span>${esc(x.t)}</span><small>${esc(x.sub)}</small></button>`).join(''):'<div class="note" style="padding:10px">No match. Try a number like 217, or “ground”.</div>';$('#qres').hidden=false}
+function pickQ(i){const x=qr[i];if(!x)return;$('#q').value='';$('#qres').hidden=true;$('#q').blur();if(x.trace){trace=D.traces.find(t=>t.id===x.trace);sel=x.id;CTX=null;afterSelect()}else select(x.id)}
+$('#q').addEventListener('input',runQ);$('#q').addEventListener('focus',runQ);
+$('#q').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();qi=(qi+(e.key==='ArrowDown'?1:-1)+qr.length)%Math.max(qr.length,1);for(const b of $('#qres').querySelectorAll('button'))b.setAttribute('aria-selected',+b.dataset.i===qi)}
+  else if(e.key==='Enter'){e.preventDefault();pickQ(qi)}else if(e.key==='Escape'){$('#qres').hidden=true}});
+$('#qres').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();pickQ(+b.dataset.i)}});
+$('#q').addEventListener('blur',()=>setTimeout(()=>$('#qres').hidden=true,150));
+
+/* ---------- strip ---------- */
+function strip(){const ch=[];const c=(lbl,on,bad,id)=>ch.push(`<span class="chip ${on?'on':''} ${bad?'bad':''}" data-go="${id}"><i></i>${esc(lbl)}</span>`);
+  const WORD={lamp:'lit',motor:'running',pump:'running',heater:'heating',horn:'sounding',solenoid:'pulled in',clutch:'engaged'};
+  for(const id of D.watch||[]){const x=C[id];if(!x)continue;
+    if(x.kind==='fuse'){const b=R.blown[id+':elem']||(!mystery&&faults.has(id+'.blown'));c(x.short+(mystery&&!b?' ?':b?' blown':' ok'),false,b,id);continue}
+    if(x.kind==='relay'){const co=R.E.filter(e=>e.owner===id&&e.t==='coil');const on=co.some(e=>R.energ[e.id]);c(x.short+': '+(on?'pulled in':'off'),on,false,id);continue}
+    if(x.kind==='alternator'){const e=R.E.find(e=>e.id===id+':gen');const i=e?elI(e.id):0;const on=e&&R.closed(e)&&i>0.5;c(x.short+(on?' charging '+i.toFixed(0)+' A':' not charging'),on,state==='run'&&!on,id);continue}
+    const e=actEl(id);const on=running(id);const v=e?Math.abs((R.v(e.a)||0)-(R.v(e.b)||0)):0;
+    c(x.short+' '+(on?(WORD[x.icon||x.kind]||'on'):v>1?'weak at '+v.toFixed(1)+' V':'off'),on,!on&&v>1,id)}
+  ch.push(`<span class="chip ${faults.size?'bad':''}" data-act="faults"><i></i>${mystery?(scen?'Problem active':'Hidden fault active'):faults.size+' fault'+(faults.size===1?'':'s')}</span>`);
+  if(faults.size)ch.push(`<span class="chip act" data-act="${mystery?'reveal':'clear'}">${mystery?'Reveal':'Clear faults'}</span>`);
+  if((D.mystery_pool||[]).length)ch.push(`<span class="chip act" data-act="mystery">Mystery fault</span>`);
+  $('#strip').innerHTML=ch.join('')}
+$('#strip').onclick=e=>{const t=e.target.closest('.chip');if(!t)return;
+  if(t.dataset.go)return select(t.dataset.go);const a=t.dataset.act;
+  if(a==='clear'){faults.clear();mystery=null;scen=null;hid.clear()}
+  if(a==='mystery'){faults.clear();scen=null;hid.clear();const pool=D.mystery_pool.filter(f=>FBYID[f]);mystery=pool[Math.floor(Math.random()*pool.length)];faults.add(mystery);state=D.meta.mystery_state||D.states[D.states.length-1].id;Object.assign(CTL,D.meta.mystery_ctl||{})}
+  if(a==='reveal'){const f=FBYID[mystery];mystery=null;hid.clear();if(scen)scenShow=true;update();select(f.owner);$('#panel').scrollTop=0;return}
+  if(a==='faults'&&!mystery){const f=[...faults][0];if(f)return select(FBYID[f].owner)}
+  update()};
+
+/* ---------- panel ---------- */
+const srcs=l=>(l||[]).map(s=>SRC[s]?`<span title="${esc(SRC[s].file||'')}">${esc(SRC[s].title)}</span>`:'').join(' · ');
+function stepReading(id){
+  if(W[id]){const i=Math.abs(elI(id));return i>0.02?i.toFixed(2)+' A':'no current'}
+  if(REF[id])return fmtV(vOf(id));const c=C[id];if(!c)return '';
+  if(c.kind==='ground')return fmtV(vOf(c.id+'.lug'));if(c.kind==='splice')return fmtV(vOf(c.id+'.j'));
+  if(c.kind==='connector')return c.pins.map(p=>fmtV(vOf(nodeOf(c.id+'.'+p.id+'.'+c.sides[1])))).join(' / ');
+  return c.pins.slice(0,2).map(p=>fmtV(vOf(c.id+'.'+p.id))).join(' → ')}
+const stepBad=id=>!mystery&&[...faults].some(f=>FBYID[f]&&FBYID[f].owner===id);
+function connList(){if(!HL)return '';const ids=[...HL].filter(id=>id!==sel&&!W[id]&&!(C[id]&&C[id].kind==='splice'));if(!ids.length)return '';
+  return `<h3>Connected to</h3><ul class="conn">${ids.map(id=>`<li><a data-sel="${id}">${esc(entShort(id))}</a></li>`).join('')}</ul>`}
+function scenCard(){if(!scen)return '';
+  return `<div class="scen"><div class="kind">Problem to solve${scenShow?' · cause shown':''}</div><h3>${esc(scen.title)}</h3><p>“${esc(scen.complaint)}”</p>`+
+  (scenShow?`<h4>Cause</h4><p>${esc(scen.cause)}</p><h4>How to find it</h4><ol>${scen.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><p class="src">Reported in: ${scen.sources.map(x=>x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)).join(' · ')}</p><button class="big ghost" data-scenend="1">End this problem</button>`
+  :`<p class="note">The fault is hidden. Use the meter (Show values, part tests, Follow the whole circuit) to find it, then press Reveal in the bar above.</p><button class="big ghost" data-scenrev="1">Give up and show the cause</button>`)+`<p class="note" style="margin-top:8px">Something else wrong at the same time? <button class="lnk" data-shab2="scn:${scen.id}|">Compare the two problems</button></p></div>`}
+function scenList(){const L=D.scenarios||[];if(!L.length)return '';const all=D.meta.view==='all';
+  const T=id=>(ALL.circuits.find(c=>c.meta.id===id)||{meta:{title:id}}).meta.title;let h=`<h3>Common problems on this car (${L.length})</h3><p class="note">Real complaints owners report. Pick one: the simulator sets up the hidden fault behind it for you to track down.</p>`;
+  if(all){const by={};for(const x of L)(by[x.circuit]=by[x.circuit]||[]).push(x);for(const k in by)h+=`<h4 class="sgrp">${esc(T(k))}</h4><ul class="conn">${by[k].map(x=>`<li><a data-scen="${x.id}" data-scirc="${x.circuit}">${esc(x.title)}</a></li>`).join('')}</ul>`}
+  else h+=`<ul class="conn">${L.map(x=>`<li><a data-scen="${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`;return h}
+function startScen(id){const x=(D.scenarios||[]).find(s=>s.id===id);if(!x)return;
+  faults.clear();hid.clear();for(const f of x.faults)if(FBYID[f]){faults.add(f);hid.add(f)}
+  scen=x;scenShow=false;mystery=x.faults.find(f=>FBYID[f])||null;trace=null;CTX=null;sel=null;
+  if(x.state&&D.states.some(s=>s.id===x.state))state=x.state;for(const k of D.controls||[]){CTL[k.id]=k.default||k.options[0].id}Object.assign(CTL,x.ctl||{});
+  if(window.syncCtl)syncCtl();computeHL();update();$('#panel').scrollTop=0}
+function shIntro(){if(D.meta.view==='all')return `<p><button class="big" data-shab2="|">Compare two problems or systems</button></p>`;const L=SYS.filter(c=>c.meta.id!==D.meta.id).map(c=>[c.meta.id,shCount(D.meta.id,c.meta.id)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  return `<h3>Shares parts with</h3><p class="note">Fuses, grounds, switch contacts and wires this system has in common with others. Tap one to compare them.</p><ul class="conn">${L.map(([x,n])=>`<li><a data-shab2="sys:${D.meta.id}|sys:${x}">${esc(shShort(x))} · ${n}</a></li>`).join('')}</ul>`}
+function shLine(id){const sys=(OV.shared[id]||[]).filter(x=>x!==D.meta.id);if(!sys.length)return '';
+  return `<div class="shline"><b>Shared with ${sys.length} other system${sys.length>1?'s':''}:</b> ${sys.slice(0,6).map(x=>esc(shShort(x))).join(', ')}${sys.length>6?' and '+(sys.length-6)+' more':''}. A fault here can show up in all of them.<br><button class="lnk" data-shpart2="${id}">See what else it would affect</button></div>`}
+function panel(){
+  const P=$('#panel');
+  if(CTX){P.innerHTML=`<div class="kind">Car part</div><h2>${esc(CTX.name)}</h2><p>${esc(CTX.note||'Shown so you can find your way around the car.')} It isn't part of this circuit, so it has no tests here.</p><button class="big ghost" data-clear="1">Back to the circuit</button>`;return}
+  if(TRI.open&&!sel){P.innerHTML=triPanel();return}
+  if(!sel){const others=ALL.circuits.filter(c=>c.meta.id!==D.meta.id);P.innerHTML=scenCard()+`<div class="intro"><h2>${esc(D.meta.title)}</h2>${D.meta.summary?`<p>${esc(D.meta.summary)}</p>`:''}${(D.meta.notes||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('')}
+  ${D.meta.warning?`<div class="warn">${esc(D.meta.warning)}</div>`:''}${scen?'':scenList()}
+  ${shIntro()}<h3>Follow a circuit</h3><ul class="conn">${D.traces.map(t=>`<li><a data-trace="${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>
+  <h3>How to use this</h3>
+  <ol class="howto"><li><b>Find a part.</b> Type a name or number in the search box (try “217”, “fuse 4” or “ground”), or tap it in either view.</li>
+  <li><b>See what it connects to.</b> Everything wired to it lights up in both the 2D diagram and the 3D car, and the view moves to it. The rest fades.</li>
+  <li><b>Follow the whole circuit</b> from the battery through to ground with the button on the part's card.</li>
+  <li><b>Show values</b> puts volts, amps or ohms along the lit-up circuit. Pick a key position at the top: amber dashes mean current is flowing.</li>
+  <li><b>Break something.</b> Each part has fault switches, “Mystery fault” hides one for you to find, and <b>Reset</b> puts it all back.</li><li><b>Solve a real problem.</b> Pick one of the common problems: it sets up the hidden fault behind an owner's complaint. Reveal shows the cause, how to find it and where it was reported.</li></ol>
+  <h3>Other circuits on this car</h3><ul class="conn">${others.map(c=>`<li><a data-open="${c.meta.id}">${esc(c.meta.title)}</a></li>`).join('')}</ul>
+  <p class="note" style="margin-top:16px">Green bars are ground. Parts marked “estimated position” haven't been checked on the car yet. In 3D the car parts are there to show where things are; taps go through them to the circuit. Tick “Tap car parts to name them” to identify one.</p></div>`;return}
+  let h='';
+  const tr=D.traces.filter(t=>t.steps.includes(sel)||t.for.includes(sel));
+  if(trace){h+=`<div class="kind">Following the whole circuit</div><h3 style="margin-top:4px">${esc(trace.label)}</h3><ol class="steps">${trace.steps.map(id=>`<li data-sel="${id}" class="${stepBad(id)?'bad':''}"><span>${esc(entShort(id))}</span><span>${esc(stepReading(id))}</span></li>`).join('')}</ol><button class="big ghost" data-trace="">Stop following</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">`}
+  if(W[sel]){const w=W[sel],ia=vOf(nodeOf(w.from)),ib=vOf(nodeOf(w.to)),i=elI(w.id);const [a,b]=w.color.split('-');
+    h+=`<div class="kind">Wire${w.layer==='owner_mod'?' · owner mod':''}</div><h2><span class="swatch" style="background:${b?`repeating-linear-gradient(90deg,${COLS[a]} 0 8px,${COLS[b]} 8px 14px)`:COLS[a]}"></span>${esc(cap(colName(w.color)))}</h2>
+    <p class="note">Code ${esc(w.color)} · ${w.size} mm²${w.size_confidence?' <span class="badge est">size estimated</span>':''}${w.confidence?' <span class="badge est">'+esc(w.confidence)+'</span>':''}</p>
+    <div class="kv"><span class="m">From</span><span><a class="lnk2" data-sel="${w.from.split('.')[0]}">${esc(nodeLabel(nodeOf(w.from)))}</a></span><span>${fmtV(ia)}</span>
+    <span class="m">To</span><span><a class="lnk2" data-sel="${w.to.split('.')[0]}">${esc(nodeLabel(nodeOf(w.to)))}</a></span><span>${fmtV(ib)}</span>
+    <span class="m">Current</span><span></span><span>${Math.abs(i).toFixed(2)} A</span><span class="m">Voltage drop</span><span></span><span>${ia==null||ib==null?'—':fmtV(Math.abs(ia-ib))}</span>
+    <span class="m">Resistance</span><span>estimated length ${wireLen(w).toFixed(1)} m</span><span>${fmtO((elOf(w.id)||{}).ohms)}</span></div>
+    ${w.note?`<p class="note">${esc(w.note)}</p>`:''}${shLine(w.id)}
+    <h3>Test</h3><div class="test"><h4>Voltage drop along the wire</h4><p>With current flowing, put the meter probes on both ends of this wire.</p><p class="exp">Expect under 0.1 V on feeds and grounds (CHARM: 0.3 V total on the + side, 0.1 V on the − side).</p><div class="sim">Simulated now: ${ia==null||ib==null?'open':fmtV(Math.abs(ia-ib))}</div></div>`;
+  }else if(REF[sel]){const r=REF[sel];h+=`<div class="kind">Ground</div><h2>${esc(r.label)}</h2><p>${esc(r.help)}</p><div class="kv"><span class="m">Voltage to battery −</span><span></span><span>${fmtV(vOf(r.id))}</span></div>`}
+  else{const c=C[sel];
+    h+=`<div class="kind">${esc((KIND[c.kind]||c.kind).split(' (')[0])}${c.vnum?' · Volvo diagram no. '+esc(c.vnum):''}${c.part?' · part '+esc(c.part):''}</div><h2>${esc(c.name)}</h2>
+    <div class="loc"><b>Where:</b> ${esc(c.location.text)} <span class="badge ${c.location.confidence==='estimate'?'est':'doc'}">${c.location.confidence==='estimate'?'estimated position':'documented location'}</span></div>`+shLine(c.id);
+    if(!trace&&tr.length){const own=tr.filter(t=>t.for.includes(sel)),rest=tr.filter(t=>!t.for.includes(sel));h+=(own.length?own.map(t=>`<button class="big" data-trace="${t.id}">${own.length>1?'Follow: '+esc(t.label.split(':')[0]):'Follow the whole circuit'}</button>`).join(''):'')+(rest.length?`<p class="note" style="margin:12px 0 4px">${own.length?'Also part of':'Follow a whole circuit through this part'}:</p><ul class="conn">${rest.map(t=>`<li><a data-trace="${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>`:'')}
+    h+=`<h3>Right now (${esc(D.states.find(s=>s.id===state).label.toLowerCase())})</h3><div class="kv">`;
+    if(c.kind==='connector'){for(const p of c.pins){const a=vOf(nodeOf(c.id+'.'+p.id+'.'+c.sides[0])),b=vOf(nodeOf(c.id+'.'+p.id+'.'+c.sides[1]));h+=`<span class="m">Pin ${esc(p.id)}</span><span>${esc(p.fn)}${p.colors?' · '+esc(Object.entries(p.colors).map(([k,v])=>k+' '+v).join(', ')):p.color?' · '+esc(p.color):''}</span><span>${fmtV(b)}${a!=null&&b!=null&&Math.abs(a-b)>0.005?' (drop '+fmtV(Math.abs(a-b))+')':''}</span>`}}
+    else if(c.kind==='ground'){h+=`<span class="m">Voltage to battery −</span><span></span><span>${fmtV(vOf(c.id+'.lug'))}</span><span class="m">Current</span><span></span><span>${Math.abs(elI(c.id)).toFixed(2)} A</span><span class="m">Contact resistance</span><span></span><span>${valueOf(c.id,'O')}</span>`}
+    else for(const p of c.pins)h+=`<span class="m">${esc(p.name||p.id)}</span><span>${esc(p.fn)}</span><span>${fmtV(vOf(c.id+'.'+p.id))}</span>`;
+    if(c.kind==='pump'||c.kind==='load'){const e=elOf(c.id);h+=`<span class="m">Current</span><span>${c.rated_a?'rated '+c.rated_a+' A':''}</span><span>${Math.abs(elI(e.id)).toFixed(2)} A</span>`}
+    if(c.kind==='fuse')h+=`<span class="m">Current</span><span>rated ${c.rating_a} A</span><span>${Math.abs(elI(c.id+':elem')).toFixed(2)} A</span>`;
+    h+=`</div>`+connList();
+    const also=(PARTIN[c.id]||[]).filter(x=>x!==D.meta.id&&x!=='all_circuits');if(also.length)h+=`<h3>Also in these systems</h3><ul class="conn">${also.map(x=>`<li><a data-open="${x}" data-osel="${c.id}">${esc(ALL.circuits.find(q=>q.meta.id===x).meta.title)}</a></li>`).join('')}</ul>`;
+    if(c.tests?.length){h+=`<h3>How to test it</h3>`;for(const t of c.tests){let sim='';if(t.probe){const ps=t.probe.state||state;const r2=solve(ps);const x=reading(nodeOf(t.probe.red),nodeOf(t.probe.black),r2);sim=`<div class="sim">Simulated (${esc(D.states.find(s=>s.id===ps).label.toLowerCase())}, with the faults you've set): <b>${x==null?'open':fmtV(x)}</b></div>`}
+      h+=`<div class="test"><h4>${esc(t.title)}</h4><p>${esc(t.how)}</p><p class="exp">Expect: ${esc(t.expect)}</p>${sim}<div class="src">${srcs(t.sources)}</div></div>`}}
+    if(c.notes)h+=`<p class="note">${esc(c.notes)}</p>`;
+  }
+  if(W[sel]||REF[sel])h+=connList();
+  const fl=FAULTS[sel]||[];if(fl.length){h+=`<h3>Simulate a fault</h3>`+fl.map(f=>`<label class="fault"><input type="checkbox" data-fault="${f.id}" ${faults.has(f.id)&&f.id!==mystery&&!hid.has(f.id)?'checked':''}>${esc(f.label)}</label>${f.note?`<div class="note">${esc(f.note)}</div>`:''}`).join('')}
+  const so=(C[sel]||W[sel]||{}).sources;if(so)h+=`<h3>Sources</h3><p class="src">${srcs(so)}</p>`;
+  P.innerHTML=(TRI.open?`<button class="lnk triback" data-triback="1">‹ Back to Find the cause</button>`:'')+scenCard()+h;
+}
+/* ---- Find the cause panel ---- */
+function triPanel(){const S=TRI.syms,bad=triBad();let h=`<div class="tri"><div class="kind">Find the cause</div><h2>What's wrong, and what still works?</h2>
+  <p>Mark each thing you notice. Every problem gets its own colour on the diagram, so you can see where their circuits cross. Below, single faults are ranked by how many of your problems they explain. Marking what still <b>works</b>, and <b>when</b> a problem happens (for example only with the key on), rules suspects out.</p>`;
+  if(S.length){h+=`<h3>Your notes</h3><ul class="trisyms">${S.map((s,i)=>`<li><span class="dot" style="background:${triCol(s)}"></span><span>${esc(triText(s))} <span class="note">${esc(shShort(s.cid))}</span><br><select class="trist" data-trist="${i}" aria-label="When"><option value="">Whenever</option>${(SYSBY[s.cid].states||[]).map(x=>`<option value="${x.id}" ${s.st===x.id?'selected':''}>Only with ${esc(x.label.toLowerCase())}</option>`).join('')}</select></span><button class="lnk" data-trirm="${i}" aria-label="Remove">✕</button></li>`).join('')}</ul>`}
+  h+=`<h3>${S.length?'Add another':'Start with a system'}</h3><select id="triSys" aria-label="Pick a system"><option value="">Pick a system…</option>${SYS.filter(c=>FM.circuits[c.meta.id]).map(c=>`<option value="${c.meta.id}" ${TRI.sys===c.meta.id?'selected':''}>${esc(c.meta.title)}</option>`).join('')}</select>`;
+  if(TRI.sys&&FM.circuits[TRI.sys]){const M=FM.circuits[TRI.sys];h+=`<div class="trirows">${M.watch.map(part=>{const e=shEnt(TRI.sys,part)||{};const cur=S.find(s=>s.cid===TRI.sys&&s.part===part);
+    return `<div class="trirow"><span>${esc(e.short||e.name||part)}</span><span class="seg2">${triKinds(TRI.sys,part).map(([k,l])=>`<button type="button" data-triadd="${TRI.sys}|${part}|${k}" aria-pressed="${!!cur&&cur.kind===k}">${esc(l)}</button>`).join('')}</span></div>`}).join('')}</div>`}
+  if(bad.length){const L=triRank(),best=L[0];const nb=bad.length;
+    const cross=triCross();
+    if(cross.length&&nb>1)h+=`<h3>Where the circuits cross</h3><p class="note">Parts that two or more of your problems run through${S.some(s=>s.kind==='fine')?' and that nothing you said works also uses':''}:</p><ul class="conn">${cross.slice(0,8).map(([id,n])=>`<li><a data-trisel="${id}">${esc(shName(id))} · ${n} problems</a></li>`).join('')}</ul>`;
+    if(nb>1)h+=best&&best.ex.size===nb?`<div class="shv ok"><b>One fault could explain all ${nb}.</b> The top suspects below each cause every problem you marked.</div>`:`<div class="shv no"><b>No single fault explains all ${nb}.</b> You probably have separate faults. The best match for each problem is listed.</div>`;
+    let top=L.slice(0,8);if(nb>1&&!(best&&best.ex.size===nb)){const seen=new Set(top.map(a=>a.k));bad.forEach(s=>{const i=S.indexOf(s);const a=L.find(a=>a.ex.has(i));if(a&&!seen.has(a.k)){top.push(a);seen.add(a.k)}})}
+    h+=`<h3>Suspects</h3>`+(top.length?top.map((a,n)=>{const ex=[...a.ex].map(i=>S[i]),bd=[...a.bad].map(i=>S[i]);const sp=(TRIKEY[a.k]||new Set()).size;
+      return `<div class="tricard"><div class="trinum">${n+1}</div><div><b>${esc(triName(a))}</b> <span class="note">${esc(shKind(a.ent))}</span><div>${esc(FM.labels[a.k]||a.k)}</div>
+      <div class="triex">${ex.map(s=>`<span class="tag" style="border-color:${triCol(s)}"><span class="dot" style="background:${triCol(s)}"></span>${esc(triText(s))}</span>`).join('')}</div>
+      ${bd.length?`<div class="tribad">But you said ${bd.map(s=>esc(triText(s).replace(': works normally',''))).join(', ')} works, and this would affect it.</div>`:''}
+      ${sp>1?`<div class="note">Would also show up in ${sp-1} other system${sp>2?'s':''}. If those are fine, it's less likely.</div>`:''}
+      <button class="lnk" data-trisel="${a.ent}" data-tricid="${Object.keys(a.where)[0]}">Show it</button> <button class="lnk" data-tritry="${a.k}">Try it</button></div></div>`}).join(''):'<p class="note">No single fault in the model explains this. Check the marks, or look along the coloured circuit.</p>')}
+  h+=`<p style="margin-top:14px"><button class="big ghost" data-triend="1">Close Find the cause</button></p></div>`;return h}
+function triCross(){const bad=triBad(),fine=TRI.syms.filter(s=>s.kind==='fine');const n={};for(const s of bad)for(const x of triSteps(s))if(C[x]||W[x])n[x]=(n[x]||0)+1;
+  const ok=new Set();for(const s of fine)for(const x of triSteps(s))ok.add(x);
+  return Object.entries(n).filter(([id,k])=>k>1&&!ok.has(id)&&C[id]&&!['splice','connector'].includes(C[id].kind)).sort((a,b)=>b[1]-a[1])}
+/* ids in this view that a symptom's circuit runs through */
+function triIds(s){const st=triSteps(s);const own=SYSBY[s.cid];const out=new Set();for(const x of st){if(C[x])out.add(x)}
+  const comp=r=>r.split('.')[0];
+  for(const w of D.wires){const ow=own&&own.wires.find(q=>q.id===w.id);if(st.has(w.id)&&ow&&ow.from===w.from&&ow.to===w.to){out.add(w.id);continue}
+    if(out.has(comp(w.from))&&out.has(comp(w.to)))out.add(w.id)}return out}
+function triFit(){const ids=new Set();for(const s of TRI.syms)for(const x of triIds(s))ids.add(x);if(!ids.size)return;
+  const P=[];for(const id of ids){if(W[id]){if(!modOff(id)&&!W[id].stub)P.push(...wirePts2(W[id]))}else if(C[id]&&C[id].sch)P.push([C[id].sch.x,C[id].sch.y],[C[id].sch.x+C[id].sch.w,C[id].sch.y+C[id].sch.h])}
+  if(!P.length)return;const x0=Math.min(...P.map(p=>p[0]))-80,x1=Math.max(...P.map(p=>p[0]))+80,y0=Math.min(...P.map(p=>p[1]))-80,y1=Math.max(...P.map(p=>p[1]))+80;
+  const r=svg.getBoundingClientRect(),A=r.width/r.height||1.3;let w=x1-x0,hh=y1-y0;if(w/hh<A)w=hh*A;else hh=w/A;animVB([(x0+x1)/2-w/2,(y0+y1)/2-hh/2,w,hh]);setTimeout(()=>{if(GEN===GLOBAL.gen)render2D()},420)}
+/* coloured bands under the wires, one per problem, widest first so overlaps show as stripes */
+function triUnder(){if(!TRI.open||!TRI.syms.length)return '';const bad=triBad(),fine=TRI.syms.filter(s=>s.kind==='fine');let h='';
+  const band=(s,wd,op)=>{const ids=triIds(s),col=triCol(s);let g='';for(const id of ids){if(W[id]){if(modOff(id)||W[id].stub)continue;g+=`<polyline points="${ptsStr(wirePts2(W[id]))}" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="${wd}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}
+    else if(C[id]&&C[id].sch){const c=C[id].sch,pd=wd/2-2;g+=`<rect x="${c.x-pd}" y="${c.y-pd}" width="${c.w+2*pd}" height="${c.h+2*pd}" rx="10" fill="none" stroke="${col}" stroke-opacity="${op}" stroke-width="5" vector-effect="non-scaling-stroke"/>`}}return g};
+  fine.forEach(s=>{h+=band(s,8,.35)});bad.forEach((s,i)=>{h+=band(s,10+7*(bad.length-1-i),.55)});
+  for(const z of (D.sheet&&D.sheet.zones)||[]){const own=TRI.syms.filter(s=>s.cid===z.id);own.forEach((s,i)=>{const o=8+14*i;h+=`<rect x="${z.x-o}" y="${z.y-o}" width="${z.w+2*o}" height="${z.h+2*o}" rx="${18+o}" fill="none" stroke="${triCol(s)}" stroke-width="${s.kind==='fine'?3:5}" vector-effect="non-scaling-stroke" ${s.kind==='fine'?'stroke-dasharray="8 6"':''}/>`})}
+  return `<g class="triover" pointer-events="none">${h}</g>`}
+/* in the whole-car view, fade the systems none of the marked circuits run through */
+function triFade(){const Z=(D.sheet&&D.sheet.zones)||[];if(!TRI.open||!TRI.syms.length||!Z.length)return '';const used=new Set(TRI.syms.map(s=>s.cid));
+  const inZ=(x,y)=>Z.find(z=>x>=z.x&&x<=z.x+z.w&&y>=z.y&&y<=z.y+z.h);for(const s of TRI.syms)for(const id of triIds(s)){const c=C[id];if(c&&c.sch){const z=inZ(c.sch.x,c.sch.y);if(z)used.add(z.id)}}
+  return `<g pointer-events="none">${Z.filter(z=>!used.has(z.id)).map(z=>`<rect x="${z.x-4}" y="${z.y-4}" width="${z.w+8}" height="${z.h+8}" fill="var(--paper)" fill-opacity=".72"/>`).join('')}</g>`}
+function triBadges(){if(!TRI.open||!triBad().length)return '';const L=triRank().slice(0,3);let h='';const rr=svg.getBoundingClientRect(),k=rr.width?Math.max(1,vb[2]/rr.width):1;
+  L.forEach((a,n)=>{const id=a.ent;let x,y;if(C[id]&&C[id].sch){x=C[id].sch.x+C[id].sch.w;y=C[id].sch.y}else if(C[id]&&C[id].pins[0]){[x,y]=C[id].pins[0].sch}else if(W[id]&&!W[id].stub){[x,y]=midPt(wirePts2(W[id]))}else return;
+    x+=6*k;y-=6*k;h+=`<g class="tribadge" data-id="${id}"><circle cx="${x}" cy="${y}" r="${11*k}" fill="var(--ink)" stroke="var(--paper)" stroke-width="${2*k}"/><text x="${x}" y="${y+4.5*k}" text-anchor="middle" font-size="${13*k}" font-weight="700" fill="var(--paper)">${n+1}</text></g>`});return h}
+function reading(r,b,res=R){const a=res.reach.has(r)?res.v(r):null,c=res.reach.has(b)?res.v(b):null;if(a==null||c==null)return null;return a-c}
+$('#panel').addEventListener('click',e=>{const tq=e.target.closest('[data-triadd],[data-trirm],[data-trisel],[data-tritry],[data-triend],[data-triback]');
+  if(tq){const d=tq.dataset;
+    if(d.triback){select(null);return}
+    if(d.triend){TRI.open=false;update();panel();return}
+    if(d.triadd){const [cid,part,kind]=d.triadd.split('|');const i=TRI.syms.findIndex(s=>s.cid===cid&&s.part===part);if(i>=0&&TRI.syms[i].kind===kind)TRI.syms.splice(i,1);else if(i>=0)TRI.syms[i].kind=kind;else TRI.syms.push({cid,part,kind});update();triFit();return}
+    if(d.trirm!=null){TRI.syms.splice(+d.trirm,1);update();return}
+    if(d.trisel){const own=d.tricid&&shEnt(d.tricid,d.trisel);const same=W[d.trisel]?own&&W[d.trisel].from===own.from&&W[d.trisel].to===own.to:!!C[d.trisel];
+      if(same||(!d.tricid&&(C[d.trisel]||W[d.trisel])))return select(d.trisel);if(d.tricid)return openCircuit(d.tricid,d.trisel);const cid=(PARTIN[d.trisel]||[])[0];if(cid)return openCircuit(cid,d.trisel);return}
+    if(d.tritry){const a=triRank().find(x=>x.k===d.tritry);if(!a)return;const i=[...a.ex][0],s=TRI.syms[i];const cid=a.where[s.cid]?s.cid:Object.keys(a.where)[0];const M=FM.circuits[cid];const ci=a.hit[i]!=null&&cid===s.cid?a.hit[i]:0;const cd=M.conds[ci];
+      GLOBAL.pending={fault:a.where[cid],sel:a.ent,state:cd[0],ctl:cd[1]};return openCircuit(cid)}}
+  const sc=e.target.closest('[data-scen],[data-scenrev],[data-scenend]');
+  if(sc){if(sc.dataset.scen){if(sc.dataset.scirc&&sc.dataset.scirc!==D.meta.id){GLOBAL.scen=sc.dataset.scen;return openCircuit(sc.dataset.scirc)}return startScen(sc.dataset.scen)}
+    if(sc.dataset.scenrev){const f=FBYID[mystery];mystery=null;hid.clear();scenShow=true;update();if(f)select(f.owner);$('#panel').scrollTop=0;return}
+    if(sc.dataset.scenend){faults.clear();hid.clear();mystery=null;scen=null;scenShow=false;update();select(null);return}}
+  const sh=e.target.closest('[data-shpart2],[data-shab2]');if(sh){if(sh.dataset.shpart2)return openShared({part:sh.dataset.shpart2,from:D.meta.id});const [a,b]=sh.dataset.shab2.split('|');return openShared({a,b,part:null})}
+  const o=e.target.closest('[data-open]');if(o)return openCircuit(o.dataset.open,o.dataset.osel);const t=e.target.closest('[data-sel],[data-trace],[data-clear]');if(!t)return;
+  if(t.dataset.clear)return select(null);
+  if(t.dataset.trace!==undefined){trace=D.traces.find(x=>x.id===t.dataset.trace)||null;if(trace&&!sel)sel=trace.for[0];CTX=null;afterSelect();return}
+  select(t.dataset.sel)});
+$('#panel').addEventListener('change',e=>{if(e.target.id==='triSys'){TRI.sys=e.target.value;panel();return}if(e.target.dataset.trist!=null){TRI.syms[+e.target.dataset.trist].st=e.target.value;update();return}const f=e.target.dataset.fault;if(!f)return;if(e.target.checked)faults.add(f);else faults.delete(f);update()});
+
+/*__CAR3D__*/
+/* ---------- 3D ---------- */
+const t3={ok:false,zoom(){},fit(){}};
+function init3D(){
+  if(t3.ok||!window.THREE)return;t3.ok=true;const T=THREE,cv=$('#v3'),V=$('#view');
+  const th=document.documentElement.dataset.theme,dark=th==='dark'||(th!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio));rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.15;
+  const sc=new T.Scene();const cam=new T.PerspectiveCamera(40,1,2,5000);
+  const P=p=>new T.Vector3(p[0]-242,p[2],p[1]);
+  {const es=new T.Scene(),g=new T.SphereGeometry(100,32,16),c=[];const p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i)/100,v=y>0?.75+.25*y:.35+.3*(1+y);c.push(v,v,v*1.04)}g.setAttribute('color',new T.Float32BufferAttribute(c,3));
+  es.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));const pm=new T.PMREMGenerator(rd);sc.environment=pm.fromScene(es,.04).texture;pm.dispose()}
+  sc.add(new T.HemisphereLight(0xffffff,0x556677,0.55));const dl=new T.DirectionalLight(0xfff4e6,0.85);dl.position.set(-200,400,300);sc.add(dl);const dl2=new T.DirectionalLight(0xdfe8ff,0.35);dl2.position.set(300,150,-250);sc.add(dl2);
+  const dm=D.vehicle.dims_cm,fx=dm.front_axle_x,rx=fx+dm.wheelbase;
+  /* materials: "see-through" ones fade with the slider */
+  const FADE=[];
+  const M=(color,o={},fade=0)=>{const m=new T.MeshStandardMaterial({color,roughness:.6,...o});if(fade){m.transparent=true;m.depthWrite=false;m.userData.f=fade;FADE.push(m)}return m};
+  const paint=M(dark?0xa9aeb4:0x9a9fa5,{side:T.DoubleSide,roughness:.3,metalness:.45},1),door=M(dark?0xa2a7ad:0x93989e,{side:T.DoubleSide,roughness:.3,metalness:.45},1.15),
+    glass=M(0xb9d8cf,{side:T.DoubleSide,roughness:.05,metalness:.1},.9),trim=M(0x2a2e33,{},2.6),rubber=M(0x1b1e22,{roughness:.95},3.5),chrome=M(0xc9ced4,{metalness:.6,roughness:.3},3.5),
+    fabric=M(0x7a6a5c,{},2.6),plastic=M(0x3a3f45,{},2.6),metal=M(0x8a939e,{},2.4),engine=M(0x6f767e,{},3),radM=M(0x5a6068,{},3),
+    tankM=M(0xb48a35,{},2),fuelline=M(0xb7b0a0,{},3.5),cargo=M(0x4c4f54,{roughness:1},2.2),fluid=M(0xd9e6ee,{},2.4),
+    head=M(0xfff6d0,{emissive:0x6b5f30}),amber=M(0xff9d1c,{emissive:0x5a3000}),red=M(0xd8322a,{emissive:0x4a0a08}),white=M(0xf2f2f2,{emissive:0x333333}),plate=M(0xf3f1e6);
+  const lineM=new T.LineBasicMaterial({color:dark?0xa9c0dc:0x4e6889,transparent:true,opacity:.7});
+  const ctxPick=[];
+  const SKIN=/window|windshield|door|hood|roof|body|tailgate|floor/i;
+  const name=(m,n,note)=>{m.userData.ctx={name:n,note};m.userData.skin=SKIN.test(n);ctxPick.push(m);return m};
+  const box=(x0,x1,y0,y1,z0,z1,mat,n,note,edge)=>{const m=new T.Mesh(new T.BoxGeometry(x1-x0,z1-z0,y1-y0),mat);m.position.copy(P([(x0+x1)/2,(y0+y1)/2,(z0+z1)/2]));sc.add(m);
+    if(edge){const l=new T.LineSegments(new T.EdgesGeometry(m.geometry),lineM);l.position.copy(m.position);sc.add(l)}if(n)name(m,n,note);return m};
+  const bar=(a,b,r,mat,n,note,seg=10)=>{const A=P(a),B=P(b),L=A.distanceTo(B);const m=new T.Mesh(new T.CylinderGeometry(r,r,L,seg),mat);m.position.copy(A).add(B).multiplyScalar(.5);
+    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());sc.add(m);if(n)name(m,n,note);return m};
+  const quad=(pts,mat,n,note)=>{const g=new T.BufferGeometry();const v=pts.map(P);g.setFromPoints([v[0],v[1],v[2],v[0],v[2],v[3]]);g.computeVertexNormals();const m=new T.Mesh(g,mat);sc.add(m);if(n)name(m,n,note);return m};
+  const lines=segs=>sc.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(segs.flat().map(P)),lineM));
+  const L=s=>s>0?'Left':'Right';
+  const CE={T,sc,P,M,name,box,bar,quad,lines,dm,fx,rx,dark,lineM,paint,door,glass,trim,rubber,chrome,fabric,plastic,metal,engine,radM,tankM,fuelline,cargo,fluid,head,amber,red,white,plate};buildCar3D(CE);
+  const grid=new T.GridHelper(1000,20,dark?0x2b3640:0xc9cdd2,dark?0x1f272e:0xe2e4e6);grid.material.transparent=true;grid.material.opacity=.45;sc.add(grid);
+  /* soft contact shadow under the car */
+  const shadow=(()=>{const cv2=document.createElement('canvas');cv2.width=cv2.height=128;const g=cv2.getContext('2d'),gr=g.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(.55,'rgba(0,0,0,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+    const m=new T.Mesh(new T.PlaneGeometry(560,250),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv2),transparent:true,depthWrite:false,opacity:dark?.8:.6}));m.rotation.x=-Math.PI/2;m.position.copy(P([244,0,.3]));m.renderOrder=-1;sc.add(m);return m})();
+  /* paint colour: plain paint materials take it directly; vertex-coloured ones are tinted relative to the modelled grey */
+  const PAINTS=[['Silver',0xa3a9b0],['White',0xe8e6df],['Red',0x8c1d1f],['Dark blue',0x1f2d4d],['Black',0x16181b],['Green',0x2c4a3b],['Beige',0xb39b72]];
+  const setPaint=hex=>{const c=new T.Color(hex),b=new T.Color(0x9a9fa5);paint.color.copy(c);door.color.copy(c).multiplyScalar(.96);for(const m of CE.paintVC||[])m.color.setRGB(c.r/b.r,c.g/b.g,c.b/b.b);GLOBAL.paint=hex;
+    $('#paintrow').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.paint===hex))};
+  $('#paintrow').insertAdjacentHTML('beforeend',PAINTS.map(([n,h])=>`<button type="button" data-paint="${h}" title="${n}" aria-label="${n} paint" style="background:#${h.toString(16).padStart(6,'0')}"></button>`).join(''));
+  $('#paintrow').onclick=e=>{const b=e.target.closest('[data-paint]');if(b)setPaint(+b.dataset.paint)};setPaint(GLOBAL.paint||PAINTS[0][1]);
+  /* ---- circuit parts ---- */
+  const KC={alternator:0x9aa3ad,battery:0x2f3a46,fuse:0x3b6fd6,relay:0x6b4fd1,module:0x4b5563,connector:0xe8e2c8,splice:0x111111,pump:0xc58a1c,load:0xc58a1c,junction:0x333333,switch:0x555555,ground:0x1d9a4a};
+  const SZ={alternator:[16,14,14],battery:[26,20,17],fuse:[5,2.5,2.5],relay:[6,7,4],module:[18,4,12],connector:[4.5,3.5,3.5],junction:[12,8,6],switch:[5,5,5],load:[7,3.5,3.5]};
+  const pick=[],meshes={},base={};
+  for(const c of D.components){const g=partGeo(T,c);
+    const m=new T.Mesh(g,M(0xffffff,{emissive:0x000000,vertexColors:true,roughness:.5}));m.position.copy(P(c.location.pos));
+    m.userData.id=c.id;sc.add(m);pick.push(m);meshes[c.id]=m}
+  for(const r of D.refs){const m=new T.Mesh(new T.OctahedronGeometry(3),M(0x1d9a4a,{emissive:0x000000}));m.position.copy(P(r.pos));m.userData.id=r.id;sc.add(m);pick.push(m);meshes[r.id]=m}
+  /* wires: straight runs with rounded bends along the harness; each end leaves the face of its part nearest the route */
+  const pbox={};for(const c of D.components){const m=meshes[c.id];m.geometry.computeBoundingBox();const b=m.geometry.boundingBox.clone();b.min.add(m.position);b.max.add(m.position);pbox[c.id]=b}
+  const hsh=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
+  function wireCurve(w){let pts=wirePts3(w).map(P);
+    const ea=w.from.split('.')[0],eb=w.to.split('.')[0];
+    if(pbox[ea]&&pts.length>1&&!(C[ea]&&C[ea].term3))pts[0]=pbox[ea].clampPoint(pts[1],new T.Vector3());
+    if(pbox[eb]&&pts.length>1&&!(C[eb]&&C[eb].term3))pts[pts.length-1]=pbox[eb].clampPoint(pts[pts.length-2],new T.Vector3());
+    if(w.harness){const h=hsh(w.id),off=new T.Vector3(((h&7)-3.5)*.13,(((h>>3)&7)-3.5)*.13,(((h>>6)&7)-3.5)*.13);pts=pts.map((p,i)=>i===0||i===pts.length-1?p:p.clone().add(off))}
+    pts=pts.filter((p,i)=>i===0||p.distanceToSquared(pts[i-1])>.04);
+    if(pts.length<2)pts.push(pts[0].clone().add(new T.Vector3(.3,0,0)));
+    const cp=new T.CurvePath();let prev=pts[0];
+    for(let i=1;i<pts.length;i++){const p=pts[i];
+      if(i<pts.length-1){const n=pts[i+1],r=Math.min(3,p.distanceTo(prev)*.45,p.distanceTo(n)*.45);const a=p.clone().add(prev.clone().sub(p).setLength(r)),b=p.clone().add(n.clone().sub(p).setLength(r));
+        if(a.distanceTo(prev)>.01)cp.add(new T.LineCurve3(prev,a));cp.add(new T.QuadraticBezierCurve3(a,p.clone(),b));prev=b}
+      else if(p.distanceTo(prev)>.01)cp.add(new T.LineCurve3(prev,p))}
+    if(!cp.curves.length)cp.add(new T.LineCurve3(pts[0],pts[0].clone().add(new T.Vector3(.3,0,0))));
+    return [cp,pts.length]}
+  const tubes={},mids={},loomN={};
+  const FLOW=(()=>{const c=document.createElement('canvas');c.width=64;c.height=4;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,64,4);g.fillStyle='#fff';g.fillRect(0,0,36,4);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t})();
+  const SOLID=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);SOLID.needsUpdate=true;
+  for(const w of D.wires){const [cu,np]=wireCurve(w);const seg=Math.max(16,np*14),r=.12+.08*Math.sqrt(w.size);
+    for(const e of w.harness||[]){const k=[...e].sort().join('|');loomN[k]=(loomN[k]||0)+1}
+    const g=new T.TubeGeometry(cu,seg,r,8,false),gb=new T.TubeGeometry(cu,seg,r*2+.35,10,false);
+    const hide=w.color==='MET'&&(REF[w.from]||REF[w.to]);
+    const mat=M(COLS[w.color.split('-')[0]],{roughness:.45,emissive:0x000000});const ft=FLOW.clone();ft.needsUpdate=true;ft.repeat.set(Math.max(1,cu.getLength()/7),1);mat.emissiveMap=SOLID;
+    const m=new T.Mesh(g,mat);m.userData={id:w.id,layer:w.layer,g,gb,hide,ft};sc.add(m);if(!hide)pick.push(m);tubes[w.id]=m;meshes[w.id]=m;mids[w.id]=cu.getPoint(.5)}
+  /* harness looms: the bundles this circuit's wires run in */
+  {const HN=(D.vehicle.harness||{}).nodes||{},loomM=M(0x15171a,{roughness:.8},1.6);
+    for(const k in loomN){const [a,b]=k.split('|');if(!HN[a]||!HN[b])continue;const A=P(HN[a]),B=P(HN[b]);const n=loomN[k],r=.45+.13*Math.sqrt(n);
+      const lm=new T.Mesh(new T.TubeGeometry(new T.LineCurve3(A,B),2,r,10,false),loomM);sc.add(lm);name(lm,'Wiring harness',n+' wire'+(n>1?'s':'')+' of this circuit run through this part of the loom.')}}
+  const selLine=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x2266ff}));sc.add(selLine);selLine.visible=false;
+  const RINGS=[],ringM=new T.MeshBasicMaterial({color:0xe03131,transparent:true,opacity:.9,depthTest:false});const ringG=new T.RingGeometry(.82,1,40);
+  const shownFaults=()=>[...faults].filter(f=>f!==mystery&&!hid.has(f)&&FBYID[f]);
+  const labEl=$('#labs');let LABS=[];
+  const DEF=(D.labels3d||D.components.filter(c=>!['splice','connector','ground'].includes(c.kind)).slice(0,10).map(c=>c.id)).filter(id=>meshes[id]);
+  function sync(){
+    for(const id in meshes){const m=meshes[id],inH=!HL||HL.has(id),B=HL&&HL.has(id),mat=m.material;
+      m.visible=!(m.userData.layer==='owner_mod'&&!mods)&&!m.userData.hide;
+      mat.transparent=!inH;mat.opacity=inH?1:.1;mat.depthWrite=inH;
+      mat.emissive.setHex(id===sel?0x1f4fff:B?0x0b1d40:0x000000);
+      if(tubes[id])m.geometry=B?m.userData.gb:m.userData.g;
+      if(!W[id]&&!REF[id])m.scale.setScalar(B?1.35:1)}
+    t3.xray();
+    if(CTX&&CTX.mesh){selLine.geometry.dispose();selLine.geometry=new T.EdgesGeometry(CTX.mesh.geometry);selLine.position.copy(CTX.mesh.position);selLine.quaternion.copy(CTX.mesh.quaternion);selLine.scale.copy(CTX.mesh.scale);selLine.visible=true}else selLine.visible=false;
+    // red rings on the parts and wires with a fault you switched on (never the hidden mystery fault)
+    for(const r of RINGS){sc.remove(r)}RINGS.length=0;const fown=new Set(shownFaults().map(f=>FBYID[f].owner));
+    for(const id of fown){const m=meshes[id];if(!m||!m.visible)continue;const p=W[id]?mids[id]:m.position;let s=4;if(pbox[id]){const z=pbox[id].getSize(new T.Vector3());s=Math.max(3.5,Math.max(z.x,z.y,z.z)*.75)}
+      const r=new T.Mesh(ringG,ringM);r.position.copy(p);r.userData.s=s;r.renderOrder=10;sc.add(r);RINGS.push(r)}
+    // labels: name, live state and (with Show values) the reading
+    LABS=[];const ids=HL?[...HL].filter(id=>C[id]&&C[id].kind!=='splice'||REF[id]):DEF;
+    const stOf=id=>{const c=C[id];if(!c)return null;if(fown.has(id))return ['bad','fault on'];if(c.kind==='fuse')return R.blown[id+':elem']?['bad','blown']:null;
+      const w={lamp:['lit','dark'],motor:['running','stopped'],heater:['heating','cold'],horn:['sounding','quiet'],solenoid:['pulled in','released'],clutch:['engaged','released']}[c.icon]||{relay:['on','off'],pump:['running','stopped']}[c.kind];if(!w)return null;
+      const on=c.kind==='relay'?R.E.some(e=>e.owner===id&&e.t==='coil'&&R.energ[e.id]):running(id);return [on?'on':'off',w[on?0:1]]};
+    for(const id of ids){const v=valMode!=='off'?valueOf(id,valMode):'';const st=stOf(id);LABS.push({p:meshes[id].position,t:entShort(id)+(st?' · '+st[1]:'')+(v?' · '+v:''),c:(id===sel?'sel ':'')+(st&&st[0]==='bad'?'flt':''),st:st&&st[0],pr:id===sel?0:st&&st[0]==='bad'?1:2})}
+    for(const id of fown)if(!ids.includes(id)&&meshes[id]&&C[id])LABS.push({p:meshes[id].position,t:entShort(id)+' · fault on',c:'flt',st:'bad',pr:1});
+    if(TRI.open&&triBad().length){const seen=new Set();triRank().filter(a=>!seen.has(a.ent)&&seen.add(a.ent)).slice(0,3).forEach((a,n)=>{const m=meshes[a.ent];if(!m||!m.visible)return;LABS.push({p:W[a.ent]?mids[a.ent]:m.position,t:'Suspect '+(n+1)+': '+triName(a),c:'tri',pr:0})})}
+    if(valMode!=='off'&&valMode!=='V'&&HL)for(const id of HL)if(W[id]&&!modOff(id))LABS.push({p:mids[id],t:valueOf(id,valMode),c:'val3'});
+    if(CTX)LABS.push({p:CTX.mesh.getWorldPosition(new T.Vector3()),t:CTX.name,c:'sel'});
+    labEl.innerHTML=LABS.map(l=>`<div class="lab3 ${l.c}">${l.st?`<i class="st ${l.st}"></i>`:''}${esc(l.t)}</div>`).join('');
+    [...labEl.children].forEach((el,i)=>{if(LABS[i]){LABS[i].w=el.offsetWidth||80;LABS[i].h=el.offsetHeight||18}});$('#leg3').hidden=false}
+  t3.sync=sync;window.__t3={sc,cam,ctl:null,T,P,FADE};
+  t3.xray=()=>{const look=GLOBAL.look||'xray';const v=look==='solid'?1:look==='wires'?.035:+$('#xray').value*(HL?0.4:1);
+    for(const m of FADE){const o=Math.min(look==='solid'?1:.95,v*m.userData.f),op=o>=.99;m.opacity=o;if(m.transparent===op){m.transparent=!op;m.depthWrite=op;m.needsUpdate=true}}
+    $('#xray').hidden=look!=='xray';$('#look').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===look))};
+  $('#look').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;GLOBAL.look=b.dataset.look;t3.xray()};
+  const ctl=new T.OrbitControls(cam,cv);window.__t3.ctl=ctl;ctl.enableDamping=true;
+  let anim=null;
+  const go=(p1,q1,ms=650)=>{anim={t0:performance.now(),ms,p0:cam.position.clone(),q0:ctl.target.clone(),p1,q1}};
+  const PRE={overview:[[-170,330,270],[242,0,60]],engine:[[-30,160,190],[100,10,65]],dash:[[252,-44,84],[172,22,58]],rear:[[200,200,250],[380,0,40]],under:[[300,260,-120],[330,0,25]]};
+  t3.preset=k=>{go(P(PRE[k][0]),P(PRE[k][1]));if((GLOBAL.look||'xray')==='xray'&&k!=='overview'&&+$('#xray').value>.12){$('#xray').value=k==='engine'?.16:.1;t3.xray()}};
+  t3.fit=()=>go(P(PRE.overview[0]),P(PRE.overview[1]));cam.position.copy(P(PRE.overview[0]));ctl.target.copy(P(PRE.overview[1]));
+  t3.zoom=f=>{cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target)};
+  t3.center=ids=>{const b=new T.Box3();for(const id of ids){const m=meshes[id];if(m&&!REF[id]&&m.visible)b.expandByObject(m)}if(b.isEmpty())return;
+    // keep the current zoom and viewing angle; just move the view so the selection sits in the middle
+    const c=b.getCenter(new T.Vector3()),off=cam.position.clone().sub(ctl.target);go(c.clone().add(off),c)};
+  const ro3=new ResizeObserver(()=>{const w=V.clientWidth,h=V.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro3.observe(V);
+  const ray=new T.Raycaster(),mv=new T.Vector2();let down=null;
+  cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+  cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+    // circuit parts first; car parts never block a tap
+    const vis=pick.filter(m=>m.visible&&(!HL||HL.has(m.userData.id)||!m.material.transparent));
+    let hit=ray.intersectObjects(vis).sort((a,b)=>(W[a.object.userData.id]?1:0)-(W[b.object.userData.id]?1:0)||a.distance-b.distance)[0];
+    {// a part close to the finger beats a wire under it
+      let best=null,bd=20;const q=new T.Vector3();for(const m of vis){if(W[m.userData.id])continue;q.copy(m.position).project(cam);if(q.z>1)continue;const d=Math.hypot((q.x+1)/2*r.width-(e.clientX-r.left),(1-q.y)/2*r.height-(e.clientY-r.top));if(d<bd){bd=d;best=m}}
+      if(best&&(!hit||W[hit.object.userData.id]))hit={object:best}}
+    if(!hit){// nothing exactly under the finger: take the nearest circuit part on screen within 30 px
+      let best=null,bd=30;const q=new T.Vector3();for(const m of vis){const p=W[m.userData.id]?mids[m.userData.id]:m.position;q.copy(p).project(cam);if(q.z>1)continue;const d=Math.hypot((q.x+1)/2*r.width-(e.clientX-r.left),(1-q.y)/2*r.height-(e.clientY-r.top));if(d<bd){bd=d;best=m}}
+      if(best)hit={object:best}}
+    if(hit)return select(hit.object.userData.id);
+    if($('#ident').checked){const c=ray.intersectObjects(ctxPick);const thin=+$('#xray').value<0.35;const h=c.find(x=>!(thin&&x.object.userData.skin))||c[0];if(h)return select(null,{...h.object.userData.ctx,mesh:h.object})}
+    select(null)});
+  const tmp=new T.Vector3();let t0=performance.now();
+  /* "Label car parts": names of the car's own parts, nearest first, skipping any that would overlap */
+  const clEl=$('#clabs'),CL=ctxPick.filter(m=>!m.userData.skin&&m.userData.ctx.name!=='Wiring harness').map(m=>{m.updateMatrixWorld();const b=new T.Box3().setFromObject(m);return {p:b.getCenter(new T.Vector3()),t:m.userData.ctx.name}});
+  const seenN=new Set();for(let i=CL.length-1;i>=0;i--){if(seenN.has(CL[i].t+CL[i].p.x.toFixed(0)))CL.splice(i,1);else seenN.add(CL[i].t+CL[i].p.x.toFixed(0))}
+  const CLP=[/^Engine \(/,/transmission/i,/belts/i,/water pump/i,/^Radiator$/,/ATF/,/oil dipstick/i,/master cylinder/i,/washer fluid/i,/coolant/i,/steering pump/i,/steering reservoir/i,/compressor/i,/manifold/i,/distributor/i,/cooling fan/i,/booster/i,/air cleaner/i];
+  clEl.innerHTML=CL.map(l=>`<div class="lab3 car">${esc(l.t)}</div>`).join('');let clF=0;
+  function placeCL(){const on=$('#cnames').checked;clEl.hidden=!on;if(!on)return;const w=cv.clientWidth,h=cv.clientHeight,els=clEl.children,kept=[];
+    const ord=CL.map((l,i)=>{const k=CLP.findIndex(r=>r.test(l.t));return [i,cam.position.distanceTo(l.p)+(k<0?1e5:k*1e3)]}).sort((a,b)=>a[1]-b[1]);
+    for(const [i] of ord){const l=CL[i];tmp.copy(l.p).project(cam);const x=(tmp.x+1)/2*w,y=(1-tmp.y)/2*h,bw=l.t.length*5.6+14,bh=18;
+      let show=!(tmp.z>1||x<0||x>w||y<0||y>h);if(show)for(const k of kept)if(Math.abs(k[0]-x)<(k[2]+bw)/2&&Math.abs(k[1]-y)<bh){show=false;break}
+      if(show)kept.push([x,y,bw]);els[i].style.display=show?'':'none';if(show){els[i].style.left=x+'px';els[i].style.top=y+'px'}}}
+  $('#cnames').onchange=placeCL;
+  (function loop(){if(!cv.isConnected||GEN!==GLOBAL.gen){rd.dispose();rd.forceContextLoss();return}requestAnimationFrame(loop);if(tab!=='3d')return;
+    if(anim){const k=Math.min(1,(performance.now()-anim.t0)/anim.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;cam.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.q0,anim.q1,e);if(k>=1)anim=null}
+    ctl.update();const t=(performance.now()-t0)/1000;
+    const dt=Math.min(.05,t-(loop.t||t));loop.t=t;
+    for(const id in tubes){const m=tubes[id],mat=m.material,I=elI(id),a=Math.abs(I);
+      if(a>0.02&&m.visible){if(mat.emissiveMap!==m.userData.ft)mat.emissiveMap=m.userData.ft;mat.emissive.setRGB(1,.62,0);m.userData.ft.offset.x-=Math.sign(I)*dt*(1.2+Math.min(3,Math.log10(1+a*10)*1.5))}
+      else{if(mat.emissiveMap!==SOLID)mat.emissiveMap=SOLID;mat.emissive.setHex(id===sel?0x1f4fff:HL&&HL.has(id)?0x0b1d40:0x000000)}}
+    if(RINGS.length){const k=1+.18*Math.sin(t*5);for(const r of RINGS){r.quaternion.copy(cam.quaternion);r.scale.setScalar(r.userData.s*k)}}
+    {const below=cam.position.y<0;grid.visible=!below;shadow.visible=!below}
+    for(const c of D.components){const m=meshes[c.id];if(!m)continue;const on=running(c.id);if(on&&(c.kind==='pump'||c.icon==='motor'))m.rotation.x+=.3;
+      if((c.icon==='lamp'||c.icon==='heater')&&c.id!==sel&&!(HL&&HL.has(c.id)))m.material.emissive.setHex(on?(c.icon==='lamp'?0xffb000:0xff4000):0x000000)}
+    rd.render(sc,cam);
+    if(++clF%4===0)placeCL();
+    const w=cv.clientWidth,h=cv.clientHeight,els=labEl.children;
+    // place labels: most important first; each tries a few heights on its leader line and hides if it would cover another
+    const ord=LABS.map((l,i)=>[i,l.pr??2]).sort((a,b)=>a[1]-b[1]),kept=[];
+    for(const [i] of ord){const l=LABS[i],el=els[i];if(!el)continue;tmp.copy(l.p).project(cam);const x=(tmp.x+1)/2*w,y=(1-tmp.y)/2*h;
+      if(tmp.z>1||Math.abs(tmp.x)>1.05||Math.abs(tmp.y)>1.05){el.style.display='none';continue}
+      const bw=(l.w||80)+6,bh=(l.h||18)+3;let dy=null;
+      for(const d of l.c==='val3'?[-bh/2]:[10,34,58,82]){const top=y-d-bh,ok=!kept.some(k=>Math.abs(k[0]-x)<(k[2]+bw)/2&&top<k[1]+k[3]&&top+bh>k[1]);if(ok){dy=d;kept.push([x,top,bw,bh]);break}}
+      if(dy==null&&l.pr===0){dy=10;kept.push([x,y-10-bh,bw,bh])}
+      if(dy==null){el.style.display='none';continue}
+      el.style.display='';el.style.left=x+'px';el.style.top=y+'px';if(l.c!=='val3')el.style.setProperty('--dy',dy+'px')}})();
+  sync();
+}
+
+
+function showTab(t){if(D.meta.view==='3d')t='3d';else GLOBAL.tab=t;tab=t;$('#tab2').setAttribute('aria-selected',t==='2d');$('#tab3').setAttribute('aria-selected',t==='3d');
+  $('#v2').style.display=t==='2d'?'':'none';$('#v3').style.display=t==='3d'?'block':'none';$('#labs').style.display=t==='3d'?'':'none';$('#clabs').style.display=t==='3d'?'':'none';$('#ov3').hidden=t!=='3d';
+  if(t==='3d'){if(!window.THREE){$('#labs').innerHTML='<div class="lab3" style="left:50%;top:50%">Loading 3D…</div>'}init3D();if(t3.sync){t3.sync();if(HL&&!CTX)t3.center(sel&&(C[sel]||W[sel])?[sel]:HL)}}
+  else if(HL)center2D(sel&&(C[sel]||W[sel])?[sel]:HL)}
+$('#tab2').onclick=()=>showTab('2d');$('#tab3').onclick=()=>showTab('3d');
+$('#ov3').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(b&&t3.preset)t3.preset(b.dataset.pre)});
+$('#xray').oninput=()=>{GLOBAL.look='xray';t3.xray&&t3.xray()};
+
+/* ---------- glue ---------- */
+function afterSelect(){computeHL();update();$('#panel').scrollTop=0;
+  if(HL&&!CTX){const fc=sel&&(C[sel]||W[sel])?[sel]:HL;center2D(fc);t3.center&&t3.center(fc)}
+  if((sel||CTX)&&innerWidth<=960)setTimeout(()=>$('#panel').scrollIntoView({behavior:'smooth',block:'start'}),380)}
+function select(id,ctx){CTX=ctx||null;sel=ctx?null:(id||null);if(trace&&(!sel||!trace.steps.includes(sel)))trace=null;afterSelect()}
+function header(){
+  $('#h1').textContent=D.meta.title;$('#sub').textContent=D.meta.subtitle||'1990 Volvo 240 DL wagon';document.title=D.meta.title+' · Volvo 240 wiring';
+  const groups=[];for(const c of ALL.circuits){let g=groups.find(x=>x[0]===c.meta.group);if(!g)groups.push(g=[c.meta.group,[]]);g[1].push(c)}
+  $('#circ').innerHTML=groups.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option value="${c.meta.id}" ${c.meta.id===D.meta.id?'selected':''}>${esc(c.meta.title)}</option>`).join('')}</optgroup>`).join('');
+  $('#circ').onchange=e=>openCircuit(e.target.value)}
+header();
+function controls(){const L=D.controls||[];$('#ctls').hidden=!L.length||D.meta.view==='3d'||D.meta.view==='all';
+  $('#ctls').innerHTML=L.map(k=>`<div class="ctl"><span>${esc(k.label)}</span><div class="seg2" role="group" aria-label="${esc(k.label)}">${k.options.map(o=>`<button data-k="${k.id}" data-o="${o.id}" aria-pressed="${CTL[k.id]===o.id}">${esc(o.label)}</button>`).join('')}</div></div>`).join('')}
+$('#ctls').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;CTL[b.dataset.k]=b.dataset.o;GLOBAL.ctl[b.dataset.k]=b.dataset.o;update()};
+let blinkT=null;
+function blinkLoop(){if(!HASBLINK)return;clearInterval(blinkT);blinkT=setInterval(()=>{if(GEN!==GLOBAL.gen)return clearInterval(blinkT);TICK++;const st=$('#panel').scrollTop;R=solve(state);strip();render2D();if(sel&&!document.querySelector('#panel input:focus'))panel();$('#panel').scrollTop=st;t3.sync&&t3.sync()},400)}
+blinkLoop();
+function update(){R=solve(state);computeHL();GLOBAL.state=state;GLOBAL.mods=mods;controls();
+  $('#states').innerHTML=D.states.map(s=>`<button aria-pressed="${s.id===state}" data-s="${s.id}">${esc(s.label)}</button>`).join('');
+  $('#stateHelp').textContent=D.states.find(s=>s.id===state).help;
+  for(const b of document.querySelectorAll('.vals button'))b.setAttribute('aria-pressed',b.dataset.v===valMode);
+  strip();render2D();panel();t3.sync&&t3.sync()}
+$('#states').onclick=e=>{const b=e.target.closest('[data-s]');if(b){state=b.dataset.s;update()}};
+document.querySelector('.vals').onclick=e=>{const b=e.target.closest('[data-v]');if(b){valMode=b.dataset.v;update()}};
+$('#cMods').onchange=e=>{mods=e.target.checked;update()};$('#cMods').checked=mods;$('#cMods').parentNode.hidden=!D.wires.some(w=>w.layer==='owner_mod');
+$('#panel').addEventListener('click',e=>{const a=e.target.closest('.lnk2');if(a)select(a.dataset.sel)});
+$('#bReset').onclick=()=>{state=D.meta.default_state||D.states[0].id;for(const k of D.controls||[]){CTL[k.id]=k.default||k.options[0].id;delete GLOBAL.ctl[k.id]}faults.clear();mystery=null;scen=null;scenShow=false;hid.clear();sel=null;CTX=null;trace=null;valMode='off';mods=true;$('#cMods').checked=true;$('#q').value='';$('#xray').value=0.2;computeHL();update();fit2D();t3.fit();$('#panel').scrollTop=0};
+update();fit2D();
+$('#tab2').hidden=D.meta.view==='3d';if(GLOBAL.tab==='3d'||D.meta.view==='3d')showTab('3d');
+if(selId&&(C[selId]||W[selId]||REF[selId]))select(selId);
+window.__app={solve,D,get R(){return R},faults,setState:s=>{state=s;update()},select,get HL(){return HL},ctl:CTL,openCircuit,startScen,setTick:t=>{TICK=t},wirePts2,get FAULTS(){return FAULTS}};
+if(GLOBAL.scen){const q=GLOBAL.scen;GLOBAL.scen=null;startScen(q)}
+if(GLOBAL.pending){const p=GLOBAL.pending;GLOBAL.pending=null;if(FBYID[p.fault]){faults.add(p.fault);if(p.state&&D.states.some(s=>s.id===p.state))state=p.state;if(p.ctl)Object.assign(CTL,p.ctl);update();if(p.sel&&(C[p.sel]||W[p.sel]))select(p.sel)}}
+const triPhone=()=>{if(innerWidth<960)setTimeout(()=>{if(GEN===GLOBAL.gen)$('#panel').scrollIntoView({behavior:'smooth',block:'start'})},120)};
+$('#bTri').onclick=()=>{TRI.open=true;if(D.meta.view!=='all'){if(!TRI.syms.length&&!TRI.sys)TRI.sys=D.meta.id;TRI.jump=true;return openCircuit('all_circuits')}sel=null;CTX=null;trace=null;afterSelect();triFit();triPhone()};
+if(TRI.jump){TRI.jump=false;triPhone()}
+if(TRI.open&&TRI.syms.length&&D.meta.view==='all')setTimeout(()=>{if(GEN===GLOBAL.gen)triFit()},50);
+$('#bShare').onclick=()=>{if(D.meta.view==='all'&&sel&&OV.shared[sel])return openShared({part:sel});openShared({a:scen?'scn:'+scen.id:D.meta.view==='all'?'':'sys:'+D.meta.id,part:null})};
+}
+openCircuit((location.hash||'').slice(1));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+</body>
+</html>

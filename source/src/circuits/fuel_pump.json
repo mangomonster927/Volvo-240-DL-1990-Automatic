@@ -1,0 +1,5668 @@
+{
+ "schema": "volvo240-wiring/0.1",
+ "title": "Main fuel pump circuit (thin slice)",
+ "vehicle": {
+  "name": "1990 Volvo 240 DL wagon, US, B230F, LH 2.4 + EZ-116K, automatic",
+  "dims_cm": {
+   "length": 484,
+   "width": 171,
+   "height": 146,
+   "wheelbase": 265,
+   "front_axle_x": 87,
+   "track_front": 143,
+   "track_rear": 136,
+   "wheel_radius": 31
+  },
+  "frame": "Positions are in cm. x = distance back from the front bumper, y = to the left (driver side, + left), z = height above the ground.",
+  "harness": {
+   "nodes": {
+    "EF_L": [
+     30,
+     50,
+     74
+    ],
+    "EF_C": [
+     28,
+     0,
+     84
+    ],
+    "EF_F": [
+     16,
+     0,
+     82
+    ],
+    "EF_R": [
+     30,
+     -50,
+     74
+    ],
+    "EL1": [
+     70,
+     56,
+     82
+    ],
+    "EL2": [
+     110,
+     56,
+     84
+    ],
+    "EL3": [
+     144,
+     48,
+     86
+    ],
+    "ER1": [
+     70,
+     -56,
+     82
+    ],
+    "ER2": [
+     110,
+     -56,
+     84
+    ],
+    "ER3": [
+     144,
+     -48,
+     86
+    ],
+    "EI0": [
+     96,
+     36,
+     86
+    ],
+    "EI1": [
+     104,
+     20,
+     87
+    ],
+    "EI2": [
+     144,
+     20,
+     87
+    ],
+    "ERD": [
+     92,
+     -48,
+     62
+    ],
+    "ELO1": [
+     104,
+     -28,
+     52
+    ],
+    "ELO2": [
+     144,
+     -20,
+     42
+    ],
+    "FWC": [
+     146,
+     0,
+     89
+    ],
+    "XL": [
+     84,
+     44,
+     36
+    ],
+    "XC": [
+     90,
+     0,
+     24
+    ],
+    "XR": [
+     104,
+     -27,
+     26
+    ],
+    "TR1": [
+     172,
+     -14,
+     38
+    ],
+    "TR2": [
+     198,
+     14,
+     34
+    ],
+    "GL": [
+     150,
+     42,
+     84
+    ],
+    "GR": [
+     150,
+     -42,
+     84
+    ],
+    "DL": [
+     164,
+     42,
+     80
+    ],
+    "DC": [
+     164,
+     0,
+     82
+    ],
+    "DR": [
+     164,
+     -42,
+     80
+    ],
+    "COL": [
+     184,
+     37,
+     76
+    ],
+    "DSH": [
+     184,
+     0,
+     80
+    ],
+    "CS": [
+     186,
+     8,
+     48
+    ],
+    "KL": [
+     168,
+     70,
+     60
+    ],
+    "KL2": [
+     168,
+     72,
+     32
+    ],
+    "KR": [
+     168,
+     -68,
+     60
+    ],
+    "KR2": [
+     168,
+     -70,
+     32
+    ],
+    "APB": [
+     160,
+     76,
+     92
+    ],
+    "AP": [
+     196,
+     77,
+     119.5
+    ],
+    "APT": [
+     229,
+     74,
+     139.5
+    ],
+    "RF1": [
+     234,
+     44,
+     140
+    ],
+    "RFC": [
+     234,
+     0,
+     140
+    ],
+    "RFL": [
+     350,
+     73,
+     140
+    ],
+    "RFL2": [
+     440,
+     71,
+     140
+    ],
+    "DFL": [
+     168,
+     82,
+     70
+    ],
+    "DFR": [
+     168,
+     -82,
+     70
+    ],
+    "SBL": [
+     264,
+     76,
+     30
+    ],
+    "SBR": [
+     264,
+     -76,
+     30
+    ],
+    "DRL": [
+     264,
+     82,
+     60
+    ],
+    "DRR": [
+     264,
+     -82,
+     60
+    ],
+    "SL1": [
+     184,
+     74,
+     27
+    ],
+    "SL2": [
+     300,
+     74,
+     27
+    ],
+    "SL3": [
+     400,
+     72,
+     30
+    ],
+    "SR1": [
+     184,
+     -74,
+     27
+    ],
+    "SR2": [
+     300,
+     -74,
+     27
+    ],
+    "SR3": [
+     400,
+     -72,
+     30
+    ],
+    "CON1": [
+     204,
+     8,
+     30
+    ],
+    "CON2": [
+     250,
+     8,
+     30
+    ],
+    "FLC": [
+     240,
+     12,
+     27
+    ],
+    "SEATL": [
+     240,
+     38,
+     28
+    ],
+    "SEATR": [
+     240,
+     -38,
+     28
+    ],
+    "UB1": [
+     330,
+     30,
+     22
+    ],
+    "UB2": [
+     360,
+     -20,
+     22
+    ],
+    "TANKH": [
+     398,
+     40,
+     46
+    ],
+    "RQL": [
+     450,
+     72,
+     50
+    ],
+    "RCL": [
+     478,
+     60,
+     58
+    ],
+    "RCC": [
+     480,
+     0,
+     58
+    ],
+    "RCR": [
+     478,
+     -60,
+     58
+    ],
+    "RQR": [
+     450,
+     -72,
+     50
+    ],
+    "DPB": [
+     477,
+     73,
+     92
+    ],
+    "DPL": [
+     475,
+     74,
+     118
+    ],
+    "DPT": [
+     470,
+     71,
+     140
+    ],
+    "RFT": [
+     471,
+     30,
+     140.5
+    ],
+    "TGH": [
+     472,
+     40,
+     141.5
+    ],
+    "TGS1": [
+     473,
+     61,
+     139
+    ],
+    "TGS2": [
+     482,
+     63.5,
+     98
+    ],
+    "TGHR": [
+     472,
+     -40,
+     141.5
+    ],
+    "TGS1R": [
+     473,
+     -61,
+     139
+    ],
+    "TGS2R": [
+     482,
+     -63.5,
+     98
+    ],
+    "TG2": [
+     481.5,
+     20,
+     90
+    ],
+    "TG3": [
+     481.5,
+     24,
+     66
+    ]
+   },
+   "edges": [
+    [
+     "EF_L",
+     "EF_C"
+    ],
+    [
+     "EF_C",
+     "EF_R"
+    ],
+    [
+     "EF_F",
+     "EF_C"
+    ],
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ERD"
+    ],
+    [
+     "ERD",
+     "ELO1"
+    ],
+    [
+     "ELO1",
+     "ELO2"
+    ],
+    [
+     "ER3",
+     "ELO2"
+    ],
+    [
+     "EL3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "XL"
+    ],
+    [
+     "XL",
+     "XC"
+    ],
+    [
+     "XC",
+     "XR"
+    ],
+    [
+     "XR",
+     "ELO1"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "ELO2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "TR2"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DL",
+     "COL"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CON2"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ],
+    [
+     "FLC",
+     "SEATL"
+    ],
+    [
+     "FLC",
+     "SEATR"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KL",
+     "DFL"
+    ],
+    [
+     "KR",
+     "DFR"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RF1"
+    ],
+    [
+     "RF1",
+     "RFC"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ],
+    [
+     "SL3",
+     "TANKH"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ],
+    [
+     "RCR",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ],
+    [
+     "DPB",
+     "DPL"
+    ],
+    [
+     "DPL",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFL2"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGH"
+    ],
+    [
+     "TGH",
+     "TGS1"
+    ],
+    [
+     "TGS1",
+     "TGS2"
+    ],
+    [
+     "TGS2",
+     "TG2"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ],
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ],
+    [
+     "TG2",
+     "TG3"
+    ]
+   ]
+  }
+ },
+ "states": [
+  {
+   "id": "off",
+   "label": "Key off",
+   "battery_v": 12.6,
+   "help": "Ignition off. Only always-hot circuits are live."
+  },
+  {
+   "id": "prime",
+   "label": "Key on, first 3 s",
+   "battery_v": 12.4,
+   "help": "LH unit runs the pumps for about 3 seconds to build pressure (CHARM HA1)."
+  },
+  {
+   "id": "on",
+   "label": "Key on",
+   "battery_v": 12.4,
+   "help": "After the prime the main relay stays on but the pumps stop until the LH unit sees rpm."
+  },
+  {
+   "id": "crank",
+   "label": "Cranking",
+   "battery_v": 10.2,
+   "help": "Starter pulls battery voltage down. LH grounds pin 20 so both pumps run."
+  },
+  {
+   "id": "run",
+   "label": "Engine running",
+   "battery_v": 14.0,
+   "help": "Alternator charging. Pumps, O2 heater and injectors powered."
+  }
+ ],
+ "sources": [
+  {
+   "id": "B-390-52",
+   "title": "Bentley 390-52, 1990 wiring diagram p5, LH 2.4/EZK block H1–J3",
+   "file": "research/bentley_photos/closeups/390-52_H1-J3_lh24_ezk_block_closeup.jpg"
+  },
+  {
+   "id": "B-390-3",
+   "title": "Bentley 390-3, relay locations",
+   "file": "research/bentley_photos/390-3_relay_locations.jpg"
+  },
+  {
+   "id": "B-390-1",
+   "title": "Bentley 390-1/390-2, fuse positions (1990 US)",
+   "file": "research/bentley_photos/390-1_fuse_positions.jpg"
+  },
+  {
+   "id": "B-390-4",
+   "title": "Bentley 390-4 to 390-7, ground locations",
+   "file": "research/bentley_photos/390-4_grounds_main.jpg"
+  },
+  {
+   "id": "B-390-10",
+   "title": "Bentley 390-10, ignition switch power distribution 1990",
+   "file": "research/bentley_photos/390-10_ignition_switch_power_1990.jpg"
+  },
+  {
+   "id": "B-280-11",
+   "title": "Bentley 280-11, EZK tests (in-line fuse location, manifold grounds)",
+   "file": "research/bentley_photos/280-11_ezk_ecu_location_tests.jpg"
+  },
+  {
+   "id": "B-390-48",
+   "title": "Bentley 390-48/49, 1990 component index and rated loads",
+   "file": "research/bentley_photos/390-49_1990_component_list_by_number.jpg"
+  },
+  {
+   "id": "C-HB",
+   "title": "CHARM fuel pump circuit check HB",
+   "file": "research/charm_notes/03_pinout_values_relays_tsbs.md"
+  },
+  {
+   "id": "C-HA1",
+   "title": "CHARM no-start check HA1 (pump runs 3 s at key-on)",
+   "file": "research/charm_notes/02_lh24_ezk_codes_and_tests.md"
+  },
+  {
+   "id": "C-LHPINS",
+   "title": "CHARM LH 2.4 pin voltages",
+   "file": "research/charm_notes/03_pinout_values_relays_tsbs.md"
+  },
+  {
+   "id": "C-FPTI",
+   "title": "CHARM fuel pump test and inspection (relay bridge, pressure)",
+   "file": "research/charm_notes/02_lh24_ezk_codes_and_tests.md"
+  },
+  {
+   "id": "C-SPEC",
+   "title": "CHARM LH 2.4 electrical specs (pump current, O2 heater)",
+   "file": "research/charm_notes/02_lh24_ezk_codes_and_tests.md"
+  },
+  {
+   "id": "C-VDROP",
+   "title": "CHARM general diagnostics: voltage-drop limits 0.3 V + / 0.1 V −",
+   "file": "research/charm_notes/03_pinout_values_relays_tsbs.md"
+  },
+  {
+   "id": "TSB-37-204",
+   "title": "Volvo TSB 37-204, ground voltage-drop test (200 series)",
+   "file": "research/charm_notes/03_pinout_values_relays_tsbs.md"
+  },
+  {
+   "id": "C-GND",
+   "title": "CHARM ground locations",
+   "file": "research/charm_reference_images/grounds_3_seats_boot.jpg"
+  },
+  {
+   "id": "C-CONN",
+   "title": "CHARM connector locations",
+   "file": "research/charm_reference_images/connectors_1.jpg"
+  },
+  {
+   "id": "T-p1",
+   "title": "240turbo.com, LH 2.4 pin list (1989–93)",
+   "file": "research/web_reference_images/240turbo_p1_lh24_pin_list.jpg"
+  },
+  {
+   "id": "T-p2",
+   "title": "240turbo.com, main relay 217 socket layout",
+   "file": "research/web_reference_images/240turbo_p2_lh24_wiring.jpg"
+  },
+  {
+   "id": "T-p6",
+   "title": "240turbo.com, under-dash 9-pole connector 1989–90",
+   "file": "research/web_reference_images/240turbo_p6_underdash_plugs_1989-92.jpg"
+  },
+  {
+   "id": "PDF",
+   "title": "volvo_240__1990.pdf (US circuit diagrams)",
+   "file": "volvo_240__1990.pdf"
+  },
+  {
+   "id": "OWNER",
+   "title": "Chris (photos and notes on this car)",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "EST",
+   "title": "Estimate, not from a source. Confirm on the car."
+  },
+  {
+   "id": "HAYNES",
+   "title": "Haynes 240 Series manual 97020 (1976–93), ch. 4A fuel system",
+   "file": "research/charm_notes/05_haynes_240_notes.md"
+  },
+  {
+   "id": "B-390-50",
+   "title": "Bentley 390-50, 1990 wiring diagram p3 (A–D)",
+   "file": "research/bentley_photos/closeups/390-50_1990_wiring_p3_AtoD_closeup.jpg"
+  },
+  {
+   "id": "T-240",
+   "title": "240turbo.com pin functions 1989–93",
+   "file": "research/charm_notes/04_240turbo_pin_functions.md"
+  }
+ ],
+ "refs": [
+  {
+   "id": "BODY",
+   "label": "Body / chassis ground",
+   "sch": {
+    "y": 880,
+    "x1": 40,
+    "x2": 1200
+   },
+   "pos": [
+    250,
+    0,
+    25
+   ],
+   "help": "All sheet metal. The meter's black probe sits here by default (any clean bare-metal point)."
+  },
+  {
+   "id": "ENGINE",
+   "label": "Engine block ground",
+   "sch": {
+    "y": 838,
+    "x1": 180,
+    "x2": 760
+   },
+   "pos": [
+    124,
+    16,
+    50
+   ],
+   "help": "The engine and intake manifold. Reaches the battery through the engine ground strap to the body, plus Chris's added alternator-to-battery cable."
+  }
+ ],
+ "components": [
+  {
+   "id": "BAT1",
+   "vnum": "1",
+   "kind": "battery",
+   "name": "Battery",
+   "short": "Battery",
+   "location": {
+    "text": "Engine bay, front left (driver side)",
+    "pos": [
+     55,
+     44,
+     72
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 40,
+    "y": 80,
+    "w": 80,
+    "h": 140
+   },
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Battery positive",
+     "sch": [
+      120,
+      100
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Battery negative",
+     "sch": [
+      80,
+      220
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "source",
+     "id": "cell",
+     "pos": "pos",
+     "neg": "neg",
+     "rint": 0.015
+    }
+   ],
+   "faults": [
+    {
+     "id": "weak",
+     "label": "Weak battery (10.5 V rested)",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.85
+     }
+    },
+    {
+     "id": "terminal",
+     "label": "Corroded or loose terminal clamp (click, no crank; lights die when you turn the key)",
+     "effect": {
+      "element": "cell",
+      "rint_add": 0.06
+     }
+    },
+    {
+     "id": "sulfated",
+     "label": "Battery worn out (sulfated): slow crank on cold mornings",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.92,
+      "rint_add": 0.03
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rest",
+     "title": "Resting voltage",
+     "how": "Key off, engine off for an hour. Meter across the battery posts.",
+     "expect": "12.4–12.7 V",
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "off"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    },
+    {
+     "id": "crankv",
+     "title": "Voltage while cranking",
+     "how": "Meter across the posts while someone cranks.",
+     "expect": "Stays above about 9.6 V",
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "crank"
+     },
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4"
+   ]
+  },
+  {
+   "id": "F212",
+   "vnum": "212",
+   "kind": "fuse",
+   "name": "In-line fuse 25A (fuel system)",
+   "short": "25A in-line fuse",
+   "location": {
+    "text": "Left inner fender, engine bay, near the battery (red holder)",
+    "pos": [
+     70,
+     64,
+     82
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 180,
+    "y": 85,
+    "w": 70,
+    "h": 30
+   },
+   "rating_a": 25,
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "From battery +",
+     "sch": [
+      180,
+      100
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "To main relay 217 pin 30 and LH pin 4",
+     "sch": [
+      250,
+      100
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 25,
+     "ohms": 0.004
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded holder contacts",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 0.8
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Battery voltage on both sides",
+     "how": "Key off. Black probe on body. Probe each end of the fuse holder (or the fuse caps).",
+     "expect": "Battery voltage on both sides. Voltage on one side only = blown fuse or bad holder.",
+     "probe": {
+      "red": "F212.out",
+      "black": "BODY",
+      "state": "off"
+     },
+     "sources": [
+      "C-HB",
+      "B-280-11"
+     ]
+    },
+    {
+     "id": "drop",
+     "title": "Voltage drop across the holder, pumps running",
+     "how": "Bridge relay 217 (30 to 87/2) or crank. Meter red on the battery side, black on the relay side of the holder.",
+     "expect": "Under 0.1 V. Higher means corroded caps or a heat-damaged holder.",
+     "probe": {
+      "red": "F212.in",
+      "black": "F212.out",
+      "state": "crank"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    },
+    {
+     "id": "look",
+     "title": "Look and feel",
+     "how": "Open the holder. Look for green corrosion, melted plastic or a loose spring.",
+     "expect": "Clean, tight, no discolouration",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "notes": "Bentley 280-11: check this fuse first in any no-start. The main pump has no other fuse on a 1990 car (fuse 6 took over from 1991).",
+   "sources": [
+    "B-390-52",
+    "B-280-11",
+    "PDF"
+   ]
+  },
+  {
+   "id": "S1",
+   "kind": "splice",
+   "name": "Splice after the 25A fuse",
+   "short": "Splice",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     92,
+     58,
+     84
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "",
+     "fn": "Splice",
+     "sch": [
+      300,
+      100
+     ]
+    }
+   ],
+   "notes": "Bentley 390-52 shows the red wire splitting after the fuse: one branch to relay 217 pin 30, one long branch to EZK pin 5 and LH pin 4 (battery feeds). The EZK branch is not drawn in this slice.",
+   "sources": [
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "R217",
+   "vnum": "217",
+   "kind": "relay",
+   "name": "Main relay (fuel system relay)",
+   "short": "Main relay",
+   "part": "Volvo 3523608 (dual relay)",
+   "location": {
+    "text": "Right side under the dash, just above the LH control unit",
+    "pos": [
+     168,
+     -60,
+     64
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 470,
+    "y": 70,
+    "w": 100,
+    "h": 180
+   },
+   "pins": [
+    {
+     "id": "3",
+     "name": "30",
+     "fn": "Battery feed from the 25A fuse",
+     "sch": [
+      570,
+      90
+     ]
+    },
+    {
+     "id": "1",
+     "name": "87/1",
+     "fn": "Main output: LH pin 9, injectors, idle valve",
+     "sch": [
+      570,
+      124
+     ]
+    },
+    {
+     "id": "5",
+     "name": "87/2",
+     "fn": "Pump output: main pump, fuse 4",
+     "sch": [
+      570,
+      158
+     ]
+    },
+    {
+     "id": "4",
+     "name": "86/1",
+     "fn": "Main coil, grounded by LH pin 21",
+     "sch": [
+      570,
+      192
+     ]
+    },
+    {
+     "id": "6",
+     "name": "85",
+     "fn": "Pump coil, grounded by LH pin 20",
+     "sch": [
+      570,
+      226
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "coil",
+     "id": "coilMain",
+     "a": "3",
+     "b": "4",
+     "ohms": 80,
+     "pull_in_v": 6.5
+    },
+    {
+     "type": "contact",
+     "id": "contMain",
+     "a": "3",
+     "b": "1",
+     "coil": "coilMain",
+     "ohms": 0.01
+    },
+    {
+     "type": "coil",
+     "id": "coilPump",
+     "a": "1",
+     "b": "6",
+     "ohms": 80,
+     "pull_in_v": 6.5
+    },
+    {
+     "type": "contact",
+     "id": "contPump",
+     "a": "3",
+     "b": "5",
+     "coil": "coilPump",
+     "ohms": 0.01
+    }
+   ],
+   "faults": [
+    {
+     "id": "solder",
+     "label": "Cracked solder joints (relay dead)",
+     "effect": {
+      "element": "coilMain",
+      "open": true
+     },
+     "note": "The classic 240/740 fault: the relay's solder joints crack and it stops working, often only when hot or on bumps."
+    },
+    {
+     "id": "pumpcoil",
+     "label": "Pump coil open",
+     "effect": {
+      "element": "coilPump",
+      "open": true
+     }
+    },
+    {
+     "id": "burnt",
+     "label": "Burnt pump contacts (high resistance)",
+     "effect": {
+      "element": "contPump",
+      "ohms_add": 1.2
+     }
+    },
+    {
+     "id": "pumpcontacts",
+     "label": "Pump contacts pitted (pump runs weak, stalls when hot)",
+     "effect": {
+      "element": "contPump",
+      "ohms_add": 1.0
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "bridge",
+     "title": "Bridge 30 to 87/2",
+     "how": "Pull the relay. Jumper socket terminals 30 and 87/2 with a fused (15 A) jumper.",
+     "expect": "Both pumps run. If they do, power and grounds downstream are fine and the fault is the relay or its control.",
+     "sources": [
+      "C-FPTI"
+     ]
+    },
+    {
+     "id": "out1",
+     "title": "Main output with key on",
+     "how": "Key on. Back-probe LH plug pin 9 to pin 5.",
+     "expect": "Battery voltage. If pin 21 reads about 0.8 V but pin 9 is dead, the relay or the pin 9 wire is bad.",
+     "probe": {
+      "red": "C214.9.harness",
+      "black": "C214.5.harness",
+      "state": "on"
+     },
+     "sources": [
+      "C-LHPINS"
+     ]
+    },
+    {
+     "id": "coilp",
+     "title": "Pump coil continuity",
+     "how": "Relay out. Ohmmeter between relay pins 85 and 87/1.",
+     "expect": "Continuity (roughly 50–100 Ω coil). Open = bad relay.",
+     "sources": [
+      "C-FPTI",
+      "EST"
+     ]
+    },
+    {
+     "id": "tap",
+     "title": "Tap test",
+     "how": "Engine idling (or pumps bridged on the relay control). Tap the relay with a screwdriver handle.",
+     "expect": "No stumble. If the engine dies or the pump stops, resolder or replace the relay.",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "notes": "Socket layout from 240turbo; Bentley 1990 shows the same wires (2.5 OR, Y-SB, BL-GN, 2.5 Y-R). Socket position 2 is not used here. How the coils are fed inside is inferred from CHARM's checks (pin 21 reads battery voltage with key off, 85 to 87/1 continuity).",
+   "sources": [
+    "B-390-52",
+    "B-390-3",
+    "T-p2",
+    "C-HB"
+   ]
+  },
+  {
+   "id": "C217",
+   "kind": "connector",
+   "name": "Main relay socket",
+   "short": "Relay socket",
+   "location": {
+    "text": "Relay socket, right side under the dash above the LH unit",
+    "pos": [
+     168,
+     -56,
+     60
+    ],
+    "confidence": "documented"
+   },
+   "sides": [
+    "relay",
+    "harness"
+   ],
+   "mates": {
+    "side": "relay",
+    "component": "R217"
+   },
+   "pins": [
+    {
+     "id": "3",
+     "fn": "30, battery feed",
+     "sch": [
+      610,
+      90
+     ]
+    },
+    {
+     "id": "1",
+     "fn": "87/1, main output",
+     "sch": [
+      610,
+      124
+     ]
+    },
+    {
+     "id": "5",
+     "fn": "87/2, pump output",
+     "sch": [
+      610,
+      158
+     ]
+    },
+    {
+     "id": "4",
+     "fn": "86/1, main coil ground side",
+     "sch": [
+      610,
+      192
+     ]
+    },
+    {
+     "id": "6",
+     "fn": "85, pump coil ground side",
+     "sch": [
+      610,
+      226
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "spread",
+     "title": "Terminal grip and corrosion",
+     "how": "Pull the relay. Look at the socket terminals; push a spare male terminal in to feel the grip.",
+     "expect": "Bright terminals with a firm grip. Darkened or loose terminals = intermittent pump.",
+     "sources": [
+      "EST"
+     ]
+    },
+    {
+     "id": "v30",
+     "title": "Feed at socket terminal 30",
+     "how": "Relay out, key off. Red on socket 30, black on body.",
+     "expect": "Battery voltage (if not, go back to the 25A fuse)",
+     "probe": {
+      "red": "C217.3.harness",
+      "black": "BODY",
+      "state": "off"
+     },
+     "sources": [
+      "C-FPTI"
+     ]
+    }
+   ],
+   "sources": [
+    "T-p2"
+   ]
+  },
+  {
+   "id": "LH214",
+   "vnum": "214",
+   "kind": "module",
+   "name": "LH 2.4 fuel injection control unit",
+   "short": "LH control unit",
+   "location": {
+    "text": "Behind the right (passenger) kick panel",
+    "pos": [
+     170,
+     -66,
+     42
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 470,
+    "y": 340,
+    "w": 100,
+    "h": 300
+   },
+   "pins": [
+    {
+     "id": "4",
+     "name": "4",
+     "fn": "Battery + (always hot, from 25A fuse)",
+     "sch": [
+      570,
+      360
+     ]
+    },
+    {
+     "id": "9",
+     "name": "9",
+     "fn": "Supply from main relay 87/1",
+     "sch": [
+      570,
+      390
+     ]
+    },
+    {
+     "id": "21",
+     "name": "21",
+     "fn": "Main relay control (grounds when pin 35 is live)",
+     "sch": [
+      570,
+      420
+     ]
+    },
+    {
+     "id": "20",
+     "name": "20",
+     "fn": "Pump relay control (grounds on prime and with rpm)",
+     "sch": [
+      570,
+      450
+     ]
+    },
+    {
+     "id": "35",
+     "name": "35",
+     "fn": "Ignition +15",
+     "sch": [
+      570,
+      490
+     ]
+    },
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "Signal ground",
+     "sch": [
+      570,
+      530
+     ]
+    },
+    {
+     "id": "17",
+     "name": "17",
+     "fn": "Power ground (injectors, idle valve)",
+     "sch": [
+      570,
+      560
+     ]
+    },
+    {
+     "id": "19",
+     "name": "19",
+     "fn": "Ground",
+     "sch": [
+      570,
+      590
+     ]
+    },
+    {
+     "id": "29",
+     "name": "29",
+     "fn": "Signal ground",
+     "sch": [
+      570,
+      620
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "g5",
+     "a": "5",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g17",
+     "a": "17",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g19",
+     "a": "19",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g29",
+     "a": "29",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "load",
+     "id": "keepalive",
+     "a": "4",
+     "b": "gnd",
+     "ohms": 400
+    },
+    {
+     "type": "load",
+     "id": "ignsense",
+     "a": "35",
+     "b": "gnd",
+     "ohms": 1000
+    },
+    {
+     "type": "load",
+     "id": "injload",
+     "a": "9",
+     "b": "gnd",
+     "ohms": 60,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "note": "Stands in for the injectors and idle valve"
+    },
+    {
+     "type": "logic_switch",
+     "id": "drvMain",
+     "a": "21",
+     "b": "gnd",
+     "ohms": 8,
+     "states": [
+      "prime",
+      "on",
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "4",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8
+     }
+    },
+    {
+     "type": "logic_switch",
+     "id": "drvPump",
+     "a": "20",
+     "b": "gnd",
+     "ohms": 7,
+     "states": [
+      "prime",
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "9",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8
+     }
+    }
+   ],
+   "faults": [
+    {
+     "id": "nodrive",
+     "label": "Module not driving the pump relay",
+     "effect": {
+      "element": "drvPump",
+      "open": true
+     }
+    },
+    {
+     "id": "dead",
+     "label": "Module dead (no relay control at all)",
+     "effect": {
+      "element": "drvMain",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "p21",
+     "title": "Pin 21 key off, then key on",
+     "how": "Back-probe the LH plug from the side. Pin 21 to pin 5, key off, then key on.",
+     "expect": "Key off: battery voltage. Key on: drops to about 0.8–1.1 V (module grounds the main coil).",
+     "probe": {
+      "red": "C214.21.harness",
+      "black": "C214.5.harness",
+      "state": "on"
+     },
+     "sources": [
+      "C-LHPINS"
+     ]
+    },
+    {
+     "id": "p20",
+     "title": "Pin 20 while cranking",
+     "how": "Pin 20 to pin 5 while cranking.",
+     "expect": "About 1 V (pump coil grounded). Battery voltage = module not driving it (check rpm signal from EZK first).",
+     "probe": {
+      "red": "C214.20.harness",
+      "black": "C214.5.harness",
+      "state": "crank"
+     },
+     "sources": [
+      "C-LHPINS"
+     ]
+    },
+    {
+     "id": "p35",
+     "title": "Ignition feed pin 35",
+     "how": "Key on. Pin 35 to pin 5.",
+     "expect": "Battery voltage",
+     "probe": {
+      "red": "C214.35.harness",
+      "black": "C214.5.harness",
+      "state": "on"
+     },
+     "sources": [
+      "C-LHPINS"
+     ]
+    },
+    {
+     "id": "p4",
+     "title": "Battery feed pin 4",
+     "how": "Key off. Pin 4 to pin 5.",
+     "expect": "Battery voltage",
+     "probe": {
+      "red": "C214.4.harness",
+      "black": "C214.5.harness",
+      "state": "off"
+     },
+     "sources": [
+      "C-LHPINS",
+      "T-p1"
+     ]
+    }
+   ],
+   "notes": "Probe the plug from the side, never the terminal faces. Only the pins used by the pump circuit are drawn; the full 35-pin list is in the inventory.",
+   "sources": [
+    "C-LHPINS",
+    "T-p1",
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "C214",
+   "kind": "connector",
+   "name": "LH control unit plug (35-pin)",
+   "short": "LH plug",
+   "location": {
+    "text": "Behind the right kick panel, on the LH unit",
+    "pos": [
+     172,
+     -60,
+     44
+    ],
+    "confidence": "documented"
+   },
+   "sides": [
+    "module",
+    "harness"
+   ],
+   "mates": {
+    "side": "module",
+    "component": "LH214"
+   },
+   "pins": [
+    {
+     "id": "4",
+     "fn": "Battery +",
+     "color": "R",
+     "sch": [
+      610,
+      360
+     ]
+    },
+    {
+     "id": "9",
+     "fn": "From 87/1",
+     "color": "OR",
+     "sch": [
+      610,
+      390
+     ]
+    },
+    {
+     "id": "21",
+     "fn": "Main relay control",
+     "color": "Y-SB",
+     "sch": [
+      610,
+      420
+     ]
+    },
+    {
+     "id": "20",
+     "fn": "Pump relay control",
+     "color": "BL-GN",
+     "sch": [
+      610,
+      450
+     ]
+    },
+    {
+     "id": "35",
+     "fn": "Ignition +15",
+     "color": "BL",
+     "sch": [
+      610,
+      490
+     ]
+    },
+    {
+     "id": "5",
+     "fn": "Signal ground",
+     "color": "SB-BN",
+     "sch": [
+      610,
+      530
+     ]
+    },
+    {
+     "id": "17",
+     "fn": "Power ground",
+     "color": "SB",
+     "sch": [
+      610,
+      560
+     ]
+    },
+    {
+     "id": "19",
+     "fn": "Ground",
+     "color": "SB-BN",
+     "sch": [
+      610,
+      590
+     ]
+    },
+    {
+     "id": "29",
+     "fn": "Signal ground",
+     "color": "SB",
+     "sch": [
+      610,
+      620
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "gnds",
+     "title": "Ground pins to bracket",
+     "how": "Key off, plug off. Ohmmeter from pins 5, 17, 19 and 29 (harness side) to the module bracket or body.",
+     "expect": "About 0 Ω each",
+     "sources": [
+      "C-LHPINS"
+     ]
+    },
+    {
+     "id": "pins",
+     "title": "Plug pins and seal",
+     "how": "Unclip the plug, look for green corrosion or pushed-back pins, check the clip latches fully.",
+     "expect": "Clean pins, plug locks home",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "C-LHPINS",
+    "T-p1"
+   ]
+  },
+  {
+   "id": "C9",
+   "kind": "connector",
+   "name": "Under-dash 9-pin connector",
+   "short": "9-pin connector",
+   "location": {
+    "text": "Under the right side of the dash. Engine harness (male) meets the dash harness (female). 1989–90 cars only.",
+    "pos": [
+     176,
+     -40,
+     68
+    ],
+    "confidence": "documented"
+   },
+   "sides": [
+    "engine",
+    "dash"
+   ],
+   "pins": [
+    {
+     "id": "3",
+     "fn": "Pump power from 87/2 (heavy wire)",
+     "colors": {
+      "engine": "R-Y",
+      "dash": "Y-R"
+     },
+     "sch": [
+      680,
+      158
+     ]
+    },
+    {
+     "id": "8",
+     "fn": "O2 sensor heater feed (from fuse 4)",
+     "colors": {
+      "engine": "R-Y",
+      "dash": "Y-R"
+     },
+     "sch": [
+      680,
+      330
+     ]
+    },
+    {
+     "id": "1",
+     "fn": "Ignition +15 to LH 35 (and EZK 6, diagnostic socket)",
+     "colors": {
+      "engine": "BL",
+      "dash": "BL"
+     },
+     "sch": [
+      680,
+      580
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop3",
+     "title": "Voltage drop across pin 3",
+     "how": "Pumps running (bridge relay or crank). Red on the engine-side wire, black on the dash-side wire, both back-probed.",
+     "expect": "Under 0.1 V",
+     "probe": {
+      "red": "C9.3.engine",
+      "black": "C9.3.dash",
+      "state": "crank"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    },
+    {
+     "id": "look",
+     "title": "Inspect bullet terminals",
+     "how": "Separate the halves. Look for green or white corrosion and loose bullets.",
+     "expect": "Bright, snug bullets",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "notes": "From 240turbo page 6; the dash-side colours follow Bentley's Y-R. Not shown in this slice: pins 2, 4–7, 9.",
+   "sources": [
+    "T-p6",
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "S2",
+   "kind": "splice",
+   "name": "Pump feed splice",
+   "short": "Splice",
+   "location": {
+    "text": "Dash harness, near the left kick panel fuse block (estimate)",
+    "pos": [
+     168,
+     56,
+     38
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "",
+     "fn": "Splice",
+     "sch": [
+      760,
+      158
+     ]
+    }
+   ],
+   "notes": "Bentley 390-52: the 2.5 Y-R from 87/2 splits. One branch goes straight to the main pump (no fuse except the 25A in-line), the other through fuse 4.",
+   "sources": [
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "F4",
+   "kind": "fuse",
+   "name": "Fuse 4, 8A (tank pump, O2 heater)",
+   "short": "Fuse 4",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 4 counting from the top. White ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     55.6
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 790,
+    "y": 250,
+    "w": 70,
+    "h": 30
+   },
+   "rating_a": 8,
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "From relay 87/2 (relay side, also feeds the main pump)",
+     "sch": [
+      790,
+      265
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "To tank pump and O2 heater",
+     "sch": [
+      860,
+      265
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 8,
+     "ohms": 0.01
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse 4 blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clips (Bosch ceramic)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "hb",
+     "title": "Relay-side terminal while cranking (CHARM HB)",
+     "how": "Remove fuse 4. Red on its relay-side clip, black on body, crank.",
+     "expect": "9.5–11 V",
+     "probe": {
+      "red": "F4.in",
+      "black": "BODY",
+      "state": "crank"
+     },
+     "sources": [
+      "C-HB"
+     ]
+    },
+    {
+     "id": "ohm",
+     "title": "Main pump resistance through the clip",
+     "how": "Fuse 4 out, key off, O2 heater unplugged. Ohmmeter from the relay-side clip to body.",
+     "expect": "1–2 Ω (the main pump)",
+     "sources": [
+      "C-HB"
+     ]
+    },
+    {
+     "id": "clips",
+     "title": "Clip condition",
+     "how": "Rotate the ceramic fuse in its clips, look for green crust or a darkened clip.",
+     "expect": "Shiny clips, firm grip. Corroded clips are a top 240 fault: clean or replace them.",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "B-390-52",
+    "C-HB"
+   ]
+  },
+  {
+   "id": "S3",
+   "kind": "splice",
+   "name": "Fuse 4 output splice",
+   "short": "Splice",
+   "location": {
+    "text": "Dash harness behind the fuse block (estimate)",
+    "pos": [
+     172,
+     60,
+     42
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "",
+     "fn": "Splice",
+     "sch": [
+      900,
+      265
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "CR9",
+   "kind": "connector",
+   "name": "Rear harness 9-pin connector",
+   "short": "Rear 9-pin",
+   "location": {
+    "text": "Rear body harness; CHARM lists it with the rear lights. Exact spot on a wagon not documented (estimate: left side under the rear seat).",
+    "pos": [
+     292,
+     56,
+     30
+    ],
+    "confidence": "estimate"
+   },
+   "sides": [
+    "front",
+    "rear"
+   ],
+   "pins": [
+    {
+     "id": "2",
+     "fn": "Main fuel pump feed",
+     "colors": {
+      "front": "Y-R",
+      "rear": "R-Y"
+     },
+     "sch": [
+      900,
+      158
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed reaches the rear",
+     "how": "Pumps bridged. Back-probe pin 2 rear side to body.",
+     "expect": "Within 0.3 V of battery voltage",
+     "probe": {
+      "red": "CR9.2.rear",
+      "black": "BODY",
+      "state": "crank"
+     },
+     "sources": [
+      "C-CONN",
+      "C-VDROP"
+     ]
+    }
+   ],
+   "sources": [
+    "C-CONN"
+   ]
+  },
+  {
+   "id": "CMP",
+   "kind": "connector",
+   "name": "Main pump terminals",
+   "short": "Pump terminals",
+   "location": {
+    "text": "On the main pump, just forward of the fuel tank under the car, under a rubber boot (position estimated)",
+    "pos": [
+     358,
+     -26,
+     20
+    ],
+    "confidence": "estimate"
+   },
+   "sides": [
+    "harness",
+    "pump"
+   ],
+   "mates": {
+    "side": "pump",
+    "component": "MP100",
+    "pinmap": {
+     "1": "pos",
+     "2": "neg"
+    }
+   },
+   "pins": [
+    {
+     "id": "1",
+     "fn": "Pump +",
+     "sch": [
+      1000,
+      140
+     ]
+    },
+    {
+     "id": "2",
+     "fn": "Pump −",
+     "sch": [
+      1000,
+      180
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the pump while it runs",
+     "how": "Pumps bridged. Red on the + terminal, black on the − terminal (not on body).",
+     "expect": "Battery voltage minus no more than 0.4 V",
+     "probe": {
+      "red": "CMP.1.harness",
+      "black": "CMP.2.harness",
+      "state": "crank"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    },
+    {
+     "id": "look",
+     "title": "Terminal nuts and boot",
+     "how": "Peel back the boot. Road salt corrodes these nuts.",
+     "expect": "Clean, tight nuts",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "EST"
+   ],
+   "lab_anchor": "end"
+  },
+  {
+   "id": "MP100",
+   "vnum": "100",
+   "kind": "pump",
+   "name": "Main fuel pump",
+   "short": "Main pump",
+   "location": {
+    "text": "Under the car, just forward of the fuel tank, in a mounting assembly with the accumulator and check valve that tilts down for access (Haynes). Side of the car is estimated.",
+    "pos": [
+     364,
+     -30,
+     18
+    ],
+    "confidence": "estimate"
+   },
+   "sch": {
+    "x": 1040,
+    "y": 120,
+    "w": 110,
+    "h": 80
+   },
+   "rated_a": 6.5,
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Feed",
+     "sch": [
+      1040,
+      140
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Ground",
+     "sch": [
+      1040,
+      180
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "pos",
+     "b": "neg",
+     "ohms": 1.85,
+     "min_run_v": 7
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Worn brushes / open motor",
+     "effect": {
+      "element": "motor",
+      "open": true
+     }
+    },
+    {
+     "id": "seized",
+     "label": "Seized pump (draws too much)",
+     "effect": {
+      "element": "motor",
+      "ohms": 0.4
+     }
+    },
+    {
+     "id": "worn",
+     "label": "Main pump worn (draws 10 A or more, cooks the relay)",
+     "effect": {
+      "element": "motor",
+      "ohms": 1.0
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "listen",
+     "title": "Runs for 3 s at key-on",
+     "how": "Key on and listen at the fuel tank; the main pump is just forward of it (Haynes).",
+     "expect": "A whine for about 3 seconds, then off",
+     "sources": [
+      "C-HA1"
+     ]
+    },
+    {
+     "id": "amps",
+     "title": "Current draw",
+     "how": "Clamp meter on the feed wire, pumps bridged.",
+     "expect": "Up to 6.5 A at 300 kPa",
+     "sources": [
+      "C-SPEC",
+      "B-390-48"
+     ]
+    },
+    {
+     "id": "press",
+     "title": "System pressure",
+     "how": "Gauge on the fuel rail test port, pumps bridged.",
+     "expect": "300 kPa (43 psi)",
+     "sources": [
+      "C-FPTI"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "B-390-48",
+    "C-SPEC",
+    "HAYNES"
+   ]
+  },
+  {
+   "id": "CT6",
+   "kind": "connector",
+   "name": "Rear 6-pin connector",
+   "short": "Rear 6-pin",
+   "location": {
+    "text": "Rear body harness, wagon cargo area left side (estimate)",
+    "pos": [
+     420,
+     64,
+     50
+    ],
+    "confidence": "estimate"
+   },
+   "sides": [
+    "front",
+    "rear"
+   ],
+   "pins": [
+    {
+     "id": "2",
+     "fn": "Tank pump feed",
+     "colors": {
+      "front": "Y-R",
+      "rear": "Y-R"
+     },
+     "sch": [
+      960,
+      265
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "look",
+     "title": "Inspect pin 2",
+     "how": "Separate the connector and look for corrosion (cargo area leaks are common).",
+     "expect": "Clean pins",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "C-CONN"
+   ],
+   "lab_pos": "below"
+  },
+  {
+   "id": "CTP",
+   "kind": "connector",
+   "name": "Tank pump connector",
+   "short": "Tank pump plug",
+   "location": {
+    "text": "On top of the tank pump/sender unit. On the wagon, lift the rear cargo compartment lid to reach the access cover (Haynes).",
+    "pos": [
+     398,
+     10,
+     44
+    ],
+    "confidence": "estimate"
+   },
+   "sides": [
+    "harness",
+    "pump"
+   ],
+   "mates": {
+    "side": "pump",
+    "component": "TP97",
+    "pinmap": {
+     "1": "pos",
+     "2": "neg"
+    }
+   },
+   "pins": [
+    {
+     "id": "1",
+     "fn": "Tank pump +",
+     "sch": [
+      1000,
+      265
+     ]
+    },
+    {
+     "id": "2",
+     "fn": "Tank pump −",
+     "sch": [
+      1000,
+      300
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the tank pump",
+     "how": "Pumps bridged. Red on +, black on −.",
+     "expect": "Within 0.4 V of battery voltage",
+     "probe": {
+      "red": "CTP.1.harness",
+      "black": "CTP.2.harness",
+      "state": "crank"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    }
+   ],
+   "sources": [
+    "EST"
+   ],
+   "lab_anchor": "end"
+  },
+  {
+   "id": "TP97",
+   "vnum": "97",
+   "kind": "pump",
+   "name": "Tank (feed) pump",
+   "short": "Tank pump",
+   "location": {
+    "text": "Inside the fuel tank, under the cargo floor",
+    "pos": [
+     398,
+     10,
+     28
+    ],
+    "confidence": "estimate"
+   },
+   "sch": {
+    "x": 1040,
+    "y": 245,
+    "w": 110,
+    "h": 75
+   },
+   "rated_a": 1.6,
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Feed (via fuse 4)",
+     "sch": [
+      1040,
+      265
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Ground",
+     "sch": [
+      1040,
+      300
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "pos",
+     "b": "neg",
+     "ohms": 7.5,
+     "min_run_v": 7
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Tank pump dead",
+     "effect": {
+      "element": "motor",
+      "open": true
+     },
+     "note": "Car often still runs, but the main pump is starved and gets noisy and hot."
+    }
+   ],
+   "tests": [
+    {
+     "id": "listen",
+     "title": "Listen at the filler neck",
+     "how": "Bridge the relay (30 to 87/2), cap off, listen.",
+     "expect": "A soft hum",
+     "sources": [
+      "EST"
+     ]
+    },
+    {
+     "id": "amps",
+     "title": "Current draw",
+     "how": "Clamp meter on its feed.",
+     "expect": "1–2 A (early pump) or 3–4 A (late pump)",
+     "sources": [
+      "C-SPEC",
+      "B-390-48"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-SPEC",
+    "HAYNES"
+   ]
+  },
+  {
+   "id": "CO2",
+   "kind": "connector",
+   "name": "O2 sensor connector",
+   "short": "O2 plug",
+   "location": {
+    "text": "Engine bay, right side near the firewall (estimate)",
+    "pos": [
+     150,
+     -32,
+     72
+    ],
+    "confidence": "estimate"
+   },
+   "sides": [
+    "sensor",
+    "harness"
+   ],
+   "mates": {
+    "side": "sensor",
+    "component": "O2_162",
+    "pinmap": {
+     "1": "hpos",
+     "2": "hneg"
+    }
+   },
+   "pins": [
+    {
+     "id": "1",
+     "fn": "Heater +",
+     "sch": [
+      610,
+      695
+     ]
+    },
+    {
+     "id": "2",
+     "fn": "Heater −",
+     "sch": [
+      610,
+      725
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "ohm",
+     "title": "Heater resistance",
+     "how": "Unplug. Ohmmeter across the two heater pins on the sensor side.",
+     "expect": "About 3 Ω cold, 13 Ω hot",
+     "sources": [
+      "C-SPEC"
+     ]
+    }
+   ],
+   "sources": [
+    "EST"
+   ]
+  },
+  {
+   "id": "O2_162",
+   "vnum": "162",
+   "kind": "load",
+   "name": "Oxygen sensor heater",
+   "short": "O2 heater",
+   "location": {
+    "text": "Exhaust pipe near the catalytic converter; connector on the firewall",
+    "pos": [
+     138,
+     -24,
+     42
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 470,
+    "y": 680,
+    "w": 100,
+    "h": 60
+   },
+   "pins": [
+    {
+     "id": "hpos",
+     "name": "H+",
+     "fn": "Heater feed (fuse 4)",
+     "sch": [
+      570,
+      695
+     ]
+    },
+    {
+     "id": "hneg",
+     "name": "H−",
+     "fn": "Heater ground",
+     "sch": [
+      570,
+      725
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "heater",
+     "a": "hpos",
+     "b": "hneg",
+     "ohms": 5
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Heater element open",
+     "effect": {
+      "element": "heater",
+      "open": true
+     }
+    }
+   ],
+   "notes": "Shares fuse 4 with the tank pump, so a shorted heater can kill the tank pump. Resistance is modelled as a mid value between cold and hot.",
+   "sources": [
+    "B-390-52",
+    "C-SPEC"
+   ]
+  },
+  {
+   "id": "JB2",
+   "vnum": "2",
+   "kind": "junction",
+   "name": "Junction box",
+   "short": "Junction box",
+   "location": {
+    "text": "Front left inner fender next to the battery (probably the slim black box behind the step relay)",
+    "pos": [
+     84,
+     64,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 110,
+    "y": 580,
+    "w": 70,
+    "h": 40
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "6.0 R from battery +",
+     "sch": [
+      145,
+      580
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "4.0 R to ignition switch 30",
+     "sch": [
+      180,
+      600
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "bus",
+     "a": "in",
+     "b": "out",
+     "ohms": 0.002
+    }
+   ],
+   "faults": [
+    {
+     "id": "loose",
+     "label": "Loose or corroded junction box stud",
+     "effect": {
+      "element": "bus",
+      "ohms_add": 0.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed on both studs",
+     "how": "Cover off. Red on each stud, black on body.",
+     "expect": "Battery voltage",
+     "probe": {
+      "red": "JB2.out",
+      "black": "BODY",
+      "state": "off"
+     },
+     "sources": [
+      "B-390-10"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-10",
+    "OWNER"
+   ]
+  },
+  {
+   "id": "IGN3",
+   "vnum": "3",
+   "kind": "switch",
+   "name": "Ignition switch",
+   "short": "Ignition switch",
+   "location": {
+    "text": "Behind the steering column shroud",
+    "pos": [
+     188,
+     34,
+     79
+    ],
+    "confidence": "documented"
+   },
+   "sch": {
+    "x": 740,
+    "y": 640,
+    "w": 80,
+    "h": 50
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Battery feed",
+     "sch": [
+      740,
+      665
+     ]
+    },
+    {
+     "id": "15",
+     "name": "15",
+     "fn": "Run/start feed",
+     "sch": [
+      820,
+      665
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "sw",
+     "a": "30",
+     "b": "15",
+     "ohms": 0.01,
+     "states": [
+      "prime",
+      "on",
+      "crank",
+      "run"
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn",
+     "label": "Worn switch contacts",
+     "effect": {
+      "element": "sw",
+      "ohms_add": 1.0
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v15",
+     "title": "Run output",
+     "how": "Key on. Back-probe the 15 output to body.",
+     "expect": "Battery voltage",
+     "probe": {
+      "red": "IGN3.15",
+      "black": "BODY",
+      "state": "on"
+     },
+     "sources": [
+      "B-390-10"
+     ]
+    }
+   ],
+   "notes": "1990–93 switch. In start position 15I and X drop out but 15R stays on, which is what keeps the LH unit alive while cranking.",
+   "sources": [
+    "B-390-10",
+    "T-p6"
+   ]
+  },
+  {
+   "id": "S15",
+   "kind": "splice",
+   "name": "Ignition 15 splice",
+   "short": "Ignition 15 splice",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     180,
+     20,
+     60
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      895,
+      665
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-50"
+   ]
+  },
+  {
+   "id": "G_BATT",
+   "kind": "ground",
+   "name": "Battery ground to body",
+   "short": "Battery ground",
+   "location": {
+    "text": "Left front wheelhousing, next to the battery",
+    "pos": [
+     70,
+     58.5,
+     66
+    ],
+    "confidence": "documented"
+   },
+   "base": "BODY",
+   "pins": [
+    {
+     "id": "lug",
+     "name": "",
+     "fn": "Ring terminal",
+     "sch": [
+      80,
+      775
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop",
+     "title": "Voltage drop, battery − to body",
+     "how": "Engine running, big loads on. Red on body near the bolt, black on the battery − post (on the lead, not the clamp).",
+     "expect": "Under 20 mV (TSB 37-204)",
+     "probe": {
+      "red": "BODY",
+      "black": "BAT1.neg",
+      "state": "crank"
+     },
+     "sources": [
+      "TSB-37-204"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "tag": "Battery to body"
+  },
+  {
+   "id": "G_STRAP",
+   "kind": "ground",
+   "name": "Engine ground strap",
+   "short": "Engine strap",
+   "location": {
+    "text": "Between the engine and the body, left side (exact spot not confirmed)",
+    "pos": [
+     110,
+     42,
+     56
+    ],
+    "confidence": "estimate"
+   },
+   "base": "BODY",
+   "pins": [
+    {
+     "id": "lug",
+     "name": "",
+     "fn": "Strap end",
+     "sch": [
+      220,
+      775
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop",
+     "title": "Voltage drop, engine to battery −",
+     "how": "Cranking. Red on the intake manifold, black on the battery − post.",
+     "expect": "Under 0.1 V while cranking; under 20 mV at idle with loads (TSB 37-204)",
+     "probe": {
+      "red": "ENGINE",
+      "black": "BAT1.neg",
+      "state": "crank"
+     },
+     "sources": [
+      "TSB-37-204",
+      "C-VDROP"
+     ]
+    }
+   ],
+   "notes": "Chris added a cable from the alternator body to battery −, which gives the engine a second ground path (owner-mod layer).",
+   "sources": [
+    "OWNER",
+    "EST"
+   ],
+   "tag": "Engine strap"
+  },
+  {
+   "id": "G_MAN1",
+   "kind": "ground",
+   "name": "Intake manifold ground stud 1",
+   "short": "Manifold ground 1",
+   "location": {
+    "text": "Intake manifold, stud 1 of 3 (LH control unit, air mass meter, coolant sensor)",
+    "pos": [
+     118,
+     22,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "base": "ENGINE",
+   "pins": [
+    {
+     "id": "lug",
+     "name": "",
+     "fn": "Ring terminals",
+     "sch": [
+      630,
+      775
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop",
+     "title": "Voltage drop, stud to battery −",
+     "how": "Engine running, all loads on. Red on the stud, black on battery −.",
+     "expect": "5 mV or less (TSB 37-204)",
+     "probe": {
+      "red": "G_MAN1.lug",
+      "black": "BAT1.neg",
+      "state": "run"
+     },
+     "sources": [
+      "TSB-37-204"
+     ]
+    },
+    {
+     "id": "clean",
+     "title": "Clean the stud",
+     "how": "Remove, clean the ring and stud with emery cloth, refit with a new nut. No serrated washers.",
+     "expect": "Bright metal",
+     "sources": [
+      "TSB-37-204"
+     ]
+    }
+   ],
+   "notes": "Bentley 280-11: check the manifold grounds first for any EZK or LH fault. A broken engine ground can look like 'no main relay control'.",
+   "sources": [
+    "B-390-4",
+    "B-280-11"
+   ],
+   "tag": "Manifold 1"
+  },
+  {
+   "id": "G_MAN2",
+   "kind": "ground",
+   "name": "Intake manifold ground stud 2",
+   "short": "Manifold ground 2",
+   "location": {
+    "text": "Intake manifold, stud 2 of 3 (EZK unit, O2 heater, throttle switch)",
+    "pos": [
+     124,
+     22,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "base": "ENGINE",
+   "pins": [
+    {
+     "id": "lug",
+     "name": "",
+     "fn": "Ring terminals",
+     "sch": [
+      700,
+      775
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop",
+     "title": "Voltage drop, stud to battery −",
+     "how": "Engine running, all loads on. Red on the stud, black on battery −.",
+     "expect": "5 mV or less (TSB 37-204)",
+     "probe": {
+      "red": "G_MAN2.lug",
+      "black": "BAT1.neg",
+      "state": "run"
+     },
+     "sources": [
+      "TSB-37-204"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-4",
+    "C-GND"
+   ],
+   "tag": "Manifold 2"
+  },
+  {
+   "id": "G_RS",
+   "kind": "ground",
+   "name": "Ground under the rear seat (main pump)",
+   "short": "Rear seat ground",
+   "location": {
+    "text": "Floor beneath the rear seat cushion",
+    "pos": [
+     300,
+     20,
+     28
+    ],
+    "confidence": "documented"
+   },
+   "base": "BODY",
+   "pins": [
+    {
+     "id": "lug",
+     "name": "",
+     "fn": "Ring terminal",
+     "sch": [
+      1060,
+      775
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop",
+     "title": "Voltage drop, pump ground",
+     "how": "Pumps bridged. Red on the pump − terminal, black on battery −.",
+     "expect": "Under 0.1 V",
+     "probe": {
+      "red": "CMP.2.harness",
+      "black": "BAT1.neg",
+      "state": "crank"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    },
+    {
+     "id": "clean",
+     "title": "Clean and retighten",
+     "how": "Lift the rear seat cushion, remove the screw, clean ring and floor to bright metal.",
+     "expect": "Bright metal, new screw",
+     "sources": [
+      "TSB-37-204"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-4",
+    "C-GND"
+   ],
+   "tag": "Rear seat"
+  },
+  {
+   "id": "G_CARGO",
+   "kind": "ground",
+   "name": "Cargo floor ground (tank pump)",
+   "short": "Cargo ground",
+   "location": {
+    "text": "Cargo floor, wagon (5-door)",
+    "pos": [
+     425,
+     45,
+     49
+    ],
+    "confidence": "documented"
+   },
+   "base": "BODY",
+   "pins": [
+    {
+     "id": "lug",
+     "name": "",
+     "fn": "Ring terminal",
+     "sch": [
+      1150,
+      775
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "drop",
+     "title": "Voltage drop, tank pump ground",
+     "how": "Pumps bridged. Red on the tank pump − wire, black on battery −.",
+     "expect": "Under 0.1 V",
+     "probe": {
+      "red": "CTP.2.harness",
+      "black": "BAT1.neg",
+      "state": "crank"
+     },
+     "sources": [
+      "C-VDROP"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-4",
+    "C-GND"
+   ],
+   "tag": "Cargo floor"
+  }
+ ],
+ "wires": [
+  {
+   "id": "w_bat_f212",
+   "from": "BAT1.pos",
+   "to": "F212.in",
+   "color": "R",
+   "size": 4.0,
+   "sources": [
+    "B-390-52"
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     70,
+     44,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "w_f212_s1",
+   "from": "F212.out",
+   "to": "S1.j",
+   "color": "R",
+   "size": 4.0,
+   "sources": [
+    "B-390-52"
+   ],
+   "route": [
+    [
+     70,
+     64,
+     84
+    ],
+    [
+     70,
+     58,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_s1_217",
+   "from": "S1.j",
+   "to": "C217.3.harness",
+   "color": "R",
+   "size": 2.5,
+   "size_confidence": "estimate",
+   "sch": [
+    [
+     300,
+     50
+    ],
+    [
+     640,
+     50
+    ],
+    [
+     640,
+     90
+    ]
+   ],
+   "sources": [
+    "B-390-52",
+    "T-p2"
+   ],
+   "route": [
+    [
+     92,
+     56,
+     84
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ]
+   ],
+   "harness": [
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_s1_lh4",
+   "from": "S1.j",
+   "to": "C214.4.harness",
+   "color": "R",
+   "size": 0.75,
+   "sch": [
+    [
+     300,
+     300
+    ],
+    [
+     646,
+     300
+    ],
+    [
+     646,
+     360
+    ]
+   ],
+   "sources": [
+    "T-p1",
+    "B-390-52"
+   ],
+   "route": [
+    [
+     92,
+     56,
+     84
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     172,
+     -70,
+     32
+    ],
+    [
+     172,
+     -60,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_217_lh9",
+   "from": "C217.1.harness",
+   "to": "C214.9.harness",
+   "color": "OR",
+   "size": 2.5,
+   "sch": [
+    [
+     628,
+     124
+    ],
+    [
+     628,
+     390
+    ]
+   ],
+   "sources": [
+    "B-390-52",
+    "T-p2"
+   ],
+   "route": [
+    [
+     172,
+     -56,
+     60
+    ],
+    [
+     172,
+     -60,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "w_217_lh21",
+   "from": "C217.4.harness",
+   "to": "C214.21.harness",
+   "color": "Y-SB",
+   "size": 0.75,
+   "note": "240turbo calls this BK-Y; same wire.",
+   "sch": [
+    [
+     634,
+     192
+    ],
+    [
+     634,
+     420
+    ]
+   ],
+   "sources": [
+    "B-390-52",
+    "T-p2"
+   ],
+   "route": [
+    [
+     172,
+     -56,
+     60
+    ],
+    [
+     172,
+     -60,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "w_217_lh20",
+   "from": "C217.6.harness",
+   "to": "C214.20.harness",
+   "color": "BL-GN",
+   "size": 0.75,
+   "sch": [
+    [
+     640,
+     226
+    ],
+    [
+     640,
+     450
+    ]
+   ],
+   "sources": [
+    "B-390-52",
+    "T-p2"
+   ],
+   "route": [
+    [
+     172,
+     -56,
+     60
+    ],
+    [
+     172,
+     -60,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "w_217_c9",
+   "from": "C217.5.harness",
+   "to": "C9.3.engine",
+   "color": "R-Y",
+   "size": 2.5,
+   "sources": [
+    "T-p6",
+    "B-390-52"
+   ],
+   "route": [
+    [
+     176,
+     -56,
+     60
+    ],
+    [
+     176,
+     -56,
+     68
+    ]
+   ]
+  },
+  {
+   "id": "w_c9_s2",
+   "from": "C9.3.dash",
+   "to": "S2.j",
+   "color": "Y-R",
+   "size": 2.5,
+   "sources": [
+    "B-390-52"
+   ],
+   "route": [
+    [
+     176,
+     -42,
+     68
+    ],
+    [
+     164,
+     -42,
+     68
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     72,
+     38
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_s2_f4",
+   "from": "S2.j",
+   "to": "F4.in",
+   "color": "Y-R",
+   "size": 1.5,
+   "sch": [
+    [
+     760,
+     265
+    ]
+   ],
+   "sources": [
+    "B-390-52"
+   ],
+   "route": [
+    [
+     172,
+     56,
+     38
+    ],
+    [
+     172,
+     68,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "w_s2_cr9",
+   "from": "S2.j",
+   "to": "CR9.2.front",
+   "color": "Y-R",
+   "size": 1.5,
+   "note": "Bentley: 2.5 Y-R then 1.5 Y-R to the main pump. Drawn along the left sill under the carpet (route estimated).",
+   "sources": [
+    "B-390-52"
+   ],
+   "route": [
+    [
+     168,
+     56,
+     32
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     300,
+     74,
+     30
+    ],
+    [
+     292,
+     74,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_cr9_mp",
+   "from": "CR9.2.rear",
+   "to": "CMP.1.harness",
+   "color": "R-Y",
+   "size": 1.5,
+   "sources": [
+    "C-CONN"
+   ],
+   "note": "Passes through a floor grommet under the rear seat to the pump (route estimated).",
+   "route": [
+    [
+     292,
+     56,
+     27
+    ],
+    [
+     300,
+     56,
+     27
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     330,
+     30,
+     22
+    ],
+    [
+     360,
+     -20,
+     22
+    ],
+    [
+     358,
+     -20,
+     22
+    ],
+    [
+     358,
+     -20,
+     20
+    ]
+   ],
+   "harness": [
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ]
+   ]
+  },
+  {
+   "id": "w_mp_gnd",
+   "from": "CMP.2.harness",
+   "to": "G_RS.lug",
+   "color": "SB",
+   "size": 1.5,
+   "size_confidence": "estimate",
+   "sch": [
+    [
+     978,
+     180
+    ],
+    [
+     978,
+     740
+    ],
+    [
+     1060,
+     740
+    ]
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "route": [
+    [
+     360,
+     -26,
+     20
+    ],
+    [
+     360,
+     -26,
+     22
+    ],
+    [
+     360,
+     -20,
+     22
+    ],
+    [
+     330,
+     30,
+     22
+    ],
+    [
+     330,
+     30,
+     28
+    ],
+    [
+     330,
+     20,
+     28
+    ]
+   ],
+   "harness": [
+    [
+     "UB2",
+     "UB1"
+    ]
+   ]
+  },
+  {
+   "id": "w_f4_s3",
+   "from": "F4.out",
+   "to": "S3.j",
+   "color": "Y-R",
+   "size": 1.5,
+   "sources": [
+    "B-390-52"
+   ],
+   "route": [
+    [
+     172,
+     60,
+     55.6
+    ]
+   ]
+  },
+  {
+   "id": "w_s3_ct6",
+   "from": "S3.j",
+   "to": "CT6.2.front",
+   "color": "Y-R",
+   "size": 1.5,
+   "sources": [
+    "B-390-52",
+    "C-CONN"
+   ],
+   "route": [
+    [
+     168,
+     60,
+     42
+    ],
+    [
+     168,
+     60,
+     32
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     400,
+     72,
+     30
+    ],
+    [
+     400,
+     64,
+     30
+    ],
+    [
+     420,
+     64,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ]
+   ]
+  },
+  {
+   "id": "w_ct6_tp",
+   "from": "CT6.2.rear",
+   "to": "CTP.1.harness",
+   "color": "Y-R",
+   "size": 1.5,
+   "sources": [
+    "C-CONN"
+   ],
+   "route": [
+    [
+     420,
+     72,
+     50
+    ],
+    [
+     400,
+     72,
+     50
+    ],
+    [
+     400,
+     72,
+     30
+    ],
+    [
+     398,
+     40,
+     46
+    ],
+    [
+     398,
+     40,
+     44
+    ]
+   ],
+   "harness": [
+    [
+     "SL3",
+     "TANKH"
+    ]
+   ]
+  },
+  {
+   "id": "w_tp_gnd",
+   "from": "CTP.2.harness",
+   "to": "G_CARGO.lug",
+   "color": "SB",
+   "size": 1.0,
+   "size_confidence": "estimate",
+   "sch": [
+    [
+     986,
+     300
+    ],
+    [
+     986,
+     720
+    ],
+    [
+     1150,
+     720
+    ]
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "route": [
+    [
+     398,
+     10,
+     46
+    ],
+    [
+     398,
+     40,
+     46
+    ],
+    [
+     398,
+     40,
+     49
+    ],
+    [
+     398,
+     45,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "w_s3_c9",
+   "from": "S3.j",
+   "to": "C9.8.dash",
+   "color": "Y-R",
+   "size": 1.0,
+   "sch": [
+    [
+     900,
+     330
+    ]
+   ],
+   "sources": [
+    "B-390-52",
+    "T-p6"
+   ],
+   "route": [
+    [
+     168,
+     60,
+     42
+    ],
+    [
+     168,
+     60,
+     32
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     -40,
+     80
+    ],
+    [
+     176,
+     -40,
+     80
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ]
+   ]
+  },
+  {
+   "id": "w_c9_o2",
+   "from": "C9.8.engine",
+   "to": "CO2.1.harness",
+   "color": "R-Y",
+   "size": 1.0,
+   "sch": [
+    [
+     656,
+     330
+    ],
+    [
+     656,
+     695
+    ]
+   ],
+   "sources": [
+    "T-p6"
+   ],
+   "route": [
+    [
+     176,
+     -42,
+     68
+    ],
+    [
+     164,
+     -42,
+     68
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     150,
+     -42,
+     84
+    ],
+    [
+     150,
+     -32,
+     84
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "GR"
+    ]
+   ]
+  },
+  {
+   "id": "w_o2_gnd",
+   "from": "CO2.2.harness",
+   "to": "G_MAN2.lug",
+   "color": "SB",
+   "size": 1.0,
+   "sch": [
+    [
+     664,
+     725
+    ],
+    [
+     664,
+     760
+    ],
+    [
+     700,
+     760
+    ]
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "route": [
+    [
+     150,
+     -42,
+     72
+    ],
+    [
+     150,
+     -42,
+     84
+    ],
+    [
+     144,
+     -48,
+     86
+    ],
+    [
+     146,
+     0,
+     89
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "GR",
+     "ER3"
+    ],
+    [
+     "ER3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_jb2",
+   "from": "BAT1.pos",
+   "to": "JB2.in",
+   "color": "R",
+   "size": 6.0,
+   "sch": [
+    [
+     140,
+     100
+    ],
+    [
+     140,
+     560
+    ],
+    [
+     145,
+     560
+    ]
+   ],
+   "sources": [
+    "B-390-10"
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     55,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     84
+    ],
+    [
+     70,
+     64,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_jb2_ign",
+   "from": "JB2.out",
+   "to": "IGN3.30",
+   "color": "R",
+   "size": 4.0,
+   "sch": [
+    [
+     195,
+     600
+    ],
+    [
+     195,
+     755
+    ],
+    [
+     720,
+     755
+    ],
+    [
+     720,
+     665
+    ]
+   ],
+   "sources": [
+    "B-390-10"
+   ],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     34,
+     76
+    ],
+    [
+     184,
+     34,
+     79
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_ign_f13",
+   "from": "IGN3.15",
+   "to": "S15.j",
+   "color": "BL",
+   "size": 2.5,
+   "note": "Ignition terminal 15 (2.5 BL) to the splice that feeds LH 35, EZK 6, the coil and the power stage.",
+   "sources": [
+    "B-390-50",
+    "T-240"
+   ],
+   "route": [
+    [
+     180,
+     34,
+     79
+    ],
+    [
+     180,
+     20,
+     79
+    ]
+   ]
+  },
+  {
+   "id": "w_f13_c9",
+   "from": "S15.j",
+   "to": "C9.1.dash",
+   "color": "BL",
+   "size": 0.75,
+   "sch": [
+    [
+     950,
+     665
+    ],
+    [
+     950,
+     612
+    ],
+    [
+     700,
+     612
+    ],
+    [
+     700,
+     580
+    ]
+   ],
+   "sources": [
+    "T-240"
+   ],
+   "route": [
+    [
+     186,
+     20,
+     60
+    ],
+    [
+     186,
+     8,
+     60
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     -40,
+     80
+    ],
+    [
+     176,
+     -40,
+     80
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ]
+   ]
+  },
+  {
+   "id": "w_c9_lh35",
+   "from": "C9.1.engine",
+   "to": "C214.35.harness",
+   "color": "BL",
+   "size": 0.75,
+   "sch": [
+    [
+     650,
+     580
+    ],
+    [
+     650,
+     490
+    ]
+   ],
+   "sources": [
+    "T-p6",
+    "T-p1"
+   ],
+   "route": [
+    [
+     176,
+     -42,
+     68
+    ],
+    [
+     164,
+     -42,
+     68
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     172,
+     -70,
+     32
+    ],
+    [
+     172,
+     -60,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh5",
+   "from": "C214.5.harness",
+   "to": "G_MAN1.lug",
+   "color": "SB-BN",
+   "size": 0.75,
+   "sch": [
+    [
+     622,
+     530
+    ],
+    [
+     622,
+     775
+    ]
+   ],
+   "sources": [
+    "T-p1",
+    "B-390-4"
+   ],
+   "route": [
+    [
+     168,
+     -60,
+     44
+    ],
+    [
+     168,
+     -70,
+     44
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh19",
+   "from": "C214.19.harness",
+   "to": "G_MAN1.lug",
+   "color": "SB-BN",
+   "size": 0.75,
+   "sch": [
+    [
+     626,
+     590
+    ],
+    [
+     626,
+     775
+    ]
+   ],
+   "sources": [
+    "T-p1",
+    "B-390-4"
+   ],
+   "route": [
+    [
+     168,
+     -60,
+     44
+    ],
+    [
+     168,
+     -70,
+     44
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh29",
+   "from": "C214.29.harness",
+   "to": "G_MAN1.lug",
+   "color": "SB",
+   "size": 0.75,
+   "sch": [
+    [
+     634,
+     620
+    ],
+    [
+     634,
+     775
+    ]
+   ],
+   "sources": [
+    "T-p1",
+    "B-390-4"
+   ],
+   "route": [
+    [
+     168,
+     -60,
+     44
+    ],
+    [
+     168,
+     -70,
+     44
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh17",
+   "from": "C214.17.harness",
+   "to": "G_MAN2.lug",
+   "color": "SB",
+   "size": 1.5,
+   "sch": [
+    [
+     644,
+     560
+    ],
+    [
+     644,
+     750
+    ],
+    [
+     700,
+     750
+    ]
+   ],
+   "sources": [
+    "T-p1",
+    "B-390-4"
+   ],
+   "route": [
+    [
+     168,
+     -60,
+     44
+    ],
+    [
+     168,
+     -70,
+     44
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_gnd",
+   "from": "BAT1.neg",
+   "to": "G_BATT.lug",
+   "color": "SB",
+   "size": 16,
+   "kind": "cable",
+   "sources": [
+    "B-390-4"
+   ],
+   "route": [
+    [
+     55,
+     44,
+     66
+    ],
+    [
+     55,
+     58.5,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "w_strap",
+   "from": "ENGINE",
+   "to": "G_STRAP.lug",
+   "color": "SB",
+   "size": 16,
+   "kind": "strap",
+   "sch": [
+    [
+     220,
+     838
+    ]
+   ],
+   "sources": [
+    "OWNER"
+   ],
+   "route": [
+    [
+     124,
+     16,
+     56
+    ],
+    [
+     110,
+     16,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "w_mod_altgnd",
+   "from": "ENGINE",
+   "to": "BAT1.neg",
+   "color": "SB",
+   "size": 25,
+   "kind": "cable",
+   "layer": "owner_mod",
+   "note": "Chris's added alternator-body-to-battery-negative cable (big three).",
+   "sch": [
+    [
+     260,
+     838
+    ],
+    [
+     260,
+     245
+    ],
+    [
+     100,
+     245
+    ],
+    [
+     100,
+     220
+    ]
+   ],
+   "sources": [
+    "OWNER"
+   ],
+   "route": [
+    [
+     124,
+     16,
+     72
+    ],
+    [
+     124,
+     44,
+     72
+    ]
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "t_main",
+   "label": "Main pump: power and ground",
+   "for": [
+    "MP100"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_f212",
+    "F212",
+    "S1",
+    "w_s1_217",
+    "C217",
+    "R217",
+    "w_217_c9",
+    "C9",
+    "w_c9_s2",
+    "S2",
+    "w_s2_cr9",
+    "CR9",
+    "w_cr9_mp",
+    "CMP",
+    "MP100",
+    "w_mp_gnd",
+    "G_RS",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_tank",
+   "label": "Tank pump: power and ground",
+   "for": [
+    "TP97"
+   ],
+   "steps": [
+    "BAT1",
+    "F212",
+    "C217",
+    "R217",
+    "C9",
+    "S2",
+    "w_s2_f4",
+    "F4",
+    "S3",
+    "w_s3_ct6",
+    "CT6",
+    "w_ct6_tp",
+    "CTP",
+    "TP97",
+    "w_tp_gnd",
+    "G_CARGO",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_o2",
+   "label": "O2 heater: power and ground",
+   "for": [
+    "O2_162"
+   ],
+   "steps": [
+    "BAT1",
+    "F212",
+    "R217",
+    "C9",
+    "S2",
+    "F4",
+    "S3",
+    "w_s3_c9",
+    "w_c9_o2",
+    "CO2",
+    "O2_162",
+    "w_o2_gnd",
+    "G_MAN2",
+    "ENGINE",
+    "G_STRAP",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_ctrl",
+   "label": "Relay 217 control (LH unit)",
+   "for": [
+    "R217",
+    "LH214",
+    "C214"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_jb2",
+    "JB2",
+    "w_jb2_ign",
+    "IGN3",
+    "w_ign_f13",
+    "S15",
+    "w_f13_c9",
+    "C9",
+    "w_c9_lh35",
+    "C214",
+    "LH214",
+    "w_217_lh21",
+    "w_217_lh20",
+    "R217",
+    "w_lh5",
+    "w_lh17",
+    "G_MAN1",
+    "G_MAN2",
+    "ENGINE",
+    "G_STRAP",
+    "G_BATT"
+   ]
+  }
+ ],
+ "mystery_pool": [
+  "F212.blown",
+  "F212.clip",
+  "R217.solder",
+  "R217.burnt",
+  "F4.clip",
+  "G_RS.corroded",
+  "C9.3.corroded",
+  "CMP.2.corroded",
+  "G_MAN1.loose",
+  "G_STRAP.loose",
+  "MP100.open",
+  "TP97.open",
+  "C214.20.open",
+  "w_c9_lh35.open"
+ ],
+ "format": "volvo240-wiring/0.2",
+ "meta": {
+  "id": "fuel_pump",
+  "title": "Fuel pump",
+  "group": "Power and engine",
+  "default_state": "prime",
+  "subtitle": "1990 Volvo 240 DL wagon",
+  "summary": "Main relay 217 runs the main pump, the tank pump and the O2 sensor heater, switched by the LH unit.",
+  "mystery_state": "crank",
+  "notes": [
+   "Ignition 15 reaches LH pin 35 through a splice and the white 9-pole connector. It does not go through fuse 13."
+  ]
+ },
+ "sheet": {
+  "w": 1240,
+  "h": 920
+ },
+ "controls": [],
+ "watch": [
+  "MP100",
+  "TP97",
+  "O2_162",
+  "R217",
+  "F212",
+  "F4"
+ ],
+ "labels3d": [
+  "BAT1",
+  "F212",
+  "R217",
+  "LH214",
+  "MP100",
+  "TP97",
+  "F4",
+  "G_RS",
+  "G_CARGO",
+  "G_MAN1"
+ ],
+ "scenarios": [
+  {
+   "id": "fp_solder",
+   "circuit": "fuel_pump",
+   "title": "Dies on a hot day, restarts after it cools down",
+   "complaint": "The car stalls in traffic on hot days and won't restart. Twenty minutes later it fires right up. No buzz from the pumps at key on when it fails.",
+   "faults": [
+    "R217.solder"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "MP100",
+     "expect": false
+    }
+   ],
+   "cause": "Cracked solder joints on the main (fuel pump) relay board. They open up when the relay gets hot. The single most common 240 no-start.",
+   "checks": [
+    "Key on: listen for the pumps for a second. Pull relay 217 and look at the board for ringed solder joints.",
+    "Resolder the joints or fit a new relay."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: faulty fuel pump relay caused by cracked solder joint",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/faulty-fuel-pump-relay-caused-cracked-solder-joint-107637"
+    },
+    {
+     "title": "RepairPal: no start due to failed fuel pump relay on the 240",
+     "url": "https://repairpal.com/no-start-due-to-failed-fuel-pump-relay-922"
+    },
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    },
+    {
+     "title": "VolvoForums: stalls when hot, starts after a few minutes",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/stalls-when-hot-starts-after-few-minutes-71709"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_contacts",
+   "circuit": "fuel_pump",
+   "title": "Pump runs but the car hesitates and stalls when hot",
+   "complaint": "Starts fine cold. When hot it stumbles under load and sometimes stalls. Fuel pressure drops when it does.",
+   "faults": [
+    "R217.pumpcontacts"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "MP100.pos",
+      "MP100.neg"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "Pitted pump contacts in the main relay drop voltage, so the main pump runs slow. A worn pump drawing extra current makes it worse.",
+   "checks": [
+    "Voltage across the main pump connector with the pump running: under about 11 V points to a drop upstream.",
+    "Voltage drop across relay pins 30 and 87/2."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    },
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_f212",
+   "circuit": "fuel_pump",
+   "title": "Cranks, no start, red fuse holder near the battery melted",
+   "complaint": "Cranks fine, won't fire. The red in-line fuse holder near the battery is brown and soft.",
+   "faults": [
+    "F212.clip"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "MP100.pos",
+      "MP100.neg"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "The 25 A in-line fuse holder corrodes, heats up and loses contact. It feeds the main relay, LH unit and EZK.",
+   "checks": [
+    "Voltage on both sides of the in-line fuse with the key on.",
+    "Fit a sealed holder with a new 25 A fuse; solder the splices."
+   ],
+   "sources": [
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_tank",
+   "circuit": "fuel_pump",
+   "title": "Loses power uphill, loud whine from under the car",
+   "complaint": "The car runs but feels starved on hills and the main pump under the car whines loudly.",
+   "faults": [
+    "TP97.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "TP97",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "MP100",
+     "expect": true,
+     "same": true
+    }
+   ],
+   "cause": "The in-tank feed pump has stopped, so the main pump has to suck fuel from the tank and overheats.",
+   "checks": [
+    "Key on (prime): open the cargo floor hatch and listen at the tank. Check fuse 4 and voltage at the tank pump plug."
+   ],
+   "sources": [
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_f4",
+   "circuit": "fuel_pump",
+   "title": "Poor mileage, noisy main pump, fuse 4 blown",
+   "complaint": "Mileage has dropped and the main pump is noisy. Fuse 4 is blown.",
+   "faults": [
+    "F4.blown"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "TP97",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "O2_162",
+     "expect": false
+    }
+   ],
+   "cause": "Fuse 4 feeds the tank pump and the O2-sensor heater. Without them the engine runs rich in the cold and the main pump is starved.",
+   "checks": [
+    "Find why the fuse blew: tank pump wiring at the sender plate, or the O2 heater lead near the exhaust."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_mp",
+   "circuit": "fuel_pump",
+   "title": "Cranks, no start, no buzz from under the car",
+   "complaint": "Cranks forever, won't catch. The usual one-second buzz from the main pump at key on is gone.",
+   "faults": [
+    "MP100.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "MP100",
+     "expect": false
+    }
+   ],
+   "cause": "The main pump motor is dead (worn brushes or a dead spot).",
+   "checks": [
+    "Voltage at the main pump plug during prime: battery voltage present = pump. A tap on the pump body sometimes revives it briefly."
+   ],
+   "sources": [
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    },
+    {
+     "title": "VolvoForums: 240 no start, fuel pump problems?",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/240-no-start-fuel-pump-problems-27204/"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_worn",
+   "circuit": "fuel_pump",
+   "title": "Relay keeps failing, pump getting loud",
+   "complaint": "Third main relay in two years. The main pump drones and the relay plug looks heat-browned.",
+   "faults": [
+    "MP100.worn"
+   ],
+   "observe": [
+    {
+     "kind": "i",
+     "what": "MP100:motor",
+     "expect": "higher"
+    }
+   ],
+   "cause": "The main pump is worn and draws too much current. The extra heat cracks the relay solder joints.",
+   "checks": [
+    "Clamp meter on the pump feed: much over 7 A = worn pump. Replace the pump and the relay together."
+   ],
+   "sources": [
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_gnd",
+   "circuit": "fuel_pump",
+   "title": "Pump runs slow after sitting, hard start",
+   "complaint": "Takes a few tries to start after the car has sat. The pump sounds weaker than it used to.",
+   "faults": [
+    "G_RS.corroded"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "MP100.pos",
+      "MP100.neg"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "The main pump ground under the car is corroded, so the pump only gets part of the voltage.",
+   "checks": [
+    "Voltage drop from the pump ground wire to battery − with the pump running: under 0.1 V.",
+    "Clean the ground point and protect it."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "prime"
+  },
+  {
+   "id": "fp_socket",
+   "circuit": "fuel_pump",
+   "title": "Relay is fine, still no pump",
+   "complaint": "A new main relay didn't fix the no-pump. The relay socket has a browned terminal.",
+   "faults": [
+    "C217.5.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "MP100",
+     "expect": false
+    }
+   ],
+   "cause": "A burnt terminal in the relay socket (pump output). The heat from a worn pump cooks the spade.",
+   "checks": [
+    "With the relay in, back-probe the pump output pin during prime.",
+    "Replace the terminal or the socket."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "prime"
+  }
+ ]
+}

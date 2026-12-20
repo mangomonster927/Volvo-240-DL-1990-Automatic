@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+# test builds and screenshots made by source/test/*.js
+source/index.html
+source/index_local.html
+source/test/*.png
+.DS_Store

@@ -1,0 +1,4776 @@
+{
+ "format": "volvo240-wiring/0.2",
+ "meta": {
+  "id": "brake_reverse",
+  "title": "Brake and reverse lights",
+  "group": "Lights",
+  "summary": "Fuse 7 (always hot) feeds the brake switch at the pedal; the current runs through the bulb-failure sensor to both brake lights and the high-level light. The reverse lights run from fuse 5 through the inhibitor switch in R.",
+  "default_state": "on",
+  "subtitle": "1990 Volvo 240 DL wagon",
+  "mystery_ctl": {
+   "brake": "on"
+  },
+  "notes": [
+   "The inner bulb in each tail cluster (127/22) may also be wired as an extra brake light on cars without a rear fog light. Check whether it lights with the brakes (car check 18)."
+  ]
+ },
+ "sheet": {
+  "w": 1240,
+  "h": 920
+ },
+ "vehicle": {
+  "name": "1990 Volvo 240 DL wagon, US, B230F, LH 2.4 + EZ-116K, automatic",
+  "dims_cm": {
+   "length": 484,
+   "width": 171,
+   "height": 146,
+   "wheelbase": 265,
+   "front_axle_x": 87,
+   "track_front": 143,
+   "track_rear": 136,
+   "wheel_radius": 31
+  },
+  "frame": "Positions are in cm. x = distance back from the front bumper, y = to the left (driver side, + left), z = height above the ground.",
+  "harness": {
+   "nodes": {
+    "EF_L": [
+     30,
+     50,
+     74
+    ],
+    "EF_C": [
+     28,
+     0,
+     84
+    ],
+    "EF_F": [
+     16,
+     0,
+     82
+    ],
+    "EF_R": [
+     30,
+     -50,
+     74
+    ],
+    "EL1": [
+     70,
+     56,
+     82
+    ],
+    "EL2": [
+     110,
+     56,
+     84
+    ],
+    "EL3": [
+     144,
+     48,
+     86
+    ],
+    "ER1": [
+     70,
+     -56,
+     82
+    ],
+    "ER2": [
+     110,
+     -56,
+     84
+    ],
+    "ER3": [
+     144,
+     -48,
+     86
+    ],
+    "EI0": [
+     96,
+     36,
+     86
+    ],
+    "EI1": [
+     104,
+     20,
+     87
+    ],
+    "EI2": [
+     144,
+     20,
+     87
+    ],
+    "ERD": [
+     92,
+     -48,
+     62
+    ],
+    "ELO1": [
+     104,
+     -28,
+     52
+    ],
+    "ELO2": [
+     144,
+     -20,
+     42
+    ],
+    "FWC": [
+     146,
+     0,
+     89
+    ],
+    "XL": [
+     84,
+     44,
+     36
+    ],
+    "XC": [
+     90,
+     0,
+     24
+    ],
+    "XR": [
+     104,
+     -27,
+     26
+    ],
+    "TR1": [
+     172,
+     -14,
+     38
+    ],
+    "TR2": [
+     198,
+     14,
+     34
+    ],
+    "GL": [
+     150,
+     42,
+     84
+    ],
+    "GR": [
+     150,
+     -42,
+     84
+    ],
+    "DL": [
+     164,
+     42,
+     80
+    ],
+    "DC": [
+     164,
+     0,
+     82
+    ],
+    "DR": [
+     164,
+     -42,
+     80
+    ],
+    "COL": [
+     184,
+     37,
+     76
+    ],
+    "DSH": [
+     184,
+     0,
+     80
+    ],
+    "CS": [
+     186,
+     8,
+     48
+    ],
+    "KL": [
+     168,
+     70,
+     60
+    ],
+    "KL2": [
+     168,
+     72,
+     32
+    ],
+    "KR": [
+     168,
+     -68,
+     60
+    ],
+    "KR2": [
+     168,
+     -70,
+     32
+    ],
+    "APB": [
+     160,
+     76,
+     92
+    ],
+    "AP": [
+     196,
+     77,
+     119.5
+    ],
+    "APT": [
+     229,
+     74,
+     139.5
+    ],
+    "RF1": [
+     234,
+     44,
+     140
+    ],
+    "RFC": [
+     234,
+     0,
+     140
+    ],
+    "RFL": [
+     350,
+     73,
+     140
+    ],
+    "RFL2": [
+     440,
+     71,
+     140
+    ],
+    "DFL": [
+     168,
+     82,
+     70
+    ],
+    "DFR": [
+     168,
+     -82,
+     70
+    ],
+    "SBL": [
+     264,
+     76,
+     30
+    ],
+    "SBR": [
+     264,
+     -76,
+     30
+    ],
+    "DRL": [
+     264,
+     82,
+     60
+    ],
+    "DRR": [
+     264,
+     -82,
+     60
+    ],
+    "SL1": [
+     184,
+     74,
+     27
+    ],
+    "SL2": [
+     300,
+     74,
+     27
+    ],
+    "SL3": [
+     400,
+     72,
+     30
+    ],
+    "SR1": [
+     184,
+     -74,
+     27
+    ],
+    "SR2": [
+     300,
+     -74,
+     27
+    ],
+    "SR3": [
+     400,
+     -72,
+     30
+    ],
+    "CON1": [
+     204,
+     8,
+     30
+    ],
+    "CON2": [
+     250,
+     8,
+     30
+    ],
+    "FLC": [
+     240,
+     12,
+     27
+    ],
+    "SEATL": [
+     240,
+     38,
+     28
+    ],
+    "SEATR": [
+     240,
+     -38,
+     28
+    ],
+    "UB1": [
+     330,
+     30,
+     22
+    ],
+    "UB2": [
+     360,
+     -20,
+     22
+    ],
+    "TANKH": [
+     398,
+     40,
+     46
+    ],
+    "RQL": [
+     450,
+     72,
+     50
+    ],
+    "RCL": [
+     478,
+     60,
+     58
+    ],
+    "RCC": [
+     480,
+     0,
+     58
+    ],
+    "RCR": [
+     478,
+     -60,
+     58
+    ],
+    "RQR": [
+     450,
+     -72,
+     50
+    ],
+    "DPB": [
+     477,
+     73,
+     92
+    ],
+    "DPL": [
+     475,
+     74,
+     118
+    ],
+    "DPT": [
+     470,
+     71,
+     140
+    ],
+    "RFT": [
+     471,
+     30,
+     140.5
+    ],
+    "TGH": [
+     472,
+     40,
+     141.5
+    ],
+    "TGS1": [
+     473,
+     61,
+     139
+    ],
+    "TGS2": [
+     482,
+     63.5,
+     98
+    ],
+    "TGHR": [
+     472,
+     -40,
+     141.5
+    ],
+    "TGS1R": [
+     473,
+     -61,
+     139
+    ],
+    "TGS2R": [
+     482,
+     -63.5,
+     98
+    ],
+    "TG2": [
+     481.5,
+     20,
+     90
+    ],
+    "TG3": [
+     481.5,
+     24,
+     66
+    ]
+   },
+   "edges": [
+    [
+     "EF_L",
+     "EF_C"
+    ],
+    [
+     "EF_C",
+     "EF_R"
+    ],
+    [
+     "EF_F",
+     "EF_C"
+    ],
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ERD"
+    ],
+    [
+     "ERD",
+     "ELO1"
+    ],
+    [
+     "ELO1",
+     "ELO2"
+    ],
+    [
+     "ER3",
+     "ELO2"
+    ],
+    [
+     "EL3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "XL"
+    ],
+    [
+     "XL",
+     "XC"
+    ],
+    [
+     "XC",
+     "XR"
+    ],
+    [
+     "XR",
+     "ELO1"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "ELO2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "TR2"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DL",
+     "COL"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CON2"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ],
+    [
+     "FLC",
+     "SEATL"
+    ],
+    [
+     "FLC",
+     "SEATR"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KL",
+     "DFL"
+    ],
+    [
+     "KR",
+     "DFR"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RF1"
+    ],
+    [
+     "RF1",
+     "RFC"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ],
+    [
+     "SL3",
+     "TANKH"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ],
+    [
+     "RCR",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ],
+    [
+     "DPB",
+     "DPL"
+    ],
+    [
+     "DPL",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFL2"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGH"
+    ],
+    [
+     "TGH",
+     "TGS1"
+    ],
+    [
+     "TGS1",
+     "TGS2"
+    ],
+    [
+     "TGS2",
+     "TG2"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ],
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ],
+    [
+     "TG2",
+     "TG3"
+    ]
+   ]
+  }
+ },
+ "states": [
+  {
+   "id": "off",
+   "label": "Key off",
+   "battery_v": 12.6,
+   "help": "Key out or at 0. Only always-hot circuits (fuses 6–10, lights switch) are live."
+  },
+  {
+   "id": "acc",
+   "label": "Key at I",
+   "battery_v": 12.5,
+   "help": "Accessory position: the X terminal is live (fuses 1–3: radio, wipers, horn, blower)."
+  },
+  {
+   "id": "on",
+   "label": "Key on",
+   "battery_v": 12.4,
+   "help": "Position II, engine off: everything on the ignition is live."
+  },
+  {
+   "id": "crank",
+   "label": "Cranking",
+   "battery_v": 10.2,
+   "help": "Position III: the starter cranks. X and 15I drop out to save current; 15 stays on."
+  },
+  {
+   "id": "run",
+   "label": "Engine running",
+   "battery_v": 14.0,
+   "help": "Engine running, alternator charging at about 14 V."
+  }
+ ],
+ "controls": [
+  {
+   "id": "brake",
+   "label": "Brake pedal",
+   "default": "on",
+   "options": [
+    {
+     "id": "off",
+     "label": "Released"
+    },
+    {
+     "id": "on",
+     "label": "Pressed"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "label": "Gear selector",
+   "default": "P",
+   "options": [
+    {
+     "id": "P",
+     "label": "P"
+    },
+    {
+     "id": "R",
+     "label": "R"
+    },
+    {
+     "id": "N",
+     "label": "N"
+    },
+    {
+     "id": "D",
+     "label": "D"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "B-390-50",
+   "title": "Bentley 390-50, 1990 wiring diagram p3 (A–D)",
+   "file": "research/bentley_photos/closeups/390-50_1990_wiring_p3_AtoD_closeup.jpg"
+  },
+  {
+   "id": "B-390-51",
+   "title": "Bentley 390-51, 1990 wiring diagram p4 (D–G)",
+   "file": "research/bentley_photos/closeups/390-51_1990_wiring_p4_DtoG_closeup.jpg"
+  },
+  {
+   "id": "B-390-52",
+   "title": "Bentley 390-52, 1990 wiring diagram p5 (H–L)",
+   "file": "research/bentley_photos/closeups/390-52_1990_wiring_p5_HtoL_closeup.jpg"
+  },
+  {
+   "id": "B-390-1",
+   "title": "Bentley 390-1/390-2, fuse positions (1990 US)",
+   "file": "research/bentley_photos/390-1_fuse_positions.jpg"
+  },
+  {
+   "id": "B-390-4",
+   "title": "Bentley 390-4 to 390-7, ground locations",
+   "file": "research/bentley_photos/390-4_grounds_main.jpg"
+  },
+  {
+   "id": "B-390-10",
+   "title": "Bentley 390-10, ignition switch power distribution 1990",
+   "file": "research/bentley_photos/390-10_ignition_switch_power_1990.jpg"
+  },
+  {
+   "id": "REG",
+   "title": "Component register for this car (tile-by-tile read of the Bentley 1990 diagram)",
+   "file": "research/transcription/component_register.md"
+  },
+  {
+   "id": "INV",
+   "title": "Electrical inventory for this car",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "H-12-29",
+   "title": "Haynes 12-29, charging and starter circuits (1984 on)",
+   "file": "research/haynes_pages/12-29_charging_and_starter_circuits_1984on.png"
+  },
+  {
+   "id": "H-12-39",
+   "title": "Haynes 12-39, brake lights",
+   "file": "research/haynes_pages/12-39_brake_lights_1984on.png"
+  },
+  {
+   "id": "HAYNES",
+   "title": "Haynes 240 manual notes for this car",
+   "file": "research/charm_notes/05_haynes_240_notes.md"
+  },
+  {
+   "id": "C-CHG",
+   "title": "CHARM charging and starting fault tracing",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "C-VDROP",
+   "title": "CHARM general diagnostics: voltage-drop limits 0.3 V + / 0.1 V −",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "T-240",
+   "title": "240turbo.com pin functions 1989–93",
+   "file": "research/charm_notes/04_240turbo_pin_functions.md"
+  },
+  {
+   "id": "PDF",
+   "title": "volvo_240__1990.pdf (US circuit diagrams)",
+   "file": "volvo_240__1990.pdf"
+  },
+  {
+   "id": "OWNER",
+   "title": "Chris (photos and notes on this car)",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "EST",
+   "title": "Estimate, not from a source. Confirm on the car."
+  }
+ ],
+ "refs": [
+  {
+   "id": "BODY",
+   "label": "Body / chassis ground",
+   "sch": {
+    "y": 880,
+    "x1": 30,
+    "x2": 1210
+   },
+   "pos": [
+    250,
+    0,
+    25
+   ],
+   "help": "All sheet metal. The meter's black probe sits here by default (any clean bare-metal point)."
+  }
+ ],
+ "components": [
+  {
+   "id": "BAT1",
+   "kind": "battery",
+   "name": "Battery",
+   "short": "Battery",
+   "vnum": "1",
+   "location": {
+    "text": "Engine bay, front left (driver side)",
+    "pos": [
+     55,
+     44,
+     72
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Battery positive",
+     "sch": [
+      130,
+      102
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Battery negative",
+     "sch": [
+      130,
+      132
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "source",
+     "id": "cell",
+     "pos": "pos",
+     "neg": "neg",
+     "rint": 0.015
+    }
+   ],
+   "faults": [
+    {
+     "id": "weak",
+     "label": "Weak battery (10.5 V rested)",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.85
+     }
+    },
+    {
+     "id": "terminal",
+     "label": "Corroded or loose terminal clamp (click, no crank; lights die when you turn the key)",
+     "effect": {
+      "element": "cell",
+      "rint_add": 0.06
+     }
+    },
+    {
+     "id": "sulfated",
+     "label": "Battery worn out (sulfated): slow crank on cold mornings",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.92,
+      "rint_add": 0.03
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rest",
+     "title": "Resting voltage",
+     "how": "Key off, engine off for an hour. Meter across the battery posts.",
+     "expect": "Full 12.7 V · half 12.3 V · flat 11.6 V (CHARM B3)",
+     "sources": [
+      "C-CHG"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "off"
+     }
+    },
+    {
+     "id": "crankv",
+     "title": "Voltage while cranking",
+     "how": "Meter across the posts while someone cranks for up to 10 s.",
+     "expect": "Stays at 9.5 V or more (CHARM B5). Under 9 V and slow = battery, cables or solenoid contacts.",
+     "sources": [
+      "C-CHG",
+      "HAYNES"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "drain",
+     "title": "Parasitic drain",
+     "how": "Everything off, doors shut. Meter on the 10 A range in series with the − cable.",
+     "expect": "Under about 0.05 A. The clock alone draws about 5 mA (CHARM B2).",
+     "sources": [
+      "C-CHG"
+     ]
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4",
+    "C-CHG"
+   ],
+   "sch": {
+    "x": 40,
+    "y": 80,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "JB2",
+   "kind": "junction",
+   "name": "Junction box",
+   "short": "Junction box",
+   "vnum": "2",
+   "location": {
+    "text": "Front left inner fender next to the battery (probably the slim black box behind the step relay)",
+    "pos": [
+     84,
+     64,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "6.0 R from battery +",
+     "sch": [
+      190,
+      172
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Studs: 4.0 R to ignition switch 30, 4.0 R to the fuse block, 1.0 R to the delay relay",
+     "sch": [
+      260,
+      172
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "bus",
+     "a": "in",
+     "b": "out",
+     "ohms": 0.002
+    }
+   ],
+   "faults": [
+    {
+     "id": "loose",
+     "label": "Loose or corroded junction box stud",
+     "effect": {
+      "element": "bus",
+      "ohms_add": 0.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed on both studs",
+     "how": "Cover off. Red on each stud, black on body.",
+     "expect": "Battery voltage",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "JB2.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "OWNER"
+   ],
+   "w": 70,
+   "sch": {
+    "x": 190,
+    "y": 150,
+    "w": 70,
+    "h": 50
+   }
+  },
+  {
+   "id": "G_BATT",
+   "kind": "ground",
+   "name": "Battery ground to body",
+   "short": "Battery ground to body",
+   "location": {
+    "text": "Left front wheelhousing, next to the battery",
+    "pos": [
+     70,
+     58.5,
+     66
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      180,
+      760
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_BATT.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Battery to body"
+  },
+  {
+   "id": "F7",
+   "kind": "fuse",
+   "name": "Fuse 7, 8A (brake lights)",
+   "short": "Fuse 7",
+   "vnum": "10/7",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 7 counting from the top. White ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     50.8
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: always hot",
+     "sch": [
+      360,
+      172.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.5 GN-R",
+     "sch": [
+      430,
+      172.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 8,
+     "ohms": 0.01
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F7.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 8,
+   "sch": {
+    "x": 360,
+    "y": 157,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "BRSW21",
+   "kind": "switch",
+   "name": "Brake light switch",
+   "short": "Brake switch",
+   "vnum": "21",
+   "location": {
+    "text": "At the brake pedal bracket",
+    "pos": [
+     186,
+     44,
+     52
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "In (1.5 GN-R) from fuse 7",
+     "sch": [
+      500,
+      172
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Out (BL-R) to the bulb-failure sensor",
+     "sch": [
+      610,
+      172
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "sw",
+     "a": "1",
+     "b": "2",
+     "ohms": 0.02,
+     "when": {
+      "brake": [
+       "on"
+      ]
+     },
+     "label": "Pedal"
+    }
+   ],
+   "faults": [
+    {
+     "id": "misadj",
+     "label": "Out of adjustment (lights stay off)",
+     "effect": {
+      "element": "sw",
+      "open": true
+     }
+    },
+    {
+     "id": "stuckon",
+     "label": "Stuck closed (lights always on, flat battery)",
+     "effect": {
+      "element": "sw",
+      "stuck": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "gap",
+     "title": "Adjustment",
+     "how": "Pedal at rest. Measure between the switch body and the pedal stop.",
+     "expect": "4.0 mm gap (Haynes ch. 9).",
+     "sources": [
+      "HAYNES"
+     ]
+    },
+    {
+     "id": "out",
+     "title": "Output with pedal pressed",
+     "how": "Press the pedal. Back-probe pin 2.",
+     "expect": "Battery voltage, key on or off.",
+     "sources": [
+      "H-12-39"
+     ],
+     "probe": {
+      "red": "BRSW21.2",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-50",
+    "H-12-39",
+    "HAYNES"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 500,
+    "y": 150,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "BFS12",
+   "kind": "module",
+   "name": "Bulb-failure warning sensor",
+   "short": "Bulb-failure sensor",
+   "vnum": "12",
+   "location": {
+    "text": "Under the left dash, near the kick panel",
+    "pos": [
+     182,
+     50,
+     58
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "8",
+     "name": "8",
+     "fn": "Brake lights in (BL-R)",
+     "sch": [
+      700,
+      162
+     ]
+    },
+    {
+     "id": "31",
+     "name": "31",
+     "fn": "Ground (SB)",
+     "sch": [
+      700,
+      192
+     ]
+    },
+    {
+     "id": "10",
+     "name": "10",
+     "fn": "Left brake out (1.5 Y-GR)",
+     "sch": [
+      930,
+      162
+     ]
+    },
+    {
+     "id": "11",
+     "name": "11",
+     "fn": "Right brake out (Y)",
+     "sch": [
+      930,
+      192
+     ]
+    },
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "High-level brake out (BL-SB)",
+     "sch": [
+      930,
+      222
+     ]
+    },
+    {
+     "id": "7",
+     "name": "7",
+     "fn": "Warning lamp output (BL-Y)",
+     "sch": [
+      930,
+      252
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "reedBL",
+     "a": "8",
+     "b": "10",
+     "ohms": 0.02
+    },
+    {
+     "type": "resistor",
+     "id": "reedBR",
+     "a": "8",
+     "b": "11",
+     "ohms": 0.02
+    },
+    {
+     "type": "resistor",
+     "id": "reedBH",
+     "a": "8",
+     "b": "5",
+     "ohms": 0.02
+    },
+    {
+     "type": "load",
+     "id": "wout",
+     "a": "7",
+     "b": "31",
+     "ohms": 100000
+    },
+    {
+     "type": "logic_switch",
+     "id": "warn",
+     "a": "7",
+     "b": "31",
+     "ohms": 4,
+     "needs": {
+      "supply": "7",
+      "gnd": "31",
+      "min_v": 6,
+      "imbalance": [
+       [
+        "BR_L:lamp",
+        "BR_R:lamp"
+       ],
+       [
+        "TL_L:lamp",
+        "TL_R:lamp"
+       ],
+       [
+        "HL_L:low",
+        "HL_R:low"
+       ]
+      ]
+     },
+     "note": "Grounds the warning lamp when the left and right currents of a monitored pair differ (one bulb out)"
+    }
+   ],
+   "faults": [
+    {
+     "id": "brake",
+     "label": "Brake reed coil burnt open (no brake lights at all)",
+     "effect": [
+      {
+       "element": "reedBL",
+       "open": true
+      },
+      {
+       "element": "reedBR",
+       "open": true
+      },
+      {
+       "element": "reedBH",
+       "open": true
+      }
+     ]
+    },
+    {
+     "id": "false",
+     "label": "Sensor faulty: warning lamp on with every bulb working",
+     "effect": {
+      "element": "warn",
+      "stuck": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "lamp",
+     "title": "Warning lamp output",
+     "how": "Key on, lights on. Back-probe pin 7.",
+     "expect": "Battery voltage (lamp off). Near 0 V with the lamp lit = the sensor sees a bulb out.",
+     "sources": [
+      "EST"
+     ],
+     "probe": {
+      "red": "BFS12.7",
+      "black": "BFS12.31",
+      "state": "on"
+     }
+    },
+    {
+     "id": "bypass",
+     "title": "Bypass test",
+     "how": "Unplug the sensor and bridge the brake in and out terminals (8 to 10 and 11) with fused jumpers.",
+     "expect": "Brake lights work = sensor fault. Haynes calls it \"very sensitive\": wrong bulb wattage or a poor bulb ground trips the warning.",
+     "sources": [
+      "HAYNES"
+     ]
+    }
+   ],
+   "notes": "The brake, low-beam and tail current runs through reed coils in the sensor; it lights the warning lamp when the left and right currents differ. Pin assignments are read from the Bentley 1990 drawing; some are not fully legible.",
+   "sources": [
+    "B-390-50",
+    "B-390-51",
+    "HAYNES"
+   ],
+   "w": 150,
+   "sch": {
+    "x": 700,
+    "y": 140,
+    "w": 230,
+    "h": 134
+   }
+  },
+  {
+   "id": "BR_L",
+   "kind": "load",
+   "name": "Left brake lights (outer and inner bulb)",
+   "short": "L brake",
+   "vnum": "22",
+   "location": {
+    "text": "Left rear cluster",
+    "pos": [
+     484,
+     74,
+     88
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed (1.0 Y-GR) from the bulb-failure sensor",
+     "sch": [
+      980,
+      142
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Cluster ground (SB)",
+     "sch": [
+      1090,
+      142
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 3.43,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    },
+    {
+     "id": "one",
+     "label": "One of the two brake bulbs out",
+     "effect": {
+      "element": "lamp",
+      "ohms": 6.86
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the socket",
+     "how": "Circuit on. Meter across the bulb socket terminals.",
+     "expect": "Battery voltage. Voltage but no light = bulb. Voltage to body but not across the socket = bad ground.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "BR_L.+",
+      "black": "BR_L.-",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Two 21 W bulbs, drawn as one. The owner confirmed both bulbs light when braking.",
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "icon": "lamp",
+   "w": 120,
+   "size3": 2.5,
+   "sch": {
+    "x": 980,
+    "y": 120,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "BR_R",
+   "kind": "load",
+   "name": "Right brake lights (outer and inner bulb)",
+   "short": "R brake",
+   "vnum": "22",
+   "location": {
+    "text": "Right rear cluster",
+    "pos": [
+     484,
+     -74,
+     88
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed (Y) from the bulb-failure sensor",
+     "sch": [
+      980,
+      242
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Cluster ground (SB)",
+     "sch": [
+      1090,
+      242
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 3.43,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    },
+    {
+     "id": "one",
+     "label": "One of the two brake bulbs out",
+     "effect": {
+      "element": "lamp",
+      "ohms": 6.86
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the socket",
+     "how": "Circuit on. Meter across the bulb socket terminals.",
+     "expect": "Battery voltage. Voltage but no light = bulb. Voltage to body but not across the socket = bad ground.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "BR_R.+",
+      "black": "BR_R.-",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Two 21 W bulbs, drawn as one. The owner confirmed both bulbs light when braking.",
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "icon": "lamp",
+   "w": 120,
+   "size3": 2.5,
+   "sch": {
+    "x": 980,
+    "y": 220,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "BR_H",
+   "kind": "load",
+   "name": "High-level brake light",
+   "short": "3rd brake light",
+   "vnum": "19",
+   "location": {
+    "text": "Top of the tailgate window, inside",
+    "pos": [
+     476,
+     0,
+     140
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed (1.0 BL-SB) from sensor pin 5",
+     "sch": [
+      980,
+      342
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Ground (SB) in the tailgate",
+     "sch": [
+      1090,
+      342
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 6.86,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the socket",
+     "how": "Circuit on. Meter across the bulb socket terminals.",
+     "expect": "Battery voltage. Voltage but no light = bulb. Voltage to body but not across the socket = bad ground.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "BR_H.+",
+      "black": "BR_H.-",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "REG"
+   ],
+   "icon": "lamp",
+   "w": 120,
+   "size3": 2.5,
+   "sch": {
+    "x": 980,
+    "y": 320,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "IGN3",
+   "kind": "switch",
+   "name": "Ignition switch",
+   "short": "Ignition switch",
+   "vnum": "3",
+   "location": {
+    "text": "Behind the steering column shroud",
+    "pos": [
+     188,
+     34,
+     79
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Battery feed (4.0 R from the junction box)",
+     "sch": [
+      330,
+      472
+     ]
+    },
+    {
+     "id": "15",
+     "name": "15",
+     "fn": "Run and start (2.5 BL): LH 35, EZK 6, coil, power stage, fuse 5",
+     "sch": [
+      420,
+      472
+     ]
+    },
+    {
+     "id": "15I",
+     "name": "15I",
+     "fn": "Run only (4.0 BL-Y): fuses 12 and 13",
+     "sch": [
+      420,
+      502
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "s15",
+     "a": "30",
+     "b": "15",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "crank",
+      "run"
+     ],
+     "label": "15"
+    },
+    {
+     "type": "switch",
+     "id": "s15i",
+     "a": "30",
+     "b": "15I",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "run"
+     ],
+     "label": "15I"
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn15",
+     "label": "Worn contacts on 15 (intermittent stalling)",
+     "effect": {
+      "element": "s15",
+      "ohms_add": 0.8
+     }
+    },
+    {
+     "id": "worn15i",
+     "label": "15I contact burnt (gauges, warning lamps, windows and seat heat dead; engine runs)",
+     "effect": {
+      "element": "s15i",
+      "open": true
+     }
+    },
+    {
+     "id": "stuckon",
+     "label": "Switch contacts stick at ON (X, 15 and 15I stay live with the key out)",
+     "effect": [
+      {
+       "element": "s15",
+       "stuck": true
+      },
+      {
+       "element": "s15i",
+       "stuck": true
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "t15",
+     "title": "Terminal 15 key on",
+     "how": "Back-probe the BL wire, key on.",
+     "expect": "Battery voltage, also while cranking.",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "IGN3.15",
+      "black": "BODY",
+      "state": "on"
+     }
+    }
+   ],
+   "notes": "Key positions (Bentley 390-10, 1990 on): I = X · II = X, 15I, 15 · III (start) = 15, 50. X and 15I drop out while cranking.",
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "T-240"
+   ],
+   "part": "Volvo 9447805 (1990–93)",
+   "w": 90,
+   "sch": {
+    "x": 330,
+    "y": 450,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "F5",
+   "kind": "fuse",
+   "name": "Fuse 5, 16A (turn signals, reverse lights)",
+   "short": "Fuse 5",
+   "vnum": "10/5",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 5 counting from the top. Red ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     54.0
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: ignition 15 (BL)",
+     "sch": [
+      520,
+      472.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.5 BL ×3",
+     "sch": [
+      590,
+      472.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 16,
+     "ohms": 0.006
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F5.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 16,
+   "sch": {
+    "x": 520,
+    "y": 457,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "F13",
+   "kind": "fuse",
+   "name": "Fuse 13, 16A (instruments and warning lamps, heated seats, turn signals)",
+   "short": "Fuse 13",
+   "vnum": "10/13",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 13 counting from the top. Red ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     41.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: ignition 15I, 4.0 BL-Y",
+     "sch": [
+      520,
+      652.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.5 BL-R ×2",
+     "sch": [
+      590,
+      652.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 16,
+     "ohms": 0.006
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F13.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 16,
+   "sch": {
+    "x": 520,
+    "y": 637,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "BFL41",
+   "kind": "load",
+   "name": "Bulb-failure warning lamp",
+   "short": "Bulb-failure lamp",
+   "vnum": "41",
+   "location": {
+    "text": "Instrument cluster, warning-lamp row",
+    "pos": [
+     190,
+     26,
+     96
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Cluster feed (BL-R) from fuse 13",
+     "sch": [
+      700,
+      662
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "BL-Y (cluster 31/12) to bulb-failure sensor pin 7, which grounds it",
+     "sch": [
+      810,
+      662
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 120.0,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the socket",
+     "how": "Circuit on. Meter across the bulb socket terminals.",
+     "expect": "Battery voltage. Voltage but no light = bulb. Voltage to body but not across the socket = bad ground.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "BFL41.+",
+      "black": "BFL41.-",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "icon": "lamp",
+   "w": 120,
+   "size3": 2.5,
+   "sch": {
+    "x": 700,
+    "y": 640,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "INH24",
+   "kind": "switch",
+   "name": "Start inhibitor and reverse-light switch (automatic)",
+   "short": "Start inhibitor",
+   "vnum": "24",
+   "location": {
+    "text": "At the gear selector, under the shift lever cover",
+    "pos": [
+     232,
+     4,
+     42
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "rin",
+     "name": "R in",
+     "fn": "Reverse-light feed from fuse 5 (1.5 BL)",
+     "sch": [
+      700,
+      472
+     ]
+    },
+    {
+     "id": "rout",
+     "name": "R out",
+     "fn": "To the reverse lights (1.0 SB)",
+     "sch": [
+      810,
+      472
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "rev",
+     "a": "rin",
+     "b": "rout",
+     "ohms": 0.02,
+     "when": {
+      "gear": [
+       "R"
+      ]
+     },
+     "label": "R"
+    }
+   ],
+   "faults": [
+    {
+     "id": "revdead",
+     "label": "Reverse contact worn",
+     "effect": {
+      "element": "rev",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "pn",
+     "title": "Crank in N if it will not crank in P",
+     "how": "Move the selector to N and try again, or wiggle the lever in P.",
+     "expect": "If it cranks in N only, adjust or replace the switch (two bolts under the shift cover).",
+     "sources": [
+      "HAYNES"
+     ]
+    }
+   ],
+   "sources": [
+    "H-12-29",
+    "HAYNES",
+    "B-390-50"
+   ],
+   "w": 100,
+   "sch": {
+    "x": 700,
+    "y": 450,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "SRV",
+   "kind": "splice",
+   "name": "Reverse feed splice (SB)",
+   "short": "Reverse feed splice (SB)",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     300,
+     0,
+     30
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      900,
+      472
+     ]
+    }
+   ],
+   "sources": [
+    "REG"
+   ]
+  },
+  {
+   "id": "RV_L",
+   "kind": "load",
+   "name": "Left reverse light",
+   "short": "L reverse",
+   "vnum": "25",
+   "location": {
+    "text": "Left rear cluster, bottom",
+    "pos": [
+     484,
+     74,
+     64
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed (1.0 SB) from the inhibitor switch",
+     "sch": [
+      980,
+      472
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Cluster ground (SB)",
+     "sch": [
+      1090,
+      472
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 6.86,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the socket",
+     "how": "Circuit on. Meter across the bulb socket terminals.",
+     "expect": "Battery voltage. Voltage but no light = bulb. Voltage to body but not across the socket = bad ground.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "RV_L.+",
+      "black": "RV_L.-",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Feed and ground are both SB on the drawing: tell them apart by position in the bulb holder.",
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "icon": "lamp",
+   "w": 120,
+   "size3": 2.5,
+   "sch": {
+    "x": 980,
+    "y": 450,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "RV_R",
+   "kind": "load",
+   "name": "Right reverse light",
+   "short": "R reverse",
+   "vnum": "25",
+   "location": {
+    "text": "Right rear cluster, bottom",
+    "pos": [
+     484,
+     -74,
+     64
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed (1.0 SB) from the inhibitor switch",
+     "sch": [
+      980,
+      572
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Cluster ground (SB)",
+     "sch": [
+      1090,
+      572
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 6.86,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the socket",
+     "how": "Circuit on. Meter across the bulb socket terminals.",
+     "expect": "Battery voltage. Voltage but no light = bulb. Voltage to body but not across the socket = bad ground.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "RV_R.+",
+      "black": "RV_R.-",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "icon": "lamp",
+   "w": 120,
+   "size3": 2.5,
+   "sch": {
+    "x": 980,
+    "y": 550,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "G_TAILL",
+   "kind": "ground",
+   "name": "Tail-light ground, left",
+   "short": "Tail-light ground, left",
+   "location": {
+    "text": "Cargo area side panel by the left tail light",
+    "pos": [
+     470,
+     70,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      1160,
+      200
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_TAILL.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Tail lamp L"
+  },
+  {
+   "id": "G_TAILR",
+   "kind": "ground",
+   "name": "Tail-light ground, right",
+   "short": "Tail-light ground, right",
+   "location": {
+    "text": "Cargo area side panel by the right tail light",
+    "pos": [
+     470,
+     -70,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      1180,
+      300
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_TAILR.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Tail lamp R"
+  },
+  {
+   "id": "G_TGATE",
+   "kind": "ground",
+   "name": "Tailgate ground",
+   "short": "Tailgate ground",
+   "location": {
+    "text": "Inside the tailgate, lower panel behind the trim",
+    "pos": [
+     481,
+     12,
+     86
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      1200,
+      400
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_TGATE.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Tailgate"
+  },
+  {
+   "id": "G_CONS",
+   "kind": "ground",
+   "name": "Floor ground left of the gear lever",
+   "short": "Floor ground left of the gear lever",
+   "location": {
+    "text": "Passenger compartment floor, left of the gear lever, under the dash harness",
+    "pos": [
+     205,
+     12,
+     30
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      640,
+      800
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_CONS.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Headlight relay, bulb-failure sensor, wiper relay, instruments, flasher, defroster, tailgate wiper switch, radio, window switches, horn, cigar lighter, speedometer all ground here.",
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Console floor"
+  }
+ ],
+ "wires": [
+  {
+   "id": "w_batneg",
+   "from": "BAT1.neg",
+   "to": "G_BATT.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     155.0,
+     132
+    ],
+    [
+     155.0,
+     760
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     66
+    ],
+    [
+     55,
+     58.5,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_jb",
+   "from": "BAT1.pos",
+   "to": "JB2.in",
+   "color": "R",
+   "size": 6.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     170.0,
+     102
+    ],
+    [
+     170.0,
+     172
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     55,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     84
+    ],
+    [
+     70,
+     64,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_f7",
+   "from": "JB2.out",
+   "to": "F7.in",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "note": "Always-hot busbar in the fuse block.",
+   "sch": [],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     68,
+     60
+    ],
+    [
+     172,
+     68,
+     60
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ]
+   ]
+  },
+  {
+   "id": "w_f7",
+   "from": "F7.out",
+   "to": "BRSW21.1",
+   "color": "GN-R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "H-12-39",
+    "B-390-50"
+   ],
+   "sch": [],
+   "route": [
+    [
+     172,
+     68,
+     52
+    ],
+    [
+     186,
+     68,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "w_brk",
+   "from": "BRSW21.2",
+   "to": "BFS12.8",
+   "color": "BL-R",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "H-12-39",
+    "B-390-50"
+   ],
+   "sch": [
+    [
+     655.0,
+     172
+    ],
+    [
+     655.0,
+     162
+    ]
+   ],
+   "route": [
+    [
+     182,
+     44,
+     52
+    ],
+    [
+     182,
+     50,
+     52
+    ]
+   ]
+  },
+  {
+   "id": "w_bfsg",
+   "from": "BFS12.31",
+   "to": "G_CONS.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     670,
+     192
+    ],
+    [
+     670,
+     800
+    ]
+   ],
+   "route": [
+    [
+     184,
+     50,
+     58
+    ],
+    [
+     184,
+     37,
+     58
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     205,
+     8,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_br_l",
+   "from": "BFS12.10",
+   "to": "BR_L.+",
+   "color": "Y-GR",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "sch": [
+    [
+     955.0,
+     162
+    ],
+    [
+     955.0,
+     142
+    ]
+   ],
+   "route": [
+    [
+     184,
+     50,
+     58
+    ],
+    [
+     184,
+     37,
+     58
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     400,
+     72,
+     30
+    ],
+    [
+     450,
+     72,
+     50
+    ],
+    [
+     477,
+     73,
+     92
+    ],
+    [
+     477,
+     74,
+     92
+    ],
+    [
+     477,
+     74,
+     88
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ]
+   ]
+  },
+  {
+   "id": "w_br_r",
+   "from": "BFS12.11",
+   "to": "BR_R.+",
+   "color": "Y",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "sch": [
+    [
+     965.0,
+     192
+    ],
+    [
+     965.0,
+     242
+    ]
+   ],
+   "route": [
+    [
+     184,
+     50,
+     58
+    ],
+    [
+     184,
+     37,
+     58
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     184,
+     -74,
+     27
+    ],
+    [
+     300,
+     -74,
+     27
+    ],
+    [
+     400,
+     -72,
+     30
+    ],
+    [
+     450,
+     -72,
+     50
+    ],
+    [
+     478,
+     -60,
+     58
+    ],
+    [
+     484,
+     -60,
+     58
+    ],
+    [
+     484,
+     -74,
+     58
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQR",
+     "RCR"
+    ]
+   ]
+  },
+  {
+   "id": "w_br_h",
+   "from": "BFS12.5",
+   "to": "BR_H.+",
+   "color": "BL-SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "REG"
+   ],
+   "sch": [
+    [
+     955.0,
+     222
+    ],
+    [
+     955.0,
+     342
+    ]
+   ],
+   "route": [
+    [
+     184,
+     50,
+     58
+    ],
+    [
+     184,
+     37,
+     58
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     160,
+     76,
+     92
+    ],
+    [
+     196,
+     77,
+     119.5
+    ],
+    [
+     229,
+     74,
+     139.5
+    ],
+    [
+     350,
+     73,
+     140
+    ],
+    [
+     440,
+     71,
+     140
+    ],
+    [
+     470,
+     71,
+     140
+    ],
+    [
+     471,
+     30,
+     140.5
+    ],
+    [
+     472,
+     -40,
+     141.5
+    ],
+    [
+     472,
+     -40,
+     140
+    ],
+    [
+     476,
+     -40,
+     140
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "RFL2",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_ign",
+   "from": "JB2.out",
+   "to": "IGN3.30",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     290,
+     172
+    ],
+    [
+     290,
+     472
+    ]
+   ],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     34,
+     76
+    ],
+    [
+     184,
+     34,
+     79
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_15",
+   "from": "IGN3.15",
+   "to": "F5.in",
+   "color": "BL",
+   "size": 2.5,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     188,
+     37,
+     79
+    ],
+    [
+     188,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     68,
+     60
+    ],
+    [
+     172,
+     68,
+     60
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ]
+   ]
+  },
+  {
+   "id": "w_15i_f13",
+   "from": "IGN3.15I",
+   "to": "F13.in",
+   "color": "BL-Y",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     470.0,
+     502
+    ],
+    [
+     470.0,
+     652.0
+    ]
+   ],
+   "route": [
+    [
+     188,
+     37,
+     79
+    ],
+    [
+     188,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     172,
+     72,
+     32
+    ],
+    [
+     172,
+     68,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_bfl",
+   "from": "F13.out",
+   "to": "BFL41.+",
+   "color": "BL-R",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-51"
+   ],
+   "sch": [
+    [
+     645.0,
+     652.0
+    ],
+    [
+     645.0,
+     662
+    ]
+   ],
+   "route": [
+    [
+     168,
+     68,
+     41.2
+    ],
+    [
+     168,
+     72,
+     41.2
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     190,
+     37,
+     76
+    ],
+    [
+     190,
+     26,
+     76
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_bfl_s",
+   "from": "BFL41.-",
+   "to": "BFS12.7",
+   "color": "BL-Y",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-51",
+    "REG"
+   ],
+   "sch": [
+    [
+     870.0,
+     662
+    ],
+    [
+     870.0,
+     252
+    ]
+   ],
+   "route": [
+    [
+     184,
+     26,
+     96
+    ],
+    [
+     184,
+     37,
+     96
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     182,
+     37,
+     76
+    ],
+    [
+     182,
+     50,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "w_f5_rev",
+   "from": "F5.out",
+   "to": "INH24.rin",
+   "color": "BL",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "REG",
+    "B-390-51"
+   ],
+   "sch": [],
+   "route": [
+    [
+     172,
+     70,
+     54.0
+    ],
+    [
+     168,
+     70,
+     54.0
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     240,
+     12,
+     27
+    ],
+    [
+     232,
+     12,
+     27
+    ],
+    [
+     232,
+     4,
+     27
+    ]
+   ],
+   "harness": [
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ]
+   ]
+  },
+  {
+   "id": "w_rev",
+   "from": "INH24.rout",
+   "to": "SRV.j",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     240,
+     4,
+     42
+    ],
+    [
+     240,
+     12,
+     42
+    ],
+    [
+     240,
+     12,
+     27
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     330,
+     30,
+     22
+    ],
+    [
+     330,
+     30,
+     30
+    ],
+    [
+     300,
+     30,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "FLC",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ]
+   ]
+  },
+  {
+   "id": "w_rv_l",
+   "from": "SRV.j",
+   "to": "RV_L.+",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     300,
+     0,
+     22
+    ],
+    [
+     330,
+     0,
+     22
+    ],
+    [
+     330,
+     30,
+     22
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     400,
+     72,
+     30
+    ],
+    [
+     450,
+     72,
+     50
+    ],
+    [
+     478,
+     60,
+     58
+    ],
+    [
+     484,
+     60,
+     58
+    ],
+    [
+     484,
+     60,
+     64
+    ]
+   ],
+   "harness": [
+    [
+     "UB1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ]
+   ]
+  },
+  {
+   "id": "w_rv_r",
+   "from": "SRV.j",
+   "to": "RV_R.+",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     940.0,
+     472
+    ],
+    [
+     940.0,
+     572
+    ]
+   ],
+   "route": [
+    [
+     300,
+     0,
+     22
+    ],
+    [
+     330,
+     0,
+     22
+    ],
+    [
+     330,
+     30,
+     22
+    ],
+    [
+     300,
+     74,
+     27
+    ],
+    [
+     400,
+     72,
+     30
+    ],
+    [
+     450,
+     72,
+     50
+    ],
+    [
+     478,
+     60,
+     58
+    ],
+    [
+     480,
+     0,
+     58
+    ],
+    [
+     478,
+     -60,
+     58
+    ],
+    [
+     484,
+     -60,
+     58
+    ],
+    [
+     484,
+     -60,
+     64
+    ]
+   ],
+   "harness": [
+    [
+     "UB1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ]
+   ]
+  },
+  {
+   "id": "w_br_l_g",
+   "from": "BR_L.-",
+   "to": "G_TAILL.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1125.0,
+     142
+    ],
+    [
+     1125.0,
+     200
+    ]
+   ],
+   "route": [
+    [
+     484,
+     70,
+     88
+    ],
+    [
+     470,
+     70,
+     88
+    ]
+   ]
+  },
+  {
+   "id": "w_br_r_g",
+   "from": "BR_R.-",
+   "to": "G_TAILR.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1135.0,
+     242
+    ],
+    [
+     1135.0,
+     300
+    ]
+   ],
+   "route": [
+    [
+     484,
+     -70,
+     88
+    ],
+    [
+     470,
+     -70,
+     88
+    ]
+   ]
+  },
+  {
+   "id": "w_br_h_g",
+   "from": "BR_H.-",
+   "to": "G_TGATE.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1145.0,
+     342
+    ],
+    [
+     1145.0,
+     400
+    ]
+   ],
+   "route": [
+    [
+     476,
+     0,
+     141.5
+    ],
+    [
+     472,
+     0,
+     141.5
+    ],
+    [
+     472,
+     -40,
+     141.5
+    ],
+    [
+     473,
+     -61,
+     139
+    ],
+    [
+     482,
+     -63.5,
+     98
+    ],
+    [
+     481.5,
+     20,
+     90
+    ],
+    [
+     481,
+     20,
+     90
+    ],
+    [
+     481,
+     20,
+     86
+    ]
+   ],
+   "harness": [
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ]
+   ]
+  },
+  {
+   "id": "w_rv_l_g",
+   "from": "RV_L.-",
+   "to": "G_TAILL.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1125.0,
+     472
+    ],
+    [
+     1125.0,
+     200
+    ]
+   ],
+   "route": [
+    [
+     484,
+     70,
+     64
+    ],
+    [
+     484,
+     70,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "w_rv_r_g",
+   "from": "RV_R.-",
+   "to": "G_TAILR.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1135.0,
+     572
+    ],
+    [
+     1135.0,
+     300
+    ]
+   ],
+   "route": [
+    [
+     484,
+     -70,
+     64
+    ],
+    [
+     484,
+     -70,
+     70
+    ]
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "t_brk",
+   "label": "Brake lights: fuse 7 → switch → sensor → bulbs",
+   "for": [
+    "BR_L",
+    "BR_R",
+    "BR_H",
+    "BRSW21"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_jb",
+    "JB2",
+    "w_jb_f7",
+    "F7",
+    "w_f7",
+    "BRSW21",
+    "w_brk",
+    "BFS12",
+    "w_br_l",
+    "BR_L",
+    "w_br_l_g",
+    "G_TAILL",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_rev",
+   "label": "Reverse lights: fuse 5 → inhibitor switch (R) → bulbs",
+   "for": [
+    "RV_L",
+    "RV_R"
+   ],
+   "steps": [
+    "BAT1",
+    "JB2",
+    "w_jb_ign",
+    "IGN3",
+    "w_15",
+    "F5",
+    "w_f5_rev",
+    "INH24",
+    "w_rev",
+    "SRV",
+    "w_rv_l",
+    "RV_L",
+    "w_rv_l_g",
+    "G_TAILL"
+   ]
+  }
+ ],
+ "watch": [
+  "BR_L",
+  "BR_R",
+  "BR_H",
+  "RV_L",
+  "BFL41",
+  "F7"
+ ],
+ "mystery_pool": [
+  "F7.blown",
+  "BRSW21.misadj",
+  "BRSW21.stuckon",
+  "BFS12.brake",
+  "BR_L.bulb",
+  "G_TAILR.corroded",
+  "INH24.revdead",
+  "w_brk.open",
+  "G_TGATE.loose"
+ ],
+ "labels3d": [
+  "BRSW21",
+  "BFS12",
+  "BR_L",
+  "BR_R",
+  "BR_H",
+  "RV_L",
+  "INH24",
+  "F7"
+ ],
+ "scenarios": [
+  {
+   "id": "br_sw",
+   "circuit": "brake_reverse",
+   "title": "No brake lights after pedal work",
+   "complaint": "Brake lights stopped working after replacing the pedal bushing.",
+   "faults": [
+    "BRSW21.misadj"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BR_L",
+     "expect": false
+    }
+   ],
+   "cause": "The brake light switch at the pedal is out of adjustment.",
+   "checks": [
+    "Voltage across the switch with the pedal pressed: 0 V = closed. Adjust it."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: brake lights not working",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/brake-lights-not-working-115187/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "on"
+   }
+  },
+  {
+   "id": "br_stuck",
+   "circuit": "brake_reverse",
+   "title": "Brake lights stay on, battery flat",
+   "complaint": "Someone told you the brake lights are always on. Battery dead the next morning.",
+   "faults": [
+    "BRSW21.stuckon"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BR_L",
+     "expect": true
+    }
+   ],
+   "cause": "The brake light switch is stuck closed or the pedal stop has broken.",
+   "checks": [
+    "Pull the switch plug: lights go out = switch."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: brake lights not working",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/brake-lights-not-working-115187/"
+    },
+    {
+     "title": "VolvoForums: basic battery drain troubleshooting",
+     "url": "https://volvoforums.com/forum/volvo-850-16/basic-battery-drain-troubleshooting-101-a-42655/"
+    }
+   ],
+   "state": "off",
+   "ctl": {
+    "brake": "off"
+   }
+  },
+  {
+   "id": "br_bfs",
+   "circuit": "brake_reverse",
+   "title": "No brake lights, fuse and bulbs fine",
+   "complaint": "No brake lights at all. Fuse 7 is good, the bulbs are good, and the switch clicks.",
+   "faults": [
+    "BFS12.brake"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BR_L",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "BR_H",
+     "expect": false
+    }
+   ],
+   "cause": "The brake reed coil in the bulb-failure sensor has burnt open. Every brake light goes through it.",
+   "checks": [
+    "Voltage into and out of the sensor on the brake circuit with the pedal down.",
+    "Replace the sensor or bridge it."
+   ],
+   "sources": [
+    {
+     "title": "Brickboard: 1990 240 DL wagon bulb failure problem",
+     "url": "https://www.brickboard.com/RWD/volvo/950156/220/240/260/280/1990_240_dl_wagon_bulb_failure_problem.html"
+    },
+    {
+     "title": "VolvoForums: brake lights not working",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/brake-lights-not-working-115187/"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: instruments",
+     "url": "https://www.volvoclub.org.uk/faq/ElectricalInstruments.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "on"
+   }
+  },
+  {
+   "id": "br_f7",
+   "circuit": "brake_reverse",
+   "title": "No brake lights, fuse 7 blown",
+   "complaint": "No brake lights. Fuse 7 is blown.",
+   "faults": [
+    "F7.blown"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BR_L",
+     "expect": false
+    }
+   ],
+   "cause": "Fuse 7 feeds the brake light switch.",
+   "checks": [
+    "Find the short before fitting a new fuse: check the third brake light lead in the tailgate."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: brake lights not working",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/brake-lights-not-working-115187/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "on"
+   }
+  },
+  {
+   "id": "br_third",
+   "circuit": "brake_reverse",
+   "title": "Third brake light out",
+   "complaint": "The high-level brake light is dead. The others work.",
+   "faults": [
+    "w_br_h.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BR_H",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "BR_L",
+     "expect": true,
+     "same": true
+    }
+   ],
+   "cause": "Broken wire in the tailgate harness where it flexes through the hinge.",
+   "checks": [
+    "Check the boot at the hinge. Voltage at the lamp plug with the pedal down."
+   ],
+   "sources": [
+    {
+     "title": "Matthew's Volvo Site: 240 tailgate chomped my wires",
+     "url": "https://www.matthewsvolvosite.com/volvo-240-tailgate-chomped-my-wires/"
+    },
+    {
+     "title": "VolvoForums: 1986 245 tailgate hinge wiring",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/1986-245-tailgate-hinge-wiring-49759/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "on"
+   }
+  },
+  {
+   "id": "br_rev",
+   "circuit": "brake_reverse",
+   "title": "No reverse lights",
+   "complaint": "Reverse lights don't come on in R. Bulbs are good.",
+   "faults": [
+    "INH24.revdead"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "RV_L",
+     "expect": false
+    }
+   ],
+   "cause": "The reverse contact in the start inhibitor switch is worn. The same switch also controls starting.",
+   "checks": [
+    "Voltage out of the switch reverse contact in R."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "gear": "R",
+    "brake": "off"
+   }
+  },
+  {
+   "id": "br_gnd",
+   "circuit": "brake_reverse",
+   "title": "Left brake light weak",
+   "complaint": "The left brake light is dimmer than the right.",
+   "faults": [
+    "G_TAILL.corroded"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "BR_L.+",
+      "BR_L.-"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "Corroded ground at the left tail lamp cluster.",
+   "checks": [
+    "Voltage drop on the ground side with the pedal down."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: Volvo 240 wagon taillights",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/volvo-240-wagon-taillights-3485/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "on"
+   }
+  },
+  {
+   "id": "bf_brake",
+   "circuit": "brake_reverse",
+   "title": "Bulb-failure lamp comes on when braking",
+   "complaint": "The bulb-failure lamp in the cluster lights every time you press the brake pedal.",
+   "faults": [
+    "BR_R.one"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BFL41",
+     "expect": true
+    },
+    {
+     "kind": "run",
+     "what": "BR_R",
+     "expect": true,
+     "same": true
+    }
+   ],
+   "cause": "One of the two brake bulbs on the right is out. The other still lights, so it is easy to miss. The bulb-failure sensor compares left and right brake current and lights the lamp when they differ.",
+   "checks": [
+    "Walk round with someone pressing the pedal. Check bulb wattage too: a wrong-wattage bulb trips the sensor."
+   ],
+   "sources": [
+    {
+     "title": "Brickboard: 1990 240 DL wagon bulb failure problem",
+     "url": "https://www.brickboard.com/RWD/volvo/950156/220/240/260/280/1990_240_dl_wagon_bulb_failure_problem.html"
+    },
+    {
+     "title": "VolvoForums: brake lights not working",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/brake-lights-not-working-115187/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "on"
+   }
+  },
+  {
+   "id": "bf_false",
+   "circuit": "brake_reverse",
+   "title": "Bulb-failure lamp on, every bulb works",
+   "complaint": "The bulb-failure lamp stays on, but every bulb has been checked and replaced.",
+   "faults": [
+    "BFS12.false"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BFL41",
+     "expect": true
+    }
+   ],
+   "cause": "The bulb-failure sensor itself has failed (or a bulb socket ground is poor, which looks the same to the sensor).",
+   "checks": [
+    "Clean the tail-light grounds first. Then unplug the sensor: the lamp goes out = sensor."
+   ],
+   "sources": [
+    {
+     "title": "Brickboard: 1990 240 DL wagon bulb failure problem",
+     "url": "https://www.brickboard.com/RWD/volvo/950156/220/240/260/280/1990_240_dl_wagon_bulb_failure_problem.html"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: instruments",
+     "url": "https://www.volvoclub.org.uk/faq/ElectricalInstruments.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "brake": "off"
+   }
+  }
+ ]
+}
