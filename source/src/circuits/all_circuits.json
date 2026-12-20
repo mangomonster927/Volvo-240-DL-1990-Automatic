@@ -36270,13 +36270,14 @@
    "id": "w_x_f1",
    "from": "IGN3.X",
    "to": "F1.in",
-   "color": "Y-SB",
+   "color": "Y",
    "size": 4.0,
    "layer": "factory",
    "sources": [
-    "B-390-10"
+    "B-390-10",
+    "B-390-50"
    ],
-   "confidence": "feed colour estimated",
+   "note": "Drawn straight to fuse 1 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 1 inside the block.",
    "sch": [],
    "route": [
     [
@@ -42163,13 +42164,14 @@
    "id": "w_x_f3",
    "from": "IGN3.X",
    "to": "F3.in",
-   "color": "W-SB",
+   "color": "Y",
    "size": 4.0,
    "layer": "factory",
    "sources": [
-    "B-390-10"
+    "B-390-10",
+    "B-390-50"
    ],
-   "confidence": "feed estimated",
+   "note": "Drawn straight to fuse 3 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 3 inside the block.",
    "sch": [],
    "route": [
     [
@@ -42295,13 +42297,12 @@
    "from": "FSW76.3",
    "to": "BLW75.+",
    "color": "BL",
-   "size": 2.5,
+   "size": 1.0,
    "layer": "factory",
    "sources": [
     "B-390-50",
     "HAYNES"
    ],
-   "confidence": "size estimated",
    "sch": [
     [
      3920,
@@ -42391,12 +42392,11 @@
    "from": "BRES76.out",
    "to": "BLW75.+",
    "color": "GN",
-   "size": 1.5,
+   "size": 1.0,
    "layer": "factory",
    "sources": [
     "B-390-50"
    ],
-   "confidence": "colour estimated",
    "sch": [],
    "route": [
     [
@@ -42412,7 +42412,7 @@
    "from": "BLW75.-",
    "to": "G_CONR.lug",
    "color": "SB",
-   "size": 2.5,
+   "size": 1.0,
    "layer": "factory",
    "sources": [
     "B-390-50",

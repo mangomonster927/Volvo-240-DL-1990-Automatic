@@ -71,7 +71,7 @@ def rear_wiper():
     c.add('RWP84', (1060, 140), w=120)
     c.add('G_TGATE', (1240, 520)); c.add('G_CARGO', (1240, 220)); c.add('G_CONS', (860, 640))
     W = c.wire
-    W('IGN3.X', 'F1.in', 'Y-SB', 4.0, id='w_x_f1', src=('B-390-10',), conf='feed colour estimated')
+    W('IGN3.X', 'F1.in', 'Y', 4.0, id='w_x_f1', src=('B-390-10', 'B-390-50'), note='Drawn straight to fuse 1 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 1 inside the block.')
     W('F1.out', 'S_F1.j', 'Y-SB', 1.5, id='w_f1', src=('B-390-52',))
     W('S_F1.j', 'RWS82.15', 'Y-SB', 1.0, id='w_s1_sw', src=('B-390-52', 'PDF'))
     W('S_F1.j', 'IR163.15', 'Y-SB', 1.0, id='w_s1_ir', src=('B-390-52',))
@@ -108,7 +108,7 @@ def horn_lighter():
     c.add('G_302', (960, 520))
     W = c.wire
     W('IGN3.X', 'F2.in', 'Y', 4.0, id='w_x_f2', src=('B-390-10',))
-    W('IGN3.X', 'F1.in', 'Y-SB', 4.0, id='w_x_f1', src=('B-390-10',), conf='feed colour estimated')
+    W('IGN3.X', 'F1.in', 'Y', 4.0, id='w_x_f1', src=('B-390-10', 'B-390-50'), note='Drawn straight to fuse 1 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 1 inside the block.')
     W('F2.out', 'S_F2.j', 'Y', 1.5, id='w_f2', src=('H-12-34',))
     W('S_F2.j', 'HORN_L.+', 'Y', 1.5, id='w_hl', src=('H-12-34',)); W('S_F2.j', 'HORN_R.+', 'Y', 1.5, id='w_hr', src=('H-12-34',))
     W('HORN_L.-', 'SH.j', 'SB', 1.5, id='w_hl_sw', src=('H-12-34',)); W('HORN_R.-', 'SH.j', 'SB', 1.5, id='w_hr_sw', src=('H-12-34',))
