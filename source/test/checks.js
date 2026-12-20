@@ -1,4 +1,8 @@
 module.exports = [
+  // whole-car view: circuits that share parts are joined by id; unrelated circuits must stay apart
+  { c: 'all_circuits', name: 'right turn lamps dark with key on and stalk off', state: 'on', ctl: { turn: 'off', hazard: 'off' }, run: 'TF_R', expect: false },
+  { c: 'all_circuits', name: 'right rear turn lamp dark with key on and stalk off', state: 'run', ctl: { turn: 'off', hazard: 'off' }, run: 'TR_R', expect: false },
+  { c: 'all_circuits', name: 'windows still work in the whole-car view', state: 'on', ctl: { win: 'fl_up' }, run: 'WM_FL', expect: true },
   { c: 'power_start', name: 'starter turns in P while cranking', state: 'crank', ctl: { gear: 'P' }, run: 'M7', expect: true },
   { c: 'power_start', name: 'no crank in D', state: 'crank', ctl: { gear: 'D' }, run: 'M7', expect: false },
   { c: 'power_start', name: 'battery holds above 9.5 V cranking', state: 'crank', ctl: { gear: 'P' }, v: ['BAT1.pos', 'BAT1.neg'], expect: [9.5, 12.3] },

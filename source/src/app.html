@@ -100,6 +100,8 @@ svg text.h{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejo
 .flow{fill:none;stroke:var(--amp);stroke-width:2.2;stroke-dasharray:3 9;stroke-linecap:round;animation:fl .9s linear infinite}
 .flow.rev{animation-direction:reverse}
 @keyframes fl{to{stroke-dashoffset:-12}}
+[role=button]:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flow.still{animation:none}/* whole-car view: animating hundreds of dashed wires repaints the whole sheet every frame */
 .spin{animation:sp 1s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow,.spin{animation:none}}
@@ -264,10 +266,10 @@ function shMap(){const ids=SYS.map(c=>c.meta.id);let mx=1;const M={};for(const a
   return `<div class="shmap"><table><thead><tr><th></th>${ids.map(b=>`<th><span>${shEsc(shShort(b))}</span></th>`).join('')}</tr></thead><tbody>${ids.map(a=>`<tr><th>${shEsc(shShort(a))}</th>${ids.map(b=>cell(a,b)).join('')}</tr>`).join('')}</tbody></table></div>`}
 function shFuses(){const F=[];for(const c of SYS)for(const x of c.components)if(x.kind==='fuse'&&!F.some(f=>f.id===x.id))F.push(x);
   const num=x=>parseInt(x.id.slice(1))||999;F.sort((a,b)=>num(a)-num(b));
-  return `<table class="shfuse"><thead><tr><th>Fuse</th><th>Amps</th><th>Feeds</th></tr></thead><tbody>${F.map(f=>`<tr><td><a class="lnk3" data-shpart="${f.id}">${shEsc(f.short||f.name)}</a></td><td>${f.rating_a||''}</td><td>${SYS.filter(c=>c.components.some(x=>x.id===f.id)).map(c=>shEsc(shShort(c.meta.id))).join(', ')}</td></tr>`).join('')}</tbody></table>`}
+  return `<table class="shfuse"><thead><tr><th>Fuse</th><th>Amps</th><th>Feeds</th></tr></thead><tbody>${F.map(f=>`<tr><td><a role="button" tabindex="0" class="lnk3" data-shpart="${f.id}">${shEsc(f.short||f.name)}</a></td><td>${f.rating_a||''}</td><td>${SYS.filter(c=>c.components.some(x=>x.id===f.id)).map(c=>shEsc(shShort(c.meta.id))).join(', ')}</td></tr>`).join('')}</tbody></table>`}
 function shPart(id,from){const sys=OV.shared[id]||SYS.filter(c=>shEnt(c.meta.id,id)).map(c=>c.meta.id);
   let h=`<h3>${shEsc(shName(id))} <span class="badge">${shKind(id)}</span></h3><p>Used by ${sys.length} system${sys.length>1?'s':''}. Here is what each of its faults does in every one of them, so you can see which symptoms show up together.</p>`;
-  h+=`<ul class="conn">${sys.map(c=>`<li><a data-shopen="${c}|${id}">${shEsc(shShort(c))}${shUse(c,id)?' · '+shEsc(shUse(c,id)):''}</a></li>`).join('')}</ul>`;
+  h+=`<ul class="conn">${sys.map(c=>`<li><a role="button" tabindex="0" data-shopen="${c}|${id}">${shEsc(shShort(c))}${shUse(c,id)?' · '+shEsc(shUse(c,id)):''}</a></li>`).join('')}</ul>`;
   for(const fid of shFaults(id)){const rows=sys.map(c=>[c,shEff(fid,c)]).filter(x=>x[1].length);
     h+=`<div class="test"><h4>${shEsc(OV.labels[fid])}</h4>${rows.length?`<div class="sheff">${rows.map(([c,e])=>`<span class="m">${shEsc(shShort(c))}</span><span>${e.join('<br>')}</span>`).join('')}</div>`:'<p class="note">No visible change anywhere.</p>'}
       ${rows.length?`<button class="lnk" data-shtry="${(rows.find(r=>r[0]===from)||rows[0])[0]}|${fid}|${id}">Try it</button>`:''}</div>`}
@@ -324,6 +326,8 @@ function triSteps(s){const c=SYSBY[s.cid];if(!c)return new Set();let tr=c.traces
   const st=new Set([s.part]);for(const t of tr)for(const x of t.steps)if(!EVERY.has(x)&&x!=='BODY')st.add(x);return st}
 function openCircuit(cid,selId){cid=(cid||'').replace(/-/g,'_');const D=ALL.circuits.find(c=>c.meta.id===cid)||ALL.circuits[0];GLOBAL.gen++;
   document.getElementById('app').innerHTML=TPL;try{history.replaceState(null,'','#'+D.meta.id.replace(/_/g,'-'))}catch(e){}boot(D,selId);window.scrollTo(0,0)}
+/* links and chips drawn as <a>/<span> act as buttons: let Enter and Space press them, like a real <button> */
+addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('[role=button]:not(button)')){e.preventDefault();t.click()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).replace(/-/g,'_');if(h&&h!==window.__app?.D.meta.id&&ALL.circuits.some(c=>c.meta.id===h))openCircuit(h)});
 function boot(D,selId){
 const GEN=GLOBAL.gen;
@@ -574,7 +578,7 @@ function render2D(){
           `<g class="jump" data-jump="${esc(far.split('.')[0])}" data-w="${w.id}"><rect x="${tx}" y="${ty}" width="${tw}" height="22" rx="11" fill="var(--chip)" stroke="${isSel||B?'var(--acc)':'var(--line)'}" stroke-width="1.5"/><text x="${tx+tw/2}" y="${ty+15.5}" font-size="12" text-anchor="middle">${esc(t)} ↗</text></g><polyline points="${pp}" fill="none" stroke="transparent" stroke-width="16"/>`}
       h+=`<g class="ent ${isSel?'sel':''} ${inH(w.id)?'':'dim'}" data-id="${w.id}">${g}</g>`;continue}
     const p=ptsStr(wirePts2(w)),[a,b]=w.color.split('-'),i=elI(w.id),isSel=sel===w.id,B=bold(w.id);let sw=w.size>=10?6:w.size>=4?4.6:w.size>=2.5?4:3.2;if(B)sw+=2;
-    h+=`<g class="ent ${isSel?'sel':''} ${inH(w.id)?'':'dim'}" data-id="${w.id}">`+(B?`<polyline class="hlglow" points="${p}" stroke-width="${sw+14}"/>`:'')+`<polyline points="${p}" fill="none" stroke="${isSel?'var(--acc)':'var(--case)'}" stroke-width="${sw+(isSel?5:2)}" stroke-linejoin="round" ${w.layer==='owner_mod'?'stroke-dasharray="10 5"':''}/><polyline points="${p}" fill="none" stroke="${COLS[a]}" stroke-width="${sw}" stroke-linejoin="round"/>`+(b?`<polyline points="${p}" fill="none" stroke="${COLS[b]}" stroke-width="${sw}" stroke-dasharray="7 7" stroke-linejoin="round"/>`:'')+(Math.abs(i)>0.02?`<polyline class="flow ${i<0?'rev':''}" points="${p}"/>`:'')+`<polyline points="${p}" fill="none" stroke="transparent" stroke-width="16"/></g>`}
+    h+=`<g class="ent ${isSel?'sel':''} ${inH(w.id)?'':'dim'}" data-id="${w.id}">`+(B?`<polyline class="hlglow" points="${p}" stroke-width="${sw+14}"/>`:'')+`<polyline points="${p}" fill="none" stroke="${isSel?'var(--acc)':'var(--case)'}" stroke-width="${sw+(isSel?5:2)}" stroke-linejoin="round" ${w.layer==='owner_mod'?'stroke-dasharray="10 5"':''}/><polyline points="${p}" fill="none" stroke="${COLS[a]}" stroke-width="${sw}" stroke-linejoin="round"/>`+(b?`<polyline points="${p}" fill="none" stroke="${COLS[b]}" stroke-width="${sw}" stroke-dasharray="7 7" stroke-linejoin="round"/>`:'')+(Math.abs(i)>0.02?`<polyline class="flow ${i<0?'rev':''} ${D.meta.view==='all'&&!B?'still':''}" points="${p}"/>`:'')+`<polyline points="${p}" fill="none" stroke="transparent" stroke-width="16"/></g>`}
   for(const c of D.components)h+=`<g class="ent ${sel===c.id?'sel':''} ${inH(c.id)?'':'dim'}" data-id="${c.id}">${compSVG(c)}</g>`;
   for(const c of D.components){if(c.kind==='splice'||c.kind==='ground'||c.kind==='connector')continue;for(const p of c.pins)h+=`<circle cx="${p.sch[0]}" cy="${p.sch[1]}" r="3.2" fill="var(--ink)" class="${inH(c.id)?'':'dim'}"/>`}
   if(valMode!=='off'){const lab=(x,y,t,an='start')=>t?`<text class="val" x="${x}" y="${y}" text-anchor="${an}">${esc(t)}</text>`:'';
@@ -638,7 +642,7 @@ $('#qres').addEventListener('pointerdown',e=>{const b=e.target.closest('button')
 $('#q').addEventListener('blur',()=>setTimeout(()=>$('#qres').hidden=true,150));
 
 /* ---------- strip ---------- */
-function strip(){const ch=[];const c=(lbl,on,bad,id)=>ch.push(`<span class="chip ${on?'on':''} ${bad?'bad':''}" data-go="${id}"><i></i>${esc(lbl)}</span>`);
+function strip(){const ch=[];const c=(lbl,on,bad,id)=>ch.push(`<span role="button" tabindex="0" class="chip ${on?'on':''} ${bad?'bad':''}" data-go="${id}"><i></i>${esc(lbl)}</span>`);
   const WORD={lamp:'lit',motor:'running',pump:'running',heater:'heating',horn:'sounding',solenoid:'pulled in',clutch:'engaged'};
   for(const id of D.watch||[]){const x=C[id];if(!x)continue;
     if(x.kind==='fuse'){const b=R.blown[id+':elem']||(!mystery&&faults.has(id+'.blown'));c(x.short+(mystery&&!b?' ?':b?' blown':' ok'),false,b,id);continue}
@@ -646,9 +650,9 @@ function strip(){const ch=[];const c=(lbl,on,bad,id)=>ch.push(`<span class="chip
     if(x.kind==='alternator'){const e=R.E.find(e=>e.id===id+':gen');const i=e?elI(e.id):0;const on=e&&R.closed(e)&&i>0.5;c(x.short+(on?' charging '+i.toFixed(0)+' A':' not charging'),on,state==='run'&&!on,id);continue}
     const e=actEl(id);const on=running(id);const v=e?Math.abs((R.v(e.a)||0)-(R.v(e.b)||0)):0;
     c(x.short+' '+(on?(WORD[x.icon||x.kind]||'on'):v>1?'weak at '+v.toFixed(1)+' V':'off'),on,!on&&v>1,id)}
-  ch.push(`<span class="chip ${faults.size?'bad':''}" data-act="faults"><i></i>${mystery?(scen?'Problem active':'Hidden fault active'):faults.size+' fault'+(faults.size===1?'':'s')}</span>`);
-  if(faults.size)ch.push(`<span class="chip act" data-act="${mystery?'reveal':'clear'}">${mystery?'Reveal':'Clear faults'}</span>`);
-  if((D.mystery_pool||[]).length)ch.push(`<span class="chip act" data-act="mystery">Mystery fault</span>`);
+  ch.push(`<span role="button" tabindex="0" class="chip ${faults.size?'bad':''}" data-act="faults"><i></i>${mystery?(scen?'Problem active':'Hidden fault active'):faults.size+' fault'+(faults.size===1?'':'s')}</span>`);
+  if(faults.size)ch.push(`<span role="button" tabindex="0" class="chip act" data-act="${mystery?'reveal':'clear'}">${mystery?'Reveal':'Clear faults'}</span>`);
+  if((D.mystery_pool||[]).length)ch.push(`<span role="button" tabindex="0" class="chip act" data-act="mystery">Mystery fault</span>`);
   $('#strip').innerHTML=ch.join('')}
 $('#strip').onclick=e=>{const t=e.target.closest('.chip');if(!t)return;
   if(t.dataset.go)return select(t.dataset.go);const a=t.dataset.act;
@@ -668,22 +672,22 @@ function stepReading(id){
   return c.pins.slice(0,2).map(p=>fmtV(vOf(c.id+'.'+p.id))).join(' → ')}
 const stepBad=id=>!mystery&&[...faults].some(f=>FBYID[f]&&FBYID[f].owner===id);
 function connList(){if(!HL)return '';const ids=[...HL].filter(id=>id!==sel&&!W[id]&&!(C[id]&&C[id].kind==='splice'));if(!ids.length)return '';
-  return `<h3>Connected to</h3><ul class="conn">${ids.map(id=>`<li><a data-sel="${id}">${esc(entShort(id))}</a></li>`).join('')}</ul>`}
+  return `<h3>Connected to</h3><ul class="conn">${ids.map(id=>`<li><a role="button" tabindex="0" data-sel="${id}">${esc(entShort(id))}</a></li>`).join('')}</ul>`}
 function scenCard(){if(!scen)return '';
   return `<div class="scen"><div class="kind">Problem to solve${scenShow?' · cause shown':''}</div><h3>${esc(scen.title)}</h3><p>“${esc(scen.complaint)}”</p>`+
   (scenShow?`<h4>Cause</h4><p>${esc(scen.cause)}</p><h4>How to find it</h4><ol>${scen.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><p class="src">Reported in: ${scen.sources.map(x=>x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)).join(' · ')}</p><button class="big ghost" data-scenend="1">End this problem</button>`
   :`<p class="note">The fault is hidden. Use the meter (Show values, part tests, Follow the whole circuit) to find it, then press Reveal in the bar above.</p><button class="big ghost" data-scenrev="1">Give up and show the cause</button>`)+`<p class="note" style="margin-top:8px">Something else wrong at the same time? <button class="lnk" data-shab2="scn:${scen.id}|">Compare the two problems</button></p></div>`}
 function scenList(){const L=D.scenarios||[];if(!L.length)return '';const all=D.meta.view==='all';
   const T=id=>(ALL.circuits.find(c=>c.meta.id===id)||{meta:{title:id}}).meta.title;let h=`<h3>Common problems on this car (${L.length})</h3><p class="note">Real complaints owners report. Pick one: the simulator sets up the hidden fault behind it for you to track down.</p>`;
-  if(all){const by={};for(const x of L)(by[x.circuit]=by[x.circuit]||[]).push(x);for(const k in by)h+=`<h4 class="sgrp">${esc(T(k))}</h4><ul class="conn">${by[k].map(x=>`<li><a data-scen="${x.id}" data-scirc="${x.circuit}">${esc(x.title)}</a></li>`).join('')}</ul>`}
-  else h+=`<ul class="conn">${L.map(x=>`<li><a data-scen="${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`;return h}
+  if(all){const by={};for(const x of L)(by[x.circuit]=by[x.circuit]||[]).push(x);for(const k in by)h+=`<h4 class="sgrp">${esc(T(k))}</h4><ul class="conn">${by[k].map(x=>`<li><a role="button" tabindex="0" data-scen="${x.id}" data-scirc="${x.circuit}">${esc(x.title)}</a></li>`).join('')}</ul>`}
+  else h+=`<ul class="conn">${L.map(x=>`<li><a role="button" tabindex="0" data-scen="${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`;return h}
 function startScen(id){const x=(D.scenarios||[]).find(s=>s.id===id);if(!x)return;
   faults.clear();hid.clear();for(const f of x.faults)if(FBYID[f]){faults.add(f);hid.add(f)}
   scen=x;scenShow=false;mystery=x.faults.find(f=>FBYID[f])||null;trace=null;CTX=null;sel=null;
   if(x.state&&D.states.some(s=>s.id===x.state))state=x.state;for(const k of D.controls||[]){CTL[k.id]=k.default||k.options[0].id}Object.assign(CTL,x.ctl||{});
   if(window.syncCtl)syncCtl();computeHL();update();$('#panel').scrollTop=0}
 function shIntro(){if(D.meta.view==='all')return `<p><button class="big" data-shab2="|">Compare two problems or systems</button></p>`;const L=SYS.filter(c=>c.meta.id!==D.meta.id).map(c=>[c.meta.id,shCount(D.meta.id,c.meta.id)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  return `<h3>Shares parts with</h3><p class="note">Fuses, grounds, switch contacts and wires this system has in common with others. Tap one to compare them.</p><ul class="conn">${L.map(([x,n])=>`<li><a data-shab2="sys:${D.meta.id}|sys:${x}">${esc(shShort(x))} · ${n}</a></li>`).join('')}</ul>`}
+  return `<h3>Shares parts with</h3><p class="note">Fuses, grounds, switch contacts and wires this system has in common with others. Tap one to compare them.</p><ul class="conn">${L.map(([x,n])=>`<li><a role="button" tabindex="0" data-shab2="sys:${D.meta.id}|sys:${x}">${esc(shShort(x))} · ${n}</a></li>`).join('')}</ul>`}
 function shLine(id){const sys=(OV.shared[id]||[]).filter(x=>x!==D.meta.id);if(!sys.length)return '';
   return `<div class="shline"><b>Shared with ${sys.length} other system${sys.length>1?'s':''}:</b> ${sys.slice(0,6).map(x=>esc(shShort(x))).join(', ')}${sys.length>6?' and '+(sys.length-6)+' more':''}. A fault here can show up in all of them.<br><button class="lnk" data-shpart2="${id}">See what else it would affect</button></div>`}
 function panel(){
@@ -692,14 +696,14 @@ function panel(){
   if(TRI.open&&!sel){P.innerHTML=triPanel();return}
   if(!sel){const others=ALL.circuits.filter(c=>c.meta.id!==D.meta.id);P.innerHTML=scenCard()+`<div class="intro"><h2>${esc(D.meta.title)}</h2>${D.meta.summary?`<p>${esc(D.meta.summary)}</p>`:''}${(D.meta.notes||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('')}
   ${D.meta.warning?`<div class="warn">${esc(D.meta.warning)}</div>`:''}${scen?'':scenList()}
-  ${shIntro()}<h3>Follow a circuit</h3><ul class="conn">${D.traces.map(t=>`<li><a data-trace="${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>
+  ${shIntro()}<h3>Follow a circuit</h3><ul class="conn">${D.traces.map(t=>`<li><a role="button" tabindex="0" data-trace="${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>
   <h3>How to use this</h3>
   <ol class="howto"><li><b>Find a part.</b> Type a name or number in the search box (try “217”, “fuse 4” or “ground”), or tap it in either view.</li>
   <li><b>See what it connects to.</b> Everything wired to it lights up in both the 2D diagram and the 3D car, and the view moves to it. The rest fades.</li>
   <li><b>Follow the whole circuit</b> from the battery through to ground with the button on the part's card.</li>
   <li><b>Show values</b> puts volts, amps or ohms along the lit-up circuit. Pick a key position at the top: amber dashes mean current is flowing.</li>
   <li><b>Break something.</b> Each part has fault switches, “Mystery fault” hides one for you to find, and <b>Reset</b> puts it all back.</li><li><b>Solve a real problem.</b> Pick one of the common problems: it sets up the hidden fault behind an owner's complaint. Reveal shows the cause, how to find it and where it was reported.</li></ol>
-  <h3>Other circuits on this car</h3><ul class="conn">${others.map(c=>`<li><a data-open="${c.meta.id}">${esc(c.meta.title)}</a></li>`).join('')}</ul>
+  <h3>Other circuits on this car</h3><ul class="conn">${others.map(c=>`<li><a role="button" tabindex="0" data-open="${c.meta.id}">${esc(c.meta.title)}</a></li>`).join('')}</ul>
   <p class="note" style="margin-top:16px">Green bars are ground. Parts marked “estimated position” haven't been checked on the car yet. In 3D the car parts are there to show where things are; taps go through them to the circuit. Tick “Tap car parts to name them” to identify one.</p></div>`;return}
   let h='';
   const tr=D.traces.filter(t=>t.steps.includes(sel)||t.for.includes(sel));
@@ -707,8 +711,8 @@ function panel(){
   if(W[sel]){const w=W[sel],ia=vOf(nodeOf(w.from)),ib=vOf(nodeOf(w.to)),i=elI(w.id);const [a,b]=w.color.split('-');
     h+=`<div class="kind">Wire${w.layer==='owner_mod'?' · owner mod':''}</div><h2><span class="swatch" style="background:${b?`repeating-linear-gradient(90deg,${COLS[a]} 0 8px,${COLS[b]} 8px 14px)`:COLS[a]}"></span>${esc(cap(colName(w.color)))}</h2>
     <p class="note">Code ${esc(w.color)} · ${w.size} mm²${w.size_confidence?' <span class="badge est">size estimated</span>':''}${w.confidence?' <span class="badge est">'+esc(w.confidence)+'</span>':''}</p>
-    <div class="kv"><span class="m">From</span><span><a class="lnk2" data-sel="${w.from.split('.')[0]}">${esc(nodeLabel(nodeOf(w.from)))}</a></span><span>${fmtV(ia)}</span>
-    <span class="m">To</span><span><a class="lnk2" data-sel="${w.to.split('.')[0]}">${esc(nodeLabel(nodeOf(w.to)))}</a></span><span>${fmtV(ib)}</span>
+    <div class="kv"><span class="m">From</span><span><a role="button" tabindex="0" class="lnk2" data-sel="${w.from.split('.')[0]}">${esc(nodeLabel(nodeOf(w.from)))}</a></span><span>${fmtV(ia)}</span>
+    <span class="m">To</span><span><a role="button" tabindex="0" class="lnk2" data-sel="${w.to.split('.')[0]}">${esc(nodeLabel(nodeOf(w.to)))}</a></span><span>${fmtV(ib)}</span>
     <span class="m">Current</span><span></span><span>${Math.abs(i).toFixed(2)} A</span><span class="m">Voltage drop</span><span></span><span>${ia==null||ib==null?'—':fmtV(Math.abs(ia-ib))}</span>
     <span class="m">Resistance</span><span>estimated length ${wireLen(w).toFixed(1)} m</span><span>${fmtO((elOf(w.id)||{}).ohms)}</span></div>
     ${w.note?`<p class="note">${esc(w.note)}</p>`:''}${shLine(w.id)}
@@ -717,7 +721,7 @@ function panel(){
   else{const c=C[sel];
     h+=`<div class="kind">${esc((KIND[c.kind]||c.kind).split(' (')[0])}${c.vnum?' · Volvo diagram no. '+esc(c.vnum):''}${c.part?' · part '+esc(c.part):''}</div><h2>${esc(c.name)}</h2>
     <div class="loc"><b>Where:</b> ${esc(c.location.text)} <span class="badge ${c.location.confidence==='estimate'?'est':'doc'}">${c.location.confidence==='estimate'?'estimated position':'documented location'}</span></div>`+shLine(c.id);
-    if(!trace&&tr.length){const own=tr.filter(t=>t.for.includes(sel)),rest=tr.filter(t=>!t.for.includes(sel));h+=(own.length?own.map(t=>`<button class="big" data-trace="${t.id}">${own.length>1?'Follow: '+esc(t.label.split(':')[0]):'Follow the whole circuit'}</button>`).join(''):'')+(rest.length?`<p class="note" style="margin:12px 0 4px">${own.length?'Also part of':'Follow a whole circuit through this part'}:</p><ul class="conn">${rest.map(t=>`<li><a data-trace="${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>`:'')}
+    if(!trace&&tr.length){const own=tr.filter(t=>t.for.includes(sel)),rest=tr.filter(t=>!t.for.includes(sel));h+=(own.length?own.map(t=>`<button class="big" data-trace="${t.id}">${own.length>1?'Follow: '+esc(t.label.split(':')[0]):'Follow the whole circuit'}</button>`).join(''):'')+(rest.length?`<p class="note" style="margin:12px 0 4px">${own.length?'Also part of':'Follow a whole circuit through this part'}:</p><ul class="conn">${rest.map(t=>`<li><a role="button" tabindex="0" data-trace="${t.id}">${esc(t.label)}</a></li>`).join('')}</ul>`:'')}
     h+=`<h3>Right now (${esc(D.states.find(s=>s.id===state).label.toLowerCase())})</h3><div class="kv">`;
     if(c.kind==='connector'){for(const p of c.pins){const a=vOf(nodeOf(c.id+'.'+p.id+'.'+c.sides[0])),b=vOf(nodeOf(c.id+'.'+p.id+'.'+c.sides[1]));h+=`<span class="m">Pin ${esc(p.id)}</span><span>${esc(p.fn)}${p.colors?' · '+esc(Object.entries(p.colors).map(([k,v])=>k+' '+v).join(', ')):p.color?' · '+esc(p.color):''}</span><span>${fmtV(b)}${a!=null&&b!=null&&Math.abs(a-b)>0.005?' (drop '+fmtV(Math.abs(a-b))+')':''}</span>`}}
     else if(c.kind==='ground'){h+=`<span class="m">Voltage to battery −</span><span></span><span>${fmtV(vOf(c.id+'.lug'))}</span><span class="m">Current</span><span></span><span>${Math.abs(elI(c.id)).toFixed(2)} A</span><span class="m">Contact resistance</span><span></span><span>${valueOf(c.id,'O')}</span>`}
@@ -725,7 +729,7 @@ function panel(){
     if(c.kind==='pump'||c.kind==='load'){const e=elOf(c.id);h+=`<span class="m">Current</span><span>${c.rated_a?'rated '+c.rated_a+' A':''}</span><span>${Math.abs(elI(e.id)).toFixed(2)} A</span>`}
     if(c.kind==='fuse')h+=`<span class="m">Current</span><span>rated ${c.rating_a} A</span><span>${Math.abs(elI(c.id+':elem')).toFixed(2)} A</span>`;
     h+=`</div>`+connList();
-    const also=(PARTIN[c.id]||[]).filter(x=>x!==D.meta.id&&x!=='all_circuits');if(also.length)h+=`<h3>Also in these systems</h3><ul class="conn">${also.map(x=>`<li><a data-open="${x}" data-osel="${c.id}">${esc(ALL.circuits.find(q=>q.meta.id===x).meta.title)}</a></li>`).join('')}</ul>`;
+    const also=(PARTIN[c.id]||[]).filter(x=>x!==D.meta.id&&x!=='all_circuits');if(also.length)h+=`<h3>Also in these systems</h3><ul class="conn">${also.map(x=>`<li><a role="button" tabindex="0" data-open="${x}" data-osel="${c.id}">${esc(ALL.circuits.find(q=>q.meta.id===x).meta.title)}</a></li>`).join('')}</ul>`;
     if(c.tests?.length){h+=`<h3>How to test it</h3>`;for(const t of c.tests){let sim='';if(t.probe){const ps=t.probe.state||state;const r2=solve(ps);const x=reading(nodeOf(t.probe.red),nodeOf(t.probe.black),r2);sim=`<div class="sim">Simulated (${esc(D.states.find(s=>s.id===ps).label.toLowerCase())}, with the faults you've set): <b>${x==null?'open':fmtV(x)}</b></div>`}
       h+=`<div class="test"><h4>${esc(t.title)}</h4><p>${esc(t.how)}</p><p class="exp">Expect: ${esc(t.expect)}</p>${sim}<div class="src">${srcs(t.sources)}</div></div>`}}
     if(c.notes)h+=`<p class="note">${esc(c.notes)}</p>`;
@@ -744,7 +748,7 @@ function triPanel(){const S=TRI.syms,bad=triBad();let h=`<div class="tri"><div c
     return `<div class="trirow"><span>${esc(e.short||e.name||part)}</span><span class="seg2">${triKinds(TRI.sys,part).map(([k,l])=>`<button type="button" data-triadd="${TRI.sys}|${part}|${k}" aria-pressed="${!!cur&&cur.kind===k}">${esc(l)}</button>`).join('')}</span></div>`}).join('')}</div>`}
   if(bad.length){const L=triRank(),best=L[0];const nb=bad.length;
     const cross=triCross();
-    if(cross.length&&nb>1)h+=`<h3>Where the circuits cross</h3><p class="note">Parts that two or more of your problems run through${S.some(s=>s.kind==='fine')?' and that nothing you said works also uses':''}:</p><ul class="conn">${cross.slice(0,8).map(([id,n])=>`<li><a data-trisel="${id}">${esc(shName(id))} · ${n} problems</a></li>`).join('')}</ul>`;
+    if(cross.length&&nb>1)h+=`<h3>Where the circuits cross</h3><p class="note">Parts that two or more of your problems run through${S.some(s=>s.kind==='fine')?' and that nothing you said works also uses':''}:</p><ul class="conn">${cross.slice(0,8).map(([id,n])=>`<li><a role="button" tabindex="0" data-trisel="${id}">${esc(shName(id))} · ${n} problems</a></li>`).join('')}</ul>`;
     if(nb>1)h+=best&&best.ex.size===nb?`<div class="shv ok"><b>One fault could explain all ${nb}.</b> The top suspects below each cause every problem you marked.</div>`:`<div class="shv no"><b>No single fault explains all ${nb}.</b> You probably have separate faults. The best match for each problem is listed.</div>`;
     let top=L.slice(0,8);if(nb>1&&!(best&&best.ex.size===nb)){const seen=new Set(top.map(a=>a.k));bad.forEach(s=>{const i=S.indexOf(s);const a=L.find(a=>a.ex.has(i));if(a&&!seen.has(a.k)){top.push(a);seen.add(a.k)}})}
     h+=`<h3>Suspects</h3>`+(top.length?top.map((a,n)=>{const ex=[...a.ex].map(i=>S[i]),bd=[...a.bad].map(i=>S[i]);const sp=(TRIKEY[a.k]||new Set()).size;
@@ -841,7 +845,7 @@ function init3D(){
     const m=new T.Mesh(new T.PlaneGeometry(560,250),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv2),transparent:true,depthWrite:false,opacity:dark?.8:.6}));m.rotation.x=-Math.PI/2;m.position.copy(P([244,0,.3]));m.renderOrder=-1;sc.add(m);return m})();
   /* paint colour: plain paint materials take it directly; vertex-coloured ones are tinted relative to the modelled grey */
   const PAINTS=[['Silver',0xa3a9b0],['White',0xe8e6df],['Red',0x8c1d1f],['Dark blue',0x1f2d4d],['Black',0x16181b],['Green',0x2c4a3b],['Beige',0xb39b72]];
-  const setPaint=hex=>{const c=new T.Color(hex),b=new T.Color(0x9a9fa5);paint.color.copy(c);door.color.copy(c).multiplyScalar(.96);for(const m of CE.paintVC||[])m.color.setRGB(c.r/b.r,c.g/b.g,c.b/b.b);GLOBAL.paint=hex;
+  const setPaint=hex=>{const c=new T.Color(hex),b=new T.Color(0x9a9fa5);paint.color.copy(c);door.color.copy(c).multiplyScalar(.96);for(const m of CE.paintVC||[])m.color.setRGB(c.r/b.r,c.g/b.g,c.b/b.b);GLOBAL.paint=hex;t3.dirty=true;
     $('#paintrow').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.paint===hex))};
   $('#paintrow').insertAdjacentHTML('beforeend',PAINTS.map(([n,h])=>`<button type="button" data-paint="${h}" title="${n}" aria-label="${n} paint" style="background:#${h.toString(16).padStart(6,'0')}"></button>`).join(''));
   $('#paintrow').onclick=e=>{const b=e.target.closest('[data-paint]');if(b)setPaint(+b.dataset.paint)};setPaint(GLOBAL.paint||PAINTS[0][1]);
@@ -885,6 +889,7 @@ function init3D(){
       const lm=new T.Mesh(new T.TubeGeometry(new T.LineCurve3(A,B),2,r,10,false),loomM);sc.add(lm);name(lm,'Wiring harness',n+' wire'+(n>1?'s':'')+' of this circuit run through this part of the loom.')}}
   const selLine=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x2266ff}));sc.add(selLine);selLine.visible=false;
   const RINGS=[],ringM=new T.MeshBasicMaterial({color:0xe03131,transparent:true,opacity:.9,depthTest:false});const ringG=new T.RingGeometry(.82,1,40);
+  const LIVE={flow:[],spin:[],motion:false},REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const shownFaults=()=>[...faults].filter(f=>f!==mystery&&!hid.has(f)&&FBYID[f]);
   const labEl=$('#labs');let LABS=[];
   const DEF=(D.labels3d||D.components.filter(c=>!['splice','connector','ground'].includes(c.kind)).slice(0,10).map(c=>c.id)).filter(id=>meshes[id]);
@@ -912,11 +917,19 @@ function init3D(){
     if(valMode!=='off'&&valMode!=='V'&&HL)for(const id of HL)if(W[id]&&!modOff(id))LABS.push({p:mids[id],t:valueOf(id,valMode),c:'val3'});
     if(CTX)LABS.push({p:CTX.mesh.getWorldPosition(new T.Vector3()),t:CTX.name,c:'sel'});
     labEl.innerHTML=LABS.map(l=>`<div class="lab3 ${l.c}">${l.st?`<i class="st ${l.st}"></i>`:''}${esc(l.t)}</div>`).join('');
-    [...labEl.children].forEach((el,i)=>{if(LABS[i]){LABS[i].w=el.offsetWidth||80;LABS[i].h=el.offsetHeight||18}});$('#leg3').hidden=false}
+    [...labEl.children].forEach((el,i)=>{if(LABS[i]){LABS[i].w=el.offsetWidth||80;LABS[i].h=el.offsetHeight||18}});$('#leg3').hidden=false;
+    // wire, lamp and motor states only change when the circuit is re-solved, so set them here, not every frame
+    LIVE.flow=[];LIVE.spin=[];
+    for(const id in tubes){const m=tubes[id],mat=m.material,I=elI(id),a=Math.abs(I);
+      if(a>0.02&&m.visible){if(mat.emissiveMap!==m.userData.ft)mat.emissiveMap=m.userData.ft;mat.emissive.setRGB(1,.62,0);LIVE.flow.push([m,I,a])}
+      else if(mat.emissiveMap!==SOLID)mat.emissiveMap=SOLID}
+    for(const c of D.components){const m=meshes[c.id];if(!m)continue;const on=running(c.id);if(on&&(c.kind==='pump'||c.icon==='motor'))LIVE.spin.push(m);
+      if((c.icon==='lamp'||c.icon==='heater')&&c.id!==sel&&!(HL&&HL.has(c.id)))m.material.emissive.setHex(on?(c.icon==='lamp'?0xffb000:0xff4000):0x000000)}
+    LIVE.motion=RINGS.length>0||!REDUCE&&(LIVE.flow.length>0||LIVE.spin.length>0);t3.dirty=true}
   t3.sync=sync;window.__t3={sc,cam,ctl:null,T,P,FADE};
   t3.xray=()=>{const look=GLOBAL.look||'xray';const v=look==='solid'?1:look==='wires'?.035:+$('#xray').value*(HL?0.4:1);
     for(const m of FADE){const o=Math.min(look==='solid'?1:.95,v*m.userData.f),op=o>=.99;m.opacity=o;if(m.transparent===op){m.transparent=!op;m.depthWrite=op;m.needsUpdate=true}}
-    $('#xray').hidden=look!=='xray';$('#look').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===look))};
+    $('#xray').hidden=look!=='xray';t3.dirty=true;$('#look').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===look))};
   $('#look').onclick=e=>{const b=e.target.closest('[data-look]');if(!b)return;GLOBAL.look=b.dataset.look;t3.xray()};
   const ctl=new T.OrbitControls(cam,cv);window.__t3.ctl=ctl;ctl.enableDamping=true;
   let anim=null;
@@ -924,11 +937,11 @@ function init3D(){
   const PRE={overview:[[-170,330,270],[242,0,60]],engine:[[-30,160,190],[100,10,65]],dash:[[252,-44,84],[172,22,58]],rear:[[200,200,250],[380,0,40]],under:[[300,260,-120],[330,0,25]]};
   t3.preset=k=>{go(P(PRE[k][0]),P(PRE[k][1]));if((GLOBAL.look||'xray')==='xray'&&k!=='overview'&&+$('#xray').value>.12){$('#xray').value=k==='engine'?.16:.1;t3.xray()}};
   t3.fit=()=>go(P(PRE.overview[0]),P(PRE.overview[1]));cam.position.copy(P(PRE.overview[0]));ctl.target.copy(P(PRE.overview[1]));
-  t3.zoom=f=>{cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target)};
+  t3.zoom=f=>{cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target);t3.dirty=true};
   t3.center=ids=>{const b=new T.Box3();for(const id of ids){const m=meshes[id];if(m&&!REF[id]&&m.visible)b.expandByObject(m)}if(b.isEmpty())return;
     // keep the current zoom and viewing angle; just move the view so the selection sits in the middle
     const c=b.getCenter(new T.Vector3()),off=cam.position.clone().sub(ctl.target);go(c.clone().add(off),c)};
-  const ro3=new ResizeObserver(()=>{const w=V.clientWidth,h=V.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro3.observe(V);
+  const ro3=new ResizeObserver(()=>{const w=V.clientWidth,h=V.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();t3.dirty=true});ro3.observe(V);
   const ray=new T.Raycaster(),mv=new T.Vector2();let down=null;
   cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
   cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
@@ -955,20 +968,21 @@ function init3D(){
     for(const [i] of ord){const l=CL[i];tmp.copy(l.p).project(cam);const x=(tmp.x+1)/2*w,y=(1-tmp.y)/2*h,bw=l.t.length*5.6+14,bh=18;
       let show=!(tmp.z>1||x<0||x>w||y<0||y>h);if(show)for(const k of kept)if(Math.abs(k[0]-x)<(k[2]+bw)/2&&Math.abs(k[1]-y)<bh){show=false;break}
       if(show)kept.push([x,y,bw]);els[i].style.display=show?'':'none';if(show){els[i].style.left=x+'px';els[i].style.top=y+'px'}}}
-  $('#cnames').onchange=placeCL;
+  $('#cnames').onchange=()=>{placeCL();t3.dirty=true};
   (function loop(){if(!cv.isConnected||GEN!==GLOBAL.gen){rd.dispose();rd.forceContextLoss();return}requestAnimationFrame(loop);if(tab!=='3d')return;
     if(anim){const k=Math.min(1,(performance.now()-anim.t0)/anim.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;cam.position.lerpVectors(anim.p0,anim.p1,e);ctl.target.lerpVectors(anim.q0,anim.q1,e);if(k>=1)anim=null}
-    ctl.update();const t=(performance.now()-t0)/1000;
-    const dt=Math.min(.05,t-(loop.t||t));loop.t=t;
-    for(const id in tubes){const m=tubes[id],mat=m.material,I=elI(id),a=Math.abs(I);
-      if(a>0.02&&m.visible){if(mat.emissiveMap!==m.userData.ft)mat.emissiveMap=m.userData.ft;mat.emissive.setRGB(1,.62,0);m.userData.ft.offset.x-=Math.sign(I)*dt*(1.2+Math.min(3,Math.log10(1+a*10)*1.5))}
-      else{if(mat.emissiveMap!==SOLID)mat.emissiveMap=SOLID;mat.emissive.setHex(id===sel?0x1f4fff:HL&&HL.has(id)?0x0b1d40:0x000000)}}
-    if(RINGS.length){const k=1+.18*Math.sin(t*5);for(const r of RINGS){r.quaternion.copy(cam.quaternion);r.scale.setScalar(r.userData.s*k)}}
+    const moving=ctl.update()||!!anim;const t=(performance.now()-t0)/1000;
+    // Draw only when something on screen changes: the camera moves, current flows along a wire,
+    // a motor spins, a fault ring pulses, or sync() marked the scene dirty. Otherwise the GPU idles.
+    if(!moving&&!LIVE.motion&&!t3.dirty)return;
+    if(!moving&&!t3.dirty&&t-loop.drawn<.04)return;   // flow and ring animation alone: about 25 frames a second is plenty
+    t3.dirty=false;const dt=Math.min(.05,t-(loop.drawn||t));loop.drawn=t;
+    if(!REDUCE)for(const [m,I,a] of LIVE.flow)m.userData.ft.offset.x-=Math.sign(I)*dt*(1.2+Math.min(3,Math.log10(1+a*10)*1.5));
+    if(RINGS.length){const k=REDUCE?1:1+.18*Math.sin(t*5);for(const r of RINGS){r.quaternion.copy(cam.quaternion);r.scale.setScalar(r.userData.s*k)}}
     {const below=cam.position.y<0;grid.visible=!below;shadow.visible=!below}
-    for(const c of D.components){const m=meshes[c.id];if(!m)continue;const on=running(c.id);if(on&&(c.kind==='pump'||c.icon==='motor'))m.rotation.x+=.3;
-      if((c.icon==='lamp'||c.icon==='heater')&&c.id!==sel&&!(HL&&HL.has(c.id)))m.material.emissive.setHex(on?(c.icon==='lamp'?0xffb000:0xff4000):0x000000)}
+    if(!REDUCE)for(const m of LIVE.spin)m.rotation.x+=18*dt;   // same speed as before at 60 fps, now independent of frame rate
     rd.render(sc,cam);
-    if(++clF%4===0)placeCL();
+    if(++clF%4===0||!moving)placeCL();
     const w=cv.clientWidth,h=cv.clientHeight,els=labEl.children;
     // place labels: most important first; each tries a few heights on its leader line and hides if it would cover another
     const ord=LABS.map((l,i)=>[i,l.pr??2]).sort((a,b)=>a[1]-b[1]),kept=[];
@@ -1005,10 +1019,20 @@ header();
 function controls(){const L=D.controls||[];$('#ctls').hidden=!L.length||D.meta.view==='3d'||D.meta.view==='all';
   $('#ctls').innerHTML=L.map(k=>`<div class="ctl"><span>${esc(k.label)}</span><div class="seg2" role="group" aria-label="${esc(k.label)}">${k.options.map(o=>`<button data-k="${k.id}" data-o="${o.id}" aria-pressed="${CTL[k.id]===o.id}">${esc(o.label)}</button>`).join('')}</div></div>`).join('')}
 $('#ctls').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;CTL[b.dataset.k]=b.dataset.o;GLOBAL.ctl[b.dataset.k]=b.dataset.o;update()};
+/* ---------- blinking (flasher, wiper interval relay) ----------
+   Parts marked "blink" open and close on alternate 400 ms ticks. The tick re-solves and redraws the circuit,
+   so it only runs while a blinking part actually carries current; update() starts it again after any change. */
 let blinkT=null;
-function blinkLoop(){if(!HASBLINK)return;clearInterval(blinkT);blinkT=setInterval(()=>{if(GEN!==GLOBAL.gen)return clearInterval(blinkT);TICK++;const st=$('#panel').scrollTop;R=solve(state);strip();render2D();if(sel&&!document.querySelector('#panel input:focus'))panel();$('#panel').scrollTop=st;t3.sync&&t3.sync()},400)}
+const BLINKEL=[];for(const c of D.components)for(const e of c.internal||[])if(e.blink)BLINKEL.push(c.id+':'+e.id);
+function blinkLoop(){if(!HASBLINK)return;clearInterval(blinkT);blinkT=setInterval(()=>{if(GEN!==GLOBAL.gen){clearInterval(blinkT);blinkT=null;return}
+  TICK++;R=solve(state);
+  // closed half of the cycle and no current through any blinking part: nothing is blinking, so stop ticking
+  if(TICK%2&&!BLINKEL.some(id=>Math.abs(R.I[id]||0)>0.02)){clearInterval(blinkT);blinkT=null;return}
+  const st=$('#panel').scrollTop;strip();render2D();
+  // rebuild the part card only when nothing in it has focus, so keyboard and screen-reader users keep their place
+  if(sel&&!$('#panel').contains(document.activeElement))panel();$('#panel').scrollTop=st;t3.sync&&t3.sync()},400)}
 blinkLoop();
-function update(){R=solve(state);computeHL();GLOBAL.state=state;GLOBAL.mods=mods;controls();
+function update(){if(HASBLINK&&!blinkT)blinkLoop();R=solve(state);computeHL();GLOBAL.state=state;GLOBAL.mods=mods;controls();
   $('#states').innerHTML=D.states.map(s=>`<button aria-pressed="${s.id===state}" data-s="${s.id}">${esc(s.label)}</button>`).join('');
   $('#stateHelp').textContent=D.states.find(s=>s.id===state).help;
   for(const b of document.querySelectorAll('.vals button'))b.setAttribute('aria-pressed',b.dataset.v===valMode);

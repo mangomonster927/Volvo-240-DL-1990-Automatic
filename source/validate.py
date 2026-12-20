@@ -3,8 +3,8 @@ import json, sys, os, glob
 H = os.path.dirname(os.path.abspath(__file__))
 COLS = {'R', 'Y', 'BL', 'GN', 'SB', 'W', 'BN', 'GR', 'OR', 'VO', 'P', 'MET'}
 bad = 0
-for f in json.load(open(os.path.join(H, 'src/circuits/order.json'))):
-    d = json.load(open(os.path.join(H, 'src/circuits', f + '.json')))
+for f in json.load(open(os.path.join(H, 'src/circuits/order.json'), encoding='utf-8')):
+    d = json.load(open(os.path.join(H, 'src/circuits', f + '.json'), encoding='utf-8'))
     C = {c['id']: c for c in d['components']}; R = {r['id'] for r in d['refs']}; W = {w['id']: w for w in d['wires']}
     S = {s['id'] for s in d['sources']}; ST = {s['id'] for s in d['states']}; CT = {k['id']: {o['id'] for o in k['options']} for k in d.get('controls', [])}
     err = []
@@ -60,4 +60,20 @@ for f in json.load(open(os.path.join(H, 'src/circuits/order.json'))):
     print(f"{f:14s} {'OK ' if not err else 'ERR'} {len(C):3d} parts {len(W):3d} wires {n_t:3d} tests")
     for e in err: print('   ', e)
     bad += len(err)
+
+# Across circuits: the whole-car view merges parts that share an id, so a splice id used in two circuits
+# must be the same physical splice. Same splice = at least one wire (same far end, same colour) in common.
+nb = {}
+for f in json.load(open(os.path.join(H, 'src/circuits/order.json'), encoding='utf-8')):
+    d = json.load(open(os.path.join(H, 'src/circuits', f + '.json'), encoding='utf-8'))
+    if d['meta'].get('view') == 'all': continue
+    splices = {c['id'] for c in d['components'] if c['kind'] == 'splice'}
+    for w in d['wires']:
+        for a, b in ((w['from'], w['to']), (w['to'], w['from'])):
+            if a.split('.')[0] in splices:
+                nb.setdefault(a.split('.')[0], {}).setdefault(f, set()).add((b.split('.')[0], w['color']))
+for sid, per in nb.items():
+    if len(per) > 1 and not set.intersection(*per.values()):
+        print(f'splice {sid} is used in {", ".join(sorted(per))} with no wire in common: two different splices share one id')
+        bad += 1
 sys.exit(1 if bad else 0)
