@@ -21,7 +21,7 @@ const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
       const st = s => { A.setState(s) };
       for (const ck of cks) {
         if (ck.c !== id) continue;
-        Object.assign(A.ctl, ck.ctl || {}); A.faults.clear(); for (const f of ck.faults || []) A.faults.add(f);
+        Object.assign(A.ctl, ck.ctl || {}); A.setTick(1); A.faults.clear(); for (const f of ck.faults || []) A.faults.add(f);
         st(ck.state);
         const R = A.R; let got;
         if (ck.run) { const C = A.D.components.find(x => x.id === ck.run); const ks = Array.isArray(C.active) ? C.active : [C.active]; got = false; for (const k of ks) { const e = R.E.find(e => k ? e.id === ck.run + ':' + k : (e.owner === ck.run && e.t === 'load')); if (e && R.closed(e) && Math.abs(R.v(e.a) - R.v(e.b)) >= (e.min_run_v || 3)) got = true; } }

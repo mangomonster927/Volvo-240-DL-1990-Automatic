@@ -2693,7 +2693,7 @@
     {
      "id": "in",
      "name": "a",
-     "fn": "From bridge connector (1.5 BL)",
+     "fn": "Start signal in (1.5 P)",
      "sch": [
       900,
       700
@@ -2702,7 +2702,7 @@
     {
      "id": "out",
      "name": "b",
-     "fn": "Back to the bridge connector (1.5 BL)",
+     "fn": "Back to the bridge connector and starter (1.5 BL-Y)",
      "sch": [
       1000,
       700
@@ -2748,7 +2748,7 @@
     {
      "id": "out",
      "title": "Switch output while cranking",
-     "how": "Back-probe the return BL wire at the switch, selector in P, key at start.",
+     "how": "Back-probe the return BL-Y wire at the switch, selector in P, key at start.",
      "expect": "Battery voltage.",
      "sources": [
       "H-12-29"
@@ -2850,25 +2850,25 @@
    "pins": [
     {
      "id": "1",
-     "fn": "Start signal: P from the ignition switch ↔ BL out to the inhibitor",
+     "fn": "Start signal: P from the ignition switch, on to the inhibitor",
      "sch": [
       820,
       700
      ],
      "colors": {
       "dash": "P",
-      "engine": "BL"
+      "engine": "P"
      }
     },
     {
      "id": "2",
-     "fn": "Inhibitor return: BL back ↔ BL-Y on to the starter (and LH pin 30)",
+     "fn": "Inhibitor return: BL-Y back, on to the starter (and LH pin 30)",
      "sch": [
       820,
       760
      ],
      "colors": {
-      "engine": "BL",
+      "engine": "BL-Y",
       "dash": "BL-Y"
      }
     }
@@ -3913,12 +3913,14 @@
    "id": "w_inh_in",
    "from": "B112.1.engine",
    "to": "INH24.in",
-   "color": "BL",
+   "color": "P",
    "size": 1.5,
    "layer": "factory",
    "sources": [
+    "B-390-50",
     "H-12-29"
    ],
+   "note": "Haynes draws this BL; on the automatic Bentley shows P.",
    "sch": [],
    "route": [
     [
@@ -4008,12 +4010,14 @@
    "id": "w_inh_out",
    "from": "INH24.out",
    "to": "B112.2.engine",
-   "color": "BL",
+   "color": "BL-Y",
    "size": 1.5,
    "layer": "factory",
    "sources": [
+    "B-390-50",
     "H-12-29"
    ],
+   "note": "Haynes draws this BL; on the automatic Bentley shows BL-Y.",
    "sch": [
     [
      1030,

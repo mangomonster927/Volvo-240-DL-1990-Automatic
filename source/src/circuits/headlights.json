@@ -2950,6 +2950,7 @@
     "B-390-50",
     "H-12-30"
    ],
+   "confidence": "drawn as one path through the sensor; Haynes 12-30 shows the left and right low beams on separate sensor coils (the warning logic compares the two lamps either way)",
    "sch": [
     [
      985,

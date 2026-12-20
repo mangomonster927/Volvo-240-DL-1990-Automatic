@@ -1878,7 +1878,15 @@
       "supply": "9",
       "ign": "35",
       "gnd": "gnd",
-      "min_v": 8
+      "min_v": 8,
+      "sig": [
+       "1",
+       3,
+       [
+        "crank",
+        "run"
+       ]
+      ]
      },
      "note": "Averages the injector pulses (about 4 % duty at idle)"
     },
@@ -1998,8 +2006,17 @@
       "supply": "9",
       "ign": "35",
       "gnd": "gnd",
-      "min_v": 8
-     }
+      "min_v": 8,
+      "sig": [
+       "1",
+       3,
+       [
+        "crank",
+        "run"
+       ]
+      ]
+     },
+     "note": "Primes the pump for a moment at key on; after that it needs the rpm signal on pin 1 (from EZK 17), so a dead rpm sensor stops the pump"
     }
    ],
    "faults": [

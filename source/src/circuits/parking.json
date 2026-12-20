@@ -4,7 +4,7 @@
   "id": "parking",
   "title": "Parking, tail, plate and panel lights",
   "group": "Lights",
-  "summary": "Light switch terminal 58 feeds fuse 15 (left side) and fuse 16 (right side, plate lights and the panel lights through the dimmer, including the gear selector and ashtray lights). The tail lights pass through the bulb-failure sensor.",
+  "summary": "Light switch terminal 58 feeds fuse 15 (left side and plate lights) and fuse 16 (right side and the panel lights through the dimmer, including the gear selector and ashtray lights). The tail lights pass through the bulb-failure sensor.",
   "default_state": "off",
   "subtitle": "1990 Volvo 240 DL wagon",
   "mystery_ctl": {
@@ -12,7 +12,7 @@
   },
   "notes": [
    "These work with the key off.",
-   "Haynes and Bentley disagree on whether the plate lights are on fuse 15 or 16; this follows Bentley (GR from fuse 16)."
+   "The plate lights are on fuse 15 (Bentley fuse table and Haynes). Their feed is white up to the tailgate connector and grey (GR) inside the tailgate, which is easy to mistake for a fuse 16 wire."
   ]
  },
  "sheet": {
@@ -2488,7 +2488,7 @@
     {
      "id": "+",
      "name": "+",
-     "fn": "Feed (GR) from fuse 16",
+     "fn": "Feed from fuse 15 (W in the body, GR in the tailgate)",
      "sch": [
       1040,
       682
@@ -2541,6 +2541,7 @@
     }
    ],
    "sources": [
+    "B-390-1",
     "B-390-51",
     "REG"
    ],
@@ -4443,30 +4444,36 @@
   },
   {
    "id": "w_pl",
-   "from": "S16o.j",
+   "from": "S15o.j",
    "to": "PL20.+",
-   "color": "GR",
+   "color": "W",
    "size": 0.75,
    "layer": "factory",
    "sources": [
-    "B-390-51",
-    "REG"
+    "B-390-1",
+    "H-12-31",
+    "B-390-51"
    ],
+   "note": "White in the body, grey (GR) in the tailgate past the tailgate connector.",
    "sch": [
     [
-     995,
-     480
+     640,
+     262
     ],
     [
-     995,
+     980,
+     262
+    ],
+    [
+     980,
      682
     ]
    ],
    "route": [
     [
-     168,
+     175,
      60,
-     52
+     60
     ],
     [
      168,
