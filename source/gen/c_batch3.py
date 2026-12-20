@@ -255,7 +255,7 @@ def windows():
     ign(c, ['15I'])
     c.add('F10', (480, 127)); c.add('F12', (480, 247))
     c.add('WR126', (620, 120), w=110)
-    c.splice('SR', 'Window feed splice (R)', (790, 172), (210, 0, 40))
+    c.splice('SWR', 'Window feed splice (R)', (790, 172), (210, 0, 40))
     c.splice('SG', 'Switch ground splice (SB)', (790, 860), (215, 10, 34))
     rows = (('WS_FL', 'WM_FL'), ('WS_FR', 'WM_FR'), ('WS_RL', 'WM_RL'), ('WS_RR', 'WM_RR'))
     for i, (s, m) in enumerate(rows):
@@ -267,17 +267,17 @@ def windows():
     W('F10.out', 'WR126.30', 'BN', 1.5, id='w_f10', src=('B-390-52', 'H-12-37'))
     W('F12.out', 'WR126.86', 'BL-Y', 1.0, id='w_f12', src=('B-390-52',))
     W('WR126.85', 'G_CONS.lug', 'SB', 0.75, id='w_wr_g', src=('B-390-52',))
-    W('WR126.87', 'SR.j', 'R', 1.5, id='w_87', src=('B-390-52', 'H-12-37'))
+    W('WR126.87', 'SWR.j', 'R', 1.5, id='w_87', src=('B-390-52', 'H-12-37'))
     W('SG.j', 'G_302.lug', 'SB', 1.5, id='w_sg', src=('PDF',), conf='ground point estimated')
     for s, m in rows:
         k = s[3:].lower()
-        W('SR.j', f'{s}.in', 'R', 1.5, id=f'w_{k}_in', src=('B-390-52',))
+        W('SWR.j', f'{s}.in', 'R', 1.5, id=f'w_{k}_in', src=('B-390-52',))
         W(f'{s}.g', 'SG.j', 'SB', 1.0, id=f'w_{k}_g', src=('B-390-52',))
         W(f'{s}.m1', f'{m}.a', 'R', 1.5, id=f'w_{k}_m1', src=('B-390-52', 'H-12-37'), conf='door wire colours simplified')
         W(f'{s}.m2', f'{m}.b', 'SB', 1.5, id=f'w_{k}_m2', src=('B-390-52', 'H-12-37'), conf='door wire colours simplified')
     c.watch = ['WM_FL', 'WM_FR', 'WM_RL', 'WM_RR', 'WR126', 'F10']
     c.labels3d = ['WR126', 'WS_FL', 'WM_FL', 'WM_FR', 'WM_RL', 'WM_RR', 'F10', 'G_302']
-    c.trace('t_fl', 'Driver window down: fuse 10 → relay → switch → motor → switch → ground', ['WM_FL', 'WS_FL', 'WR126'], ['BAT1', 'w_bat_jb', 'JB2', 'w_jb_f10', 'F10', 'w_f10', 'WR126', 'w_87', 'SR', 'w_fl_in', 'WS_FL', 'w_fl_m2', 'WM_FL', 'w_fl_m1', 'w_fl_g', 'SG', 'w_sg', 'G_302', 'BODY', 'G_BATT'])
+    c.trace('t_fl', 'Driver window down: fuse 10 → relay → switch → motor → switch → ground', ['WM_FL', 'WS_FL', 'WR126'], ['BAT1', 'w_bat_jb', 'JB2', 'w_jb_f10', 'F10', 'w_f10', 'WR126', 'w_87', 'SWR', 'w_fl_in', 'WS_FL', 'w_fl_m2', 'WM_FL', 'w_fl_m1', 'w_fl_g', 'SG', 'w_sg', 'G_302', 'BODY', 'G_BATT'])
     c.trace('t_ctrl', 'Relay coil: key on → fuse 12 → coil → ground', ['WR126'], ['JB2', 'w_jb_ign', 'IGN3', 'w_15i_f12', 'F12', 'w_f12', 'WR126', 'w_wr_g', 'G_CONS'])
     c.mystery = ['F10.blown', 'WR126.dead', 'WS_FL.worn', 'WM_FL.open', 'w_fl_m1.open', 'w_sg.open', 'G_302.corroded', 'w_87.open']
     return c.build()

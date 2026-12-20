@@ -7,7 +7,7 @@
   "view": "all",
   "default_state": "on",
   "subtitle": "1990 Volvo 240 DL wagon",
-  "summary": "Every circuit in this prototype on one sheet and one car: 203 parts and 360 wires. In 2D each circuit keeps its own panel; a part shared by several circuits is drawn once, in the first panel that uses it, and wires that reach it from another panel end in a tag naming the far end (tap the tag to jump there). Tap a panel title to open that circuit.",
+  "summary": "Every circuit in this prototype on one sheet and one car: 204 parts and 360 wires. In 2D each circuit keeps its own panel; a part shared by several circuits is drawn once, in the first panel that uses it, and wires that reach it from another panel end in a tag naming the far end (tap the tag to jump there). Tap a panel title to open that circuit.",
   "notes": [
    "Each part is drawn once. Wires between panels end in tags instead of crossing the sheet.",
    "Switches sit at their default positions here. Open a single circuit for traces, switch controls and the mystery fault."
@@ -11326,9 +11326,6 @@
    "sources": [
     "REG"
    ],
-   "internal": [],
-   "faults": [],
-   "tests": [],
    "tile": "turn"
   },
   {
@@ -17162,6 +17159,36 @@
     "w": 110,
     "h": 74
    },
+   "tile": "windows"
+  },
+  {
+   "id": "SWR",
+   "kind": "splice",
+   "name": "Window feed splice (R)",
+   "short": "Window feed splice (R)",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     210,
+     0,
+     40
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      2370,
+      4542
+     ]
+    }
+   ],
+   "sources": [
+    "REG"
+   ],
    "tile": "windows"
   },
   {
@@ -40594,7 +40621,7 @@
   {
    "id": "windows__w_87",
    "from": "WR126.87",
-   "to": "SR.j",
+   "to": "SWR.j",
    "color": "R",
    "size": 1.5,
    "layer": "factory",
@@ -40606,16 +40633,45 @@
    "route": [
     [
      175,
-     10,
-     88
+     0,
+     80
     ],
     [
-     190,
-     10,
-     88
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     210,
+     8,
+     30
+    ],
+    [
+     210,
+     0,
+     30
     ]
    ],
-   "stub": true,
+   "harness": [
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ]
+   ],
    "circuit": "windows"
   },
   {
@@ -40636,7 +40692,7 @@
   },
   {
    "id": "w_fl_in",
-   "from": "SR.j",
+   "from": "SWR.j",
    "to": "WS_FL.in",
    "color": "R",
    "size": 1.5,
@@ -40644,17 +40700,36 @@
    "sources": [
     "B-390-52"
    ],
-   "sch": [],
-   "route": [
+   "sch": [
     [
-     184,
-     10,
-     70
+     2425.0,
+     4542
     ],
     [
-     184,
+     2425.0,
+     4452
+    ]
+   ],
+   "route": [
+    [
+     204,
      0,
-     70
+     40
+    ],
+    [
+     204,
+     8,
+     40
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     186,
+     8,
+     48
     ],
     [
      184,
@@ -40689,6 +40764,14 @@
    ],
    "harness": [
     [
+     "CON1",
+     "CS"
+    ],
+    [
+     "CS",
+     "DSH"
+    ],
+    [
      "DSH",
      "DC"
     ],
@@ -40701,7 +40784,6 @@
      "COL"
     ]
    ],
-   "stub": true,
    "circuit": "windows"
   },
   {
@@ -40934,7 +41016,7 @@
   },
   {
    "id": "w_fr_in",
-   "from": "SR.j",
+   "from": "SWR.j",
    "to": "WS_FR.in",
    "color": "R",
    "size": 1.5,
@@ -40942,27 +41024,26 @@
    "sources": [
     "B-390-52"
    ],
-   "sch": [],
+   "sch": [
+    [
+     2425.0,
+     4542
+    ],
+    [
+     2425.0,
+     4652
+    ]
+   ],
    "route": [
     [
-     184,
-     10,
-     70
-    ],
-    [
-     184,
+     204,
      0,
-     70
+     40
     ],
     [
-     184,
-     0,
-     80
-    ],
-    [
-     186,
+     204,
      8,
-     48
+     40
     ],
     [
      204,
@@ -40997,14 +41078,6 @@
    ],
    "harness": [
     [
-     "DSH",
-     "CS"
-    ],
-    [
-     "CS",
-     "CON1"
-    ],
-    [
      "CON1",
      "SL1"
     ],
@@ -41017,7 +41090,6 @@
      "DRL"
     ]
    ],
-   "stub": true,
    "circuit": "windows"
   },
   {
@@ -41340,7 +41412,7 @@
   },
   {
    "id": "w_rl_in",
-   "from": "SR.j",
+   "from": "SWR.j",
    "to": "WS_RL.in",
    "color": "R",
    "size": 1.5,
@@ -41348,27 +41420,26 @@
    "sources": [
     "B-390-52"
    ],
-   "sch": [],
+   "sch": [
+    [
+     2425.0,
+     4542
+    ],
+    [
+     2425.0,
+     4852
+    ]
+   ],
    "route": [
     [
-     184,
-     10,
-     70
-    ],
-    [
-     184,
+     204,
      0,
-     70
+     40
     ],
     [
-     184,
-     0,
-     80
-    ],
-    [
-     186,
+     204,
      8,
-     48
+     40
     ],
     [
      204,
@@ -41403,14 +41474,6 @@
    ],
    "harness": [
     [
-     "DSH",
-     "CS"
-    ],
-    [
-     "CS",
-     "CON1"
-    ],
-    [
      "CON1",
      "SL1"
     ],
@@ -41423,7 +41486,6 @@
      "DRL"
     ]
    ],
-   "stub": true,
    "circuit": "windows"
   },
   {
@@ -41590,7 +41652,7 @@
   },
   {
    "id": "w_rr_in",
-   "from": "SR.j",
+   "from": "SWR.j",
    "to": "WS_RR.in",
    "color": "R",
    "size": 1.5,
@@ -41598,27 +41660,26 @@
    "sources": [
     "B-390-52"
    ],
-   "sch": [],
+   "sch": [
+    [
+     2425.0,
+     4542
+    ],
+    [
+     2425.0,
+     5052
+    ]
+   ],
    "route": [
     [
-     184,
-     10,
-     70
-    ],
-    [
-     184,
+     204,
      0,
-     70
+     40
     ],
     [
-     184,
-     0,
-     80
-    ],
-    [
-     186,
+     204,
      8,
-     48
+     40
     ],
     [
      204,
@@ -41653,14 +41714,6 @@
    ],
    "harness": [
     [
-     "DSH",
-     "CS"
-    ],
-    [
-     "CS",
-     "CON1"
-    ],
-    [
      "CON1",
      "SL1"
     ],
@@ -41673,7 +41726,6 @@
      "DRL"
     ]
    ],
-   "stub": true,
    "circuit": "windows"
   },
   {
