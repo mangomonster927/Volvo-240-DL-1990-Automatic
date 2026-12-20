@@ -15,7 +15,7 @@ def bad(p):
     if 150 < x < 153 and 32 < z < 91 and not (abs(ay - 42) < 6 and abs(z - 84) < 6) and not (ay < 22 and z < 46): return 'through the firewall away from a grommet'
     return None
 f = sys.argv[1] if len(sys.argv) > 1 else 'all_circuits'
-d = json.load(open(f'src/circuits/{f}.json'))
+d = json.load(open(f'src/circuits/{f}.json', encoding='utf-8'))
 C = {c['id']: c for c in d['components']}; R = {r['id']: r['pos'] for r in d['refs']}
 def pos(ref):
     if ref in R: return R[ref]

@@ -67,7 +67,7 @@ def in_gate(p): return p[0] >= 476 and abs(p[1]) <= 66 and p[2] > 40   # parts c
 
 
 def nearest(p):
-    if in_gate(p): cand = [k for k in GATE]
+    if in_gate(p): cand = sorted(GATE)   # sorted: a set's order changes between runs, and min() keeps the first of equal candidates
     else: cand = [k for k in N if bay(N[k]) == bay(p) and (k not in GATE or k in ('TGH', 'TGHR'))]
     side = lambda k: 25 if (N[k][1] * p[1] < 0 and abs(N[k][1]) > 10 and abs(p[1]) > 10) else 0   # keep to the part's own side of the engine/car
     return min(cand, key=lambda k: _d(N[k], p) + (0 if abs(N[k][1] - p[1]) < 60 else 40) + side(k))

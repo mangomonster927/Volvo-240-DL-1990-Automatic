@@ -30,9 +30,9 @@ def augment(d):
 for m in MODS:
     for f in m.ALL:
         d = f(); order.append(d['meta']['id']); augment(d)
-        json.dump(d, open(os.path.join(OUT, d['meta']['id'] + '.json'), 'w'), ensure_ascii=False, indent=1)
+        json.dump(d, open(os.path.join(OUT, d['meta']['id'] + '.json'), 'w', encoding='utf-8', newline=''), ensure_ascii=False, indent=1)
 # fuel pump circuit from prototype v1, adapted
-fp = json.load(open(os.path.join(os.path.dirname(__file__), 'fuel_pump_v1.json')))
+fp = json.load(open(os.path.join(os.path.dirname(__file__), 'fuel_pump_v1.json'), encoding='utf-8'))
 import fix_fuel
 fp = fix_fuel.fix(fp)
 import lib
@@ -51,14 +51,14 @@ for c in fp['components']:
 for w in fp['wires']:
     if w['id'] == 'w_jb2_ign': w['sch'] = [[195, 600], [195, 755], [720, 755], [720, 665]]   # below the LH unit instead of through it
 augment(fp)
-json.dump(fp, open(os.path.join(OUT, 'fuel_pump.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump(fp, open(os.path.join(OUT, 'fuel_pump.json'), 'w', encoding='utf-8', newline=''), ensure_ascii=False, indent=1)
 order.insert(order.index('ignition') if 'ignition' in order else len(order), 'fuel_pump')
-json.dump(order, open(os.path.join(OUT, 'order.json'), 'w'))
+json.dump(order, open(os.path.join(OUT, 'order.json'), 'w', encoding='utf-8', newline=''))
 print('circuits:', order)
 
 # ---- whole-car view: every circuit on one sheet (tiles) and one car ----
 import copy
-ds = [json.load(open(os.path.join(OUT, o + '.json'))) for o in order]
+ds = [json.load(open(os.path.join(OUT, o + '.json'), encoding='utf-8')) for o in order]
 COLS, GX, GY, TOP, LEFT = 5, 140, 200, 230, 60
 cw = max(d['sheet']['w'] for d in ds) + GX; ch = max(d['sheet']['h'] for d in ds) + GY
 off = [(LEFT + (i % COLS) * cw, TOP + (i // COLS) * ch) for i in range(len(ds))]
@@ -139,7 +139,7 @@ allc = dict(format='volvo240-wiring/0.2',
             sheet={'w': SW_, 'h': SH_, 'zones': zones}, vehicle=lib.VEHICLE, states=[states[s_] for s_ in order_states], controls=list(ctrls.values()),
             sources=list(srcs.values()), refs=list(refs.values()), components=list(comps.values()), wires=wires, traces=[], watch=[], mystery_pool=[], scenarios=scenarios.SC,
             labels3d=['BAT1', 'ALT8', 'M7', 'LH214', 'R217', 'F1', 'HL_L', 'MP100', 'TL_L', 'RAD178'])
-json.dump(allc, open(os.path.join(OUT, 'all_circuits.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump(allc, open(os.path.join(OUT, 'all_circuits.json'), 'w', encoding='utf-8', newline=''), ensure_ascii=False, indent=1)
 order.append('all_circuits')
-json.dump(order, open(os.path.join(OUT, 'order.json'), 'w'))
+json.dump(order, open(os.path.join(OUT, 'order.json'), 'w', encoding='utf-8', newline=''))
 print('all_circuits:', len(comps), 'parts', len(wires), 'wires', nstub, 'tagged', 'sheet', SW_, SH_)
