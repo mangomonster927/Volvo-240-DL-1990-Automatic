@@ -1,0 +1,4284 @@
+{
+ "format": "volvo240-wiring/0.2",
+ "meta": {
+  "id": "blower_ac",
+  "title": "Heater blower and A/C compressor",
+  "group": "Climate",
+  "summary": "Fuse 3 (ignition X) feeds the fan switch; speeds 1 and 2 run the blower through resistors, speed 3 runs it direct. With the A/C button on, fuse 12 power passes the thermostat and the pressure switch to the A/C relay, which engages the compressor clutch. The A/C knob also feeds fan switch pin 5 (W-R wire), so with the A/C on the fan runs at least on speed 1 even with its knob at 0.",
+  "default_state": "run",
+  "subtitle": "1990 Volvo 240 DL wagon",
+  "mystery_ctl": {
+   "fan": "2",
+   "ac": "on"
+  },
+  "mystery_state": "run",
+  "notes": [
+   "The A/C relay also tells the LH unit to raise the idle (wire R-GR to LH pin 15). That wire is drawn in the injection circuit, not here.",
+   "If the A/C system is low on refrigerant the pressure switch stays open and the clutch never engages. That is a refrigerant problem, not a wiring one."
+  ]
+ },
+ "sheet": {
+  "w": 1300,
+  "h": 920
+ },
+ "vehicle": {
+  "name": "1990 Volvo 240 DL wagon, US, B230F, LH 2.4 + EZ-116K, automatic",
+  "dims_cm": {
+   "length": 484,
+   "width": 171,
+   "height": 146,
+   "wheelbase": 265,
+   "front_axle_x": 87,
+   "track_front": 143,
+   "track_rear": 136,
+   "wheel_radius": 31
+  },
+  "frame": "Positions are in cm. x = distance back from the front bumper, y = to the left (driver side, + left), z = height above the ground.",
+  "harness": {
+   "nodes": {
+    "EF_L": [
+     30,
+     50,
+     74
+    ],
+    "EF_C": [
+     28,
+     0,
+     84
+    ],
+    "EF_F": [
+     16,
+     0,
+     82
+    ],
+    "EF_R": [
+     30,
+     -50,
+     74
+    ],
+    "EL1": [
+     70,
+     56,
+     82
+    ],
+    "EL2": [
+     110,
+     56,
+     84
+    ],
+    "EL3": [
+     144,
+     48,
+     86
+    ],
+    "ER1": [
+     70,
+     -56,
+     82
+    ],
+    "ER2": [
+     110,
+     -56,
+     84
+    ],
+    "ER3": [
+     144,
+     -48,
+     86
+    ],
+    "EI0": [
+     96,
+     36,
+     86
+    ],
+    "EI1": [
+     104,
+     20,
+     87
+    ],
+    "EI2": [
+     144,
+     20,
+     87
+    ],
+    "ERD": [
+     92,
+     -48,
+     62
+    ],
+    "ELO1": [
+     104,
+     -28,
+     52
+    ],
+    "ELO2": [
+     144,
+     -20,
+     42
+    ],
+    "FWC": [
+     146,
+     0,
+     89
+    ],
+    "XL": [
+     84,
+     44,
+     36
+    ],
+    "XC": [
+     90,
+     0,
+     24
+    ],
+    "XR": [
+     104,
+     -27,
+     26
+    ],
+    "TR1": [
+     172,
+     -14,
+     38
+    ],
+    "TR2": [
+     198,
+     14,
+     34
+    ],
+    "GL": [
+     150,
+     42,
+     84
+    ],
+    "GR": [
+     150,
+     -42,
+     84
+    ],
+    "DL": [
+     164,
+     42,
+     80
+    ],
+    "DC": [
+     164,
+     0,
+     82
+    ],
+    "DR": [
+     164,
+     -42,
+     80
+    ],
+    "COL": [
+     184,
+     37,
+     76
+    ],
+    "DSH": [
+     184,
+     0,
+     80
+    ],
+    "CS": [
+     186,
+     8,
+     48
+    ],
+    "KL": [
+     168,
+     70,
+     60
+    ],
+    "KL2": [
+     168,
+     72,
+     32
+    ],
+    "KR": [
+     168,
+     -68,
+     60
+    ],
+    "KR2": [
+     168,
+     -70,
+     32
+    ],
+    "APB": [
+     160,
+     76,
+     92
+    ],
+    "AP": [
+     196,
+     77,
+     119.5
+    ],
+    "APT": [
+     229,
+     74,
+     139.5
+    ],
+    "RF1": [
+     234,
+     44,
+     140
+    ],
+    "RFC": [
+     234,
+     0,
+     140
+    ],
+    "RFL": [
+     350,
+     73,
+     140
+    ],
+    "RFL2": [
+     440,
+     71,
+     140
+    ],
+    "DFL": [
+     168,
+     82,
+     70
+    ],
+    "DFR": [
+     168,
+     -82,
+     70
+    ],
+    "SBL": [
+     264,
+     76,
+     30
+    ],
+    "SBR": [
+     264,
+     -76,
+     30
+    ],
+    "DRL": [
+     264,
+     82,
+     60
+    ],
+    "DRR": [
+     264,
+     -82,
+     60
+    ],
+    "SL1": [
+     184,
+     74,
+     27
+    ],
+    "SL2": [
+     300,
+     74,
+     27
+    ],
+    "SL3": [
+     400,
+     72,
+     30
+    ],
+    "SR1": [
+     184,
+     -74,
+     27
+    ],
+    "SR2": [
+     300,
+     -74,
+     27
+    ],
+    "SR3": [
+     400,
+     -72,
+     30
+    ],
+    "CON1": [
+     204,
+     8,
+     30
+    ],
+    "CON2": [
+     250,
+     8,
+     30
+    ],
+    "FLC": [
+     240,
+     12,
+     27
+    ],
+    "SEATL": [
+     240,
+     38,
+     28
+    ],
+    "SEATR": [
+     240,
+     -38,
+     28
+    ],
+    "UB1": [
+     330,
+     30,
+     22
+    ],
+    "UB2": [
+     360,
+     -20,
+     22
+    ],
+    "TANKH": [
+     398,
+     40,
+     46
+    ],
+    "RQL": [
+     450,
+     72,
+     50
+    ],
+    "RCL": [
+     478,
+     60,
+     58
+    ],
+    "RCC": [
+     480,
+     0,
+     58
+    ],
+    "RCR": [
+     478,
+     -60,
+     58
+    ],
+    "RQR": [
+     450,
+     -72,
+     50
+    ],
+    "DPB": [
+     477,
+     73,
+     92
+    ],
+    "DPL": [
+     475,
+     74,
+     118
+    ],
+    "DPT": [
+     470,
+     71,
+     140
+    ],
+    "RFT": [
+     471,
+     30,
+     140.5
+    ],
+    "TGH": [
+     472,
+     40,
+     141.5
+    ],
+    "TGS1": [
+     473,
+     61,
+     139
+    ],
+    "TGS2": [
+     482,
+     63.5,
+     98
+    ],
+    "TGHR": [
+     472,
+     -40,
+     141.5
+    ],
+    "TGS1R": [
+     473,
+     -61,
+     139
+    ],
+    "TGS2R": [
+     482,
+     -63.5,
+     98
+    ],
+    "TG2": [
+     481.5,
+     20,
+     90
+    ],
+    "TG3": [
+     481.5,
+     24,
+     66
+    ]
+   },
+   "edges": [
+    [
+     "EF_L",
+     "EF_C"
+    ],
+    [
+     "EF_C",
+     "EF_R"
+    ],
+    [
+     "EF_F",
+     "EF_C"
+    ],
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ERD"
+    ],
+    [
+     "ERD",
+     "ELO1"
+    ],
+    [
+     "ELO1",
+     "ELO2"
+    ],
+    [
+     "ER3",
+     "ELO2"
+    ],
+    [
+     "EL3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "XL"
+    ],
+    [
+     "XL",
+     "XC"
+    ],
+    [
+     "XC",
+     "XR"
+    ],
+    [
+     "XR",
+     "ELO1"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "ELO2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "TR2"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DL",
+     "COL"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CON2"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ],
+    [
+     "FLC",
+     "SEATL"
+    ],
+    [
+     "FLC",
+     "SEATR"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KL",
+     "DFL"
+    ],
+    [
+     "KR",
+     "DFR"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RF1"
+    ],
+    [
+     "RF1",
+     "RFC"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ],
+    [
+     "SL3",
+     "TANKH"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ],
+    [
+     "RCR",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ],
+    [
+     "DPB",
+     "DPL"
+    ],
+    [
+     "DPL",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFL2"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGH"
+    ],
+    [
+     "TGH",
+     "TGS1"
+    ],
+    [
+     "TGS1",
+     "TGS2"
+    ],
+    [
+     "TGS2",
+     "TG2"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ],
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ],
+    [
+     "TG2",
+     "TG3"
+    ]
+   ]
+  }
+ },
+ "states": [
+  {
+   "id": "off",
+   "label": "Key off",
+   "battery_v": 12.6,
+   "help": "Key out or at 0. Only always-hot circuits (fuses 6–10, lights switch) are live."
+  },
+  {
+   "id": "acc",
+   "label": "Key at I",
+   "battery_v": 12.5,
+   "help": "Accessory position: the X terminal is live (fuses 1–3: radio, wipers, horn, blower)."
+  },
+  {
+   "id": "on",
+   "label": "Key on",
+   "battery_v": 12.4,
+   "help": "Position II, engine off: everything on the ignition is live."
+  },
+  {
+   "id": "crank",
+   "label": "Cranking",
+   "battery_v": 10.2,
+   "help": "Position III: the starter cranks. X and 15I drop out to save current; 15 stays on."
+  },
+  {
+   "id": "run",
+   "label": "Engine running",
+   "battery_v": 14.0,
+   "help": "Engine running, alternator charging at about 14 V."
+  }
+ ],
+ "controls": [
+  {
+   "id": "fan",
+   "label": "Fan speed",
+   "default": "2",
+   "options": [
+    {
+     "id": "0",
+     "label": "0"
+    },
+    {
+     "id": "1",
+     "label": "1"
+    },
+    {
+     "id": "2",
+     "label": "2"
+    },
+    {
+     "id": "3",
+     "label": "3"
+    }
+   ]
+  },
+  {
+   "id": "ac",
+   "label": "A/C button",
+   "default": "on",
+   "options": [
+    {
+     "id": "off",
+     "label": "Off"
+    },
+    {
+     "id": "on",
+     "label": "On"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "B-390-50",
+   "title": "Bentley 390-50, 1990 wiring diagram p3 (A–D)",
+   "file": "research/bentley_photos/closeups/390-50_1990_wiring_p3_AtoD_closeup.jpg"
+  },
+  {
+   "id": "B-390-52",
+   "title": "Bentley 390-52, 1990 wiring diagram p5 (H–L)",
+   "file": "research/bentley_photos/closeups/390-52_1990_wiring_p5_HtoL_closeup.jpg"
+  },
+  {
+   "id": "B-390-1",
+   "title": "Bentley 390-1/390-2, fuse positions (1990 US)",
+   "file": "research/bentley_photos/390-1_fuse_positions.jpg"
+  },
+  {
+   "id": "B-390-3",
+   "title": "Bentley 390-3, relay locations",
+   "file": "research/bentley_photos/390-3_relay_locations.jpg"
+  },
+  {
+   "id": "B-390-4",
+   "title": "Bentley 390-4 to 390-7, ground locations",
+   "file": "research/bentley_photos/390-4_grounds_main.jpg"
+  },
+  {
+   "id": "B-390-10",
+   "title": "Bentley 390-10, ignition switch power distribution 1990",
+   "file": "research/bentley_photos/390-10_ignition_switch_power_1990.jpg"
+  },
+  {
+   "id": "REG",
+   "title": "Component register for this car (tile-by-tile read of the Bentley 1990 diagram)",
+   "file": "research/transcription/component_register.md"
+  },
+  {
+   "id": "INV",
+   "title": "Electrical inventory for this car",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "H-12-29",
+   "title": "Haynes 12-29, charging and starter circuits (1984 on)",
+   "file": "research/haynes_pages/12-29_charging_and_starter_circuits_1984on.png"
+  },
+  {
+   "id": "HAYNES",
+   "title": "Haynes 240 manual notes for this car",
+   "file": "research/charm_notes/05_haynes_240_notes.md"
+  },
+  {
+   "id": "C-CHG",
+   "title": "CHARM charging and starting fault tracing",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "C-VDROP",
+   "title": "CHARM general diagnostics: voltage-drop limits 0.3 V + / 0.1 V −",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "T-240",
+   "title": "240turbo.com pin functions 1989–93",
+   "file": "research/charm_notes/04_240turbo_pin_functions.md"
+  },
+  {
+   "id": "PDF",
+   "title": "volvo_240__1990.pdf (US circuit diagrams)",
+   "file": "volvo_240__1990.pdf"
+  },
+  {
+   "id": "OWNER",
+   "title": "Chris (photos and notes on this car)",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "EST",
+   "title": "Estimate, not from a source. Confirm on the car."
+  },
+  {
+   "id": "BB_ACMS",
+   "title": "Brickboard: 240 A/C knob microswitch keeps the fan on (1986 and later A/C overrides the fan switch)",
+   "file": "https://brickboard.com/RWD/volvo/1103179/220/240/260/280/microswitch_side_ac_switch_inside.html"
+  },
+  {
+   "id": "VF_WR",
+   "title": "VolvoForums: 1990 240 blower; the W-R wire from the A/C microswitch forces at least low speed",
+   "file": "https://volvoforums.com/forum/volvo-240-740-940-12/90-240-blower-motor-problem-73272/"
+  }
+ ],
+ "refs": [
+  {
+   "id": "BODY",
+   "label": "Body / chassis ground",
+   "sch": {
+    "y": 880,
+    "x1": 30,
+    "x2": 1270
+   },
+   "pos": [
+    250,
+    0,
+    25
+   ],
+   "help": "All sheet metal. The meter's black probe sits here by default (any clean bare-metal point)."
+  },
+  {
+   "id": "ENGINE",
+   "label": "Engine block ground",
+   "sch": {
+    "y": 838,
+    "x1": 30,
+    "x2": 1270
+   },
+   "pos": [
+    124,
+    16,
+    50
+   ],
+   "help": "The engine and intake manifold. Reaches the battery through the engine ground strap to the body, plus Chris's added alternator-to-battery cable."
+  }
+ ],
+ "components": [
+  {
+   "id": "BAT1",
+   "kind": "battery",
+   "name": "Battery",
+   "short": "Battery",
+   "vnum": "1",
+   "location": {
+    "text": "Engine bay, front left (driver side)",
+    "pos": [
+     55,
+     44,
+     72
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Battery positive",
+     "sch": [
+      130,
+      102
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Battery negative",
+     "sch": [
+      130,
+      132
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "source",
+     "id": "cell",
+     "pos": "pos",
+     "neg": "neg",
+     "rint": 0.015
+    }
+   ],
+   "faults": [
+    {
+     "id": "weak",
+     "label": "Weak battery (10.5 V rested)",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.85
+     }
+    },
+    {
+     "id": "terminal",
+     "label": "Corroded or loose terminal clamp (click, no crank; lights die when you turn the key)",
+     "effect": {
+      "element": "cell",
+      "rint_add": 0.06
+     }
+    },
+    {
+     "id": "sulfated",
+     "label": "Battery worn out (sulfated): slow crank on cold mornings",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.92,
+      "rint_add": 0.03
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rest",
+     "title": "Resting voltage",
+     "how": "Key off, engine off for an hour. Meter across the battery posts.",
+     "expect": "Full 12.7 V · half 12.3 V · flat 11.6 V (CHARM B3)",
+     "sources": [
+      "C-CHG"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "off"
+     }
+    },
+    {
+     "id": "crankv",
+     "title": "Voltage while cranking",
+     "how": "Meter across the posts while someone cranks for up to 10 s.",
+     "expect": "Stays at 9.5 V or more (CHARM B5). Under 9 V and slow = battery, cables or solenoid contacts.",
+     "sources": [
+      "C-CHG",
+      "HAYNES"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "drain",
+     "title": "Parasitic drain",
+     "how": "Everything off, doors shut. Meter on the 10 A range in series with the − cable.",
+     "expect": "Under about 0.05 A. The clock alone draws about 5 mA (CHARM B2).",
+     "sources": [
+      "C-CHG"
+     ]
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4",
+    "C-CHG"
+   ],
+   "sch": {
+    "x": 40,
+    "y": 80,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "JB2",
+   "kind": "junction",
+   "name": "Junction box",
+   "short": "Junction box",
+   "vnum": "2",
+   "location": {
+    "text": "Front left inner fender next to the battery (probably the slim black box behind the step relay)",
+    "pos": [
+     84,
+     64,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "6.0 R from battery +",
+     "sch": [
+      190,
+      172
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Studs: 4.0 R to ignition switch 30, 4.0 R to the fuse block, 1.0 R to the delay relay",
+     "sch": [
+      260,
+      172
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "bus",
+     "a": "in",
+     "b": "out",
+     "ohms": 0.002
+    }
+   ],
+   "faults": [
+    {
+     "id": "loose",
+     "label": "Loose or corroded junction box stud",
+     "effect": {
+      "element": "bus",
+      "ohms_add": 0.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed on both studs",
+     "how": "Cover off. Red on each stud, black on body.",
+     "expect": "Battery voltage",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "JB2.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "OWNER"
+   ],
+   "w": 70,
+   "sch": {
+    "x": 190,
+    "y": 150,
+    "w": 70,
+    "h": 50
+   }
+  },
+  {
+   "id": "G_BATT",
+   "kind": "ground",
+   "name": "Battery ground to body",
+   "short": "Battery ground to body",
+   "location": {
+    "text": "Left front wheelhousing, next to the battery",
+    "pos": [
+     70,
+     58.5,
+     66
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      180,
+      840
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_BATT.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Battery to body"
+  },
+  {
+   "id": "IGN3",
+   "kind": "switch",
+   "name": "Ignition switch",
+   "short": "Ignition switch",
+   "vnum": "3",
+   "location": {
+    "text": "Behind the steering column shroud",
+    "pos": [
+     188,
+     34,
+     79
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Battery feed (4.0 R from the junction box)",
+     "sch": [
+      330,
+      262
+     ]
+    },
+    {
+     "id": "X",
+     "name": "X",
+     "fn": "Load-relief circuit, live at I and II, off while cranking (4.0 Y)",
+     "sch": [
+      420,
+      262
+     ]
+    },
+    {
+     "id": "15I",
+     "name": "15I",
+     "fn": "Run only (4.0 BL-Y): fuses 12 and 13",
+     "sch": [
+      420,
+      292
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "x",
+     "a": "30",
+     "b": "X",
+     "ohms": 0.01,
+     "states": [
+      "acc",
+      "on",
+      "run"
+     ],
+     "label": "X"
+    },
+    {
+     "type": "switch",
+     "id": "s15i",
+     "a": "30",
+     "b": "15I",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "run"
+     ],
+     "label": "15I"
+    }
+   ],
+   "notes": "Key positions (Bentley 390-10, 1990 on): I = X · II = X, 15I, 15 · III (start) = 15, 50. X and 15I drop out while cranking.",
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "T-240"
+   ],
+   "part": "Volvo 9447805 (1990–93)",
+   "w": 90,
+   "sch": {
+    "x": 330,
+    "y": 240,
+    "w": 90,
+    "h": 74
+   },
+   "faults": [
+    {
+     "id": "wornX",
+     "label": "X contact burnt (wipers, blower, horn, lighter and radio dead; engine runs)",
+     "effect": {
+      "element": "x",
+      "open": true
+     }
+    },
+    {
+     "id": "worn15i",
+     "label": "15I contact burnt (gauges, warning lamps, windows and seat heat dead; engine runs)",
+     "effect": {
+      "element": "s15i",
+      "open": true
+     }
+    },
+    {
+     "id": "stuckon",
+     "label": "Switch contacts stick at ON (X, 15 and 15I stay live with the key out)",
+     "effect": [
+      {
+       "element": "x",
+       "stuck": true
+      },
+      {
+       "element": "s15i",
+       "stuck": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "kind": "fuse",
+   "name": "Fuse 3, 16A (heater blower)",
+   "short": "Fuse 3",
+   "vnum": "10/3",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 3 counting from the top. Red ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     57.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: ignition X (estimate)",
+     "sch": [
+      520,
+      262.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 4.0 W-SB to the fan switch",
+     "sch": [
+      590,
+      262.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 16,
+     "ohms": 0.006
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F3.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 16,
+   "sch": {
+    "x": 520,
+    "y": 247,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "F12",
+   "kind": "fuse",
+   "name": "Fuse 12, 8A (window relay, A/C relay, seat-belt warning, defroster switch)",
+   "short": "Fuse 12",
+   "vnum": "10/12",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 12 counting from the top. White ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     42.8
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: ignition 15I",
+     "sch": [
+      520,
+      442.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.0 BL-Y",
+     "sch": [
+      590,
+      442.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 8,
+     "ohms": 0.01
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F12.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 8,
+   "sch": {
+    "x": 520,
+    "y": 427,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "FSW76",
+   "kind": "switch",
+   "name": "Heater fan switch",
+   "short": "Fan switch",
+   "vnum": "76",
+   "location": {
+    "text": "Climate panel on the centre stack, left knob; the resistors sit in the heater box",
+    "pos": [
+     192.5,
+     8,
+     75
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed (4.0 W-SB) from fuse 3",
+     "sch": [
+      680,
+      262
+     ]
+    },
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "A/C low-speed feed (W-R) from the A/C knob microswitch",
+     "sch": [
+      680,
+      292
+     ]
+    },
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "Speed 1 out to the resistor pack",
+     "sch": [
+      790,
+      262
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Speed 2 out to the resistor pack",
+     "sch": [
+      790,
+      292
+     ]
+    },
+    {
+     "id": "3",
+     "name": "3",
+     "fn": "Speed 3 out, straight to the blower",
+     "sch": [
+      790,
+      322
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "s0",
+     "a": "5",
+     "b": "1",
+     "ohms": 0.02,
+     "when": {
+      "fan": [
+       "0"
+      ]
+     },
+     "label": "A/C low"
+    },
+    {
+     "type": "switch",
+     "id": "s1",
+     "a": "in",
+     "b": "1",
+     "ohms": 0.02,
+     "when": {
+      "fan": [
+       "1"
+      ]
+     },
+     "label": "1"
+    },
+    {
+     "type": "switch",
+     "id": "s2",
+     "a": "in",
+     "b": "2",
+     "ohms": 0.02,
+     "when": {
+      "fan": [
+       "2"
+      ]
+     },
+     "label": "2"
+    },
+    {
+     "type": "switch",
+     "id": "s3",
+     "a": "in",
+     "b": "3",
+     "ohms": 0.02,
+     "when": {
+      "fan": [
+       "3"
+      ]
+     },
+     "label": "3"
+    }
+   ],
+   "tests": [
+    {
+     "id": "out",
+     "title": "Switch outputs",
+     "how": "Key on, back-probe each output at the switch while turning the knob.",
+     "expect": "Battery voltage on the output for the selected speed only.",
+     "sources": [
+      "EST"
+     ],
+     "probe": {
+      "red": "FSW76.3",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-50",
+    "HAYNES"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 680,
+    "y": 240,
+    "w": 110,
+    "h": 104
+   },
+   "faults": [
+    {
+     "id": "melt",
+     "label": "Speed 3 contact burnt (switch hot, fan weak on 3)",
+     "effect": {
+      "element": "s3",
+      "ohms_add": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "BRES76",
+   "kind": "load",
+   "name": "Blower resistor pack",
+   "short": "Blower resistors",
+   "vnum": "76",
+   "location": {
+    "text": "Inside the heater box, in the air stream next to the blower (dash must come apart on a 240)",
+    "pos": [
+     172,
+     -8,
+     62
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "Speed 1 in from the fan switch",
+     "sch": [
+      860,
+      262
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Speed 2 in from the fan switch",
+     "sch": [
+      860,
+      292
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out to the blower motor",
+     "sch": [
+      960,
+      262
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "r1",
+     "a": "1",
+     "b": "2",
+     "ohms": 1.2
+    },
+    {
+     "type": "resistor",
+     "id": "r2",
+     "a": "2",
+     "b": "out",
+     "ohms": 0.6
+    }
+   ],
+   "faults": [
+    {
+     "id": "r",
+     "label": "Resistor burnt open (only speed 3 works)",
+     "effect": {
+      "element": "r2",
+      "open": true
+     }
+    },
+    {
+     "id": "r1",
+     "label": "First coil open (speed 1 dead)",
+     "effect": {
+      "element": "r1",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "only3",
+     "title": "Only high speed works",
+     "how": "Fan works on 3 only.",
+     "expect": "Classic burnt blower resistor. Measure across the pack: about 0.6 Ω and 1.8 Ω (estimate).",
+     "sources": [
+      "HAYNES"
+     ]
+    }
+   ],
+   "notes": "Wire colours between the switch, resistors and motor are estimates (the drawing shows 1.0 BL and 1.0 GN at the motor).",
+   "sources": [
+    "B-390-50",
+    "HAYNES"
+   ],
+   "icon": "sensor",
+   "w": 110,
+   "sch": {
+    "x": 860,
+    "y": 240,
+    "w": 100,
+    "h": 74
+   }
+  },
+  {
+   "id": "BLW75",
+   "kind": "load",
+   "name": "Heater blower motor",
+   "short": "Blower",
+   "vnum": "75",
+   "location": {
+    "text": "Heater box, middle of the dash",
+    "pos": [
+     170,
+     0,
+     62
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed (1.0 BL / GN) from the fan switch",
+     "sch": [
+      1040,
+      262
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Ground (1.0 SB) at the console right support",
+     "sch": [
+      1160,
+      262
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "+",
+     "b": "-",
+     "ohms": 1.1,
+     "min_run_v": 3.5
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Motor open (worn brushes or burnt winding)",
+     "effect": {
+      "element": "motor",
+      "open": true
+     }
+    },
+    {
+     "id": "seized",
+     "label": "Bearings seizing (draws too much, blows fuse 3)",
+     "effect": {
+      "element": "motor",
+      "ohms": 0.3
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the motor",
+     "how": "Switch on. Back-probe the motor plug, red on the feed, black on the other terminal.",
+     "expect": "Battery voltage = motor fault if it does not run. No voltage = work back toward the switch and fuse.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "BLW75.+",
+      "black": "BLW75.-",
+      "state": null
+     }
+    }
+   ],
+   "notes": "To bench-test, power the terminals through fused jumpers (Haynes).",
+   "sources": [
+    "B-390-50",
+    "HAYNES"
+   ],
+   "icon": "motor",
+   "active": "motor",
+   "w": 120,
+   "size3": 8,
+   "sch": {
+    "x": 1040,
+    "y": 240,
+    "w": 120,
+    "h": 50
+   }
+  },
+  {
+   "id": "ACS",
+   "kind": "switch",
+   "name": "A/C button and thermostat",
+   "short": "A/C switch",
+   "vnum": "107",
+   "location": {
+    "text": "Climate panel on the centre stack, right end; thermostat 107 at the evaporator",
+    "pos": [
+     192.5,
+     -11,
+     77.5
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed (1.0 BL-Y) from fuse 12",
+     "sch": [
+      680,
+      442
+     ]
+    },
+    {
+     "id": "lo",
+     "name": "lo",
+     "fn": "Low-speed feed (W-R) to fan switch pin 5",
+     "sch": [
+      680,
+      472
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "To the pressure switch",
+     "sch": [
+      790,
+      442
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "btn",
+     "a": "in",
+     "b": "x",
+     "ohms": 0.05,
+     "when": {
+      "ac": [
+       "on"
+      ]
+     },
+     "label": "A/C"
+    },
+    {
+     "type": "switch",
+     "id": "stat",
+     "a": "x",
+     "b": "out",
+     "ohms": 0.05,
+     "label": "Thermostat"
+    },
+    {
+     "type": "switch",
+     "id": "micro",
+     "a": "in",
+     "b": "lo",
+     "ohms": 0.05,
+     "when": {
+      "ac": [
+       "on"
+      ]
+     },
+     "label": "Microswitch"
+    }
+   ],
+   "faults": [
+    {
+     "id": "thermo",
+     "label": "Thermostat stuck open (no compressor)",
+     "effect": {
+      "element": "stat",
+      "open": true
+     }
+    },
+    {
+     "id": "micro",
+     "label": "Microswitch on the A/C knob stuck closed (fan forced on low, compressor stays off)",
+     "effect": {
+      "element": "micro",
+      "stuck": true
+     }
+    },
+    {
+     "id": "knob",
+     "label": "A/C knob turned past its off detent (fan forced on low and the compressor runs)",
+     "effect": [
+      {
+       "element": "micro",
+       "stuck": true
+      },
+      {
+       "element": "btn",
+       "stuck": true
+      }
+     ]
+    }
+   ],
+   "notes": "From 1986 on, turning the A/C on also feeds the fan switch through a microswitch on the A/C knob and a W-R wire, so the fan runs at least on speed 1 even with its knob at 0. That stops the evaporator icing up. The feed comes from fuse 12, so it only works with the key on. One write-up says the W-R wire comes from the A/C relay instead; the forum sources say the knob microswitch.",
+   "sources": [
+    "B-390-50",
+    "REG",
+    "BB_ACMS",
+    "VF_WR"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 680,
+    "y": 420,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "PS223",
+   "kind": "switch",
+   "name": "Receiver-drier pressure switch",
+   "short": "Pressure switch",
+   "vnum": "223",
+   "location": {
+    "text": "On the receiver-drier, right front of the engine bay",
+    "pos": [
+     40,
+     -55,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "a",
+     "name": "a",
+     "fn": "From the A/C switch",
+     "sch": [
+      860,
+      442
+     ]
+    },
+    {
+     "id": "b",
+     "name": "b",
+     "fn": "To the A/C relay (GN)",
+     "sch": [
+      970,
+      442
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "sw",
+     "a": "a",
+     "b": "b",
+     "ohms": 0.05,
+     "label": "Pressure OK"
+    }
+   ],
+   "faults": [
+    {
+     "id": "low",
+     "label": "Open: refrigerant low (compressor never engages)",
+     "effect": {
+      "element": "sw",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "jump",
+     "title": "Bridge the switch",
+     "how": "Key on, A/C and fan on. Unplug and bridge the two wires briefly.",
+     "expect": "Clutch clicks in = switch open, usually because the system is low on refrigerant. Get it checked before running it bridged.",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 860,
+    "y": 420,
+    "w": 110,
+    "h": 50
+   }
+  },
+  {
+   "id": "ACR129",
+   "kind": "relay",
+   "name": "A/C relay (with delay)",
+   "short": "A/C relay",
+   "vnum": "129",
+   "location": {
+    "text": "Right side of the centre console, under the dash",
+    "pos": [
+     200,
+     -15,
+     50
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Feed (1.0 BL-Y) from fuse 12",
+     "sch": [
+      1040,
+      442
+     ]
+    },
+    {
+     "id": "86",
+     "name": "86",
+     "fn": "Trigger from the pressure switch (GN)",
+     "sch": [
+      1040,
+      472
+     ]
+    },
+    {
+     "id": "85",
+     "name": "85",
+     "fn": "Ground (SB)",
+     "sch": [
+      1150,
+      442
+     ]
+    },
+    {
+     "id": "87",
+     "name": "87",
+     "fn": "Out to the compressor clutch",
+     "sch": [
+      1150,
+      472
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "coil",
+     "id": "coil",
+     "a": "86",
+     "b": "85",
+     "ohms": 80,
+     "pull_in_v": 7
+    },
+    {
+     "type": "contact",
+     "id": "cont",
+     "a": "30",
+     "b": "87",
+     "coil": "coil",
+     "ohms": 0.02,
+     "label": "30–87",
+     "states": [
+      "run"
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "id": "dead",
+     "label": "Relay dead",
+     "effect": {
+      "element": "coil",
+      "open": true
+     }
+    },
+    {
+     "id": "welded",
+     "label": "Contacts welded (compressor clutch stays engaged with the A/C off)",
+     "effect": {
+      "element": "cont",
+      "stuck": true
+     }
+    },
+    {
+     "id": "stuck",
+     "label": "Contacts welded (compressor runs with the A/C off)",
+     "effect": {
+      "element": "cont",
+      "stuck": true
+     }
+    }
+   ],
+   "notes": "Delays the compressor until the LH unit has opened the idle valve. Simplified here: the clutch only engages with the engine running.",
+   "sources": [
+    "B-390-52",
+    "REG",
+    "B-390-3"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 1040,
+    "y": 420,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "CLU105",
+   "kind": "load",
+   "name": "A/C compressor clutch",
+   "short": "Compressor clutch",
+   "vnum": "105",
+   "location": {
+    "text": "Compressor, low on the right front of the engine",
+    "pos": [
+     86,
+     -32,
+     40
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed from the A/C relay",
+     "sch": [
+      1040,
+      642
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "Ground through the compressor body",
+     "sch": [
+      1160,
+      642
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "coil",
+     "a": "+",
+     "b": "-",
+     "ohms": 3.6,
+     "min_run_v": 7
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Clutch coil open",
+     "effect": {
+      "element": "coil",
+      "open": true
+     }
+    },
+    {
+     "id": "shorted",
+     "label": "Clutch coil shorted (blows fuse 12)",
+     "effect": {
+      "element": "coil",
+      "ohms": 0.3
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "ohm",
+     "title": "Clutch coil",
+     "how": "Unplug. Ohmmeter from the clutch wire to the compressor body.",
+     "expect": "About 3–4 Ω (typical; EST).",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "HAYNES"
+   ],
+   "icon": "clutch",
+   "active": "coil",
+   "w": 120,
+   "sch": {
+    "x": 1040,
+    "y": 620,
+    "w": 120,
+    "h": 50
+   }
+  },
+  {
+   "id": "G_CONR",
+   "kind": "ground",
+   "name": "Console right-support grounds",
+   "short": "Console right-support grounds",
+   "location": {
+    "text": "Centre console, right-side support (2 points)",
+    "pos": [
+     205,
+     -14,
+     34
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      1210,
+      320
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_CONR.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "notes": "A/C relay, window relay, overdrive relay and the heater blower motor.",
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Console R"
+  },
+  {
+   "id": "G_CONS",
+   "kind": "ground",
+   "name": "Floor ground left of the gear lever",
+   "short": "Floor ground left of the gear lever",
+   "location": {
+    "text": "Passenger compartment floor, left of the gear lever, under the dash harness",
+    "pos": [
+     205,
+     12,
+     30
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      900,
+      620
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_CONS.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Headlight relay, bulb-failure sensor, wiper relay, instruments, flasher, defroster, tailgate wiper switch, radio, window switches, horn, cigar lighter, speedometer all ground here.",
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Console floor"
+  },
+  {
+   "id": "G_COMP",
+   "kind": "ground",
+   "name": "A/C compressor body to engine",
+   "short": "A/C compressor body to engine",
+   "location": {
+    "text": "Compressor mounting bracket",
+    "pos": [
+     98,
+     -30,
+     48
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      1240,
+      740
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_COMP.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "EST"
+   ],
+   "base": "ENGINE",
+   "tag_left": true,
+   "tag": "A/C compressor"
+  },
+  {
+   "id": "G_STRAP",
+   "kind": "ground",
+   "name": "Engine ground strap",
+   "short": "Engine ground strap",
+   "location": {
+    "text": "Between the engine and the body, left side (exact spot not confirmed)",
+    "pos": [
+     110,
+     42,
+     56
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      330,
+      880
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_STRAP.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Engine strap"
+  }
+ ],
+ "wires": [
+  {
+   "id": "w_batneg",
+   "from": "BAT1.neg",
+   "to": "G_BATT.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     155.0,
+     132
+    ],
+    [
+     155.0,
+     840
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     66
+    ],
+    [
+     55,
+     58.5,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_jb",
+   "from": "BAT1.pos",
+   "to": "JB2.in",
+   "color": "R",
+   "size": 6.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     170.0,
+     102
+    ],
+    [
+     170.0,
+     172
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     55,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     84
+    ],
+    [
+     70,
+     64,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_ign",
+   "from": "JB2.out",
+   "to": "IGN3.30",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     295.0,
+     172
+    ],
+    [
+     295.0,
+     262
+    ]
+   ],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     34,
+     76
+    ],
+    [
+     184,
+     34,
+     79
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_strap",
+   "from": "ENGINE",
+   "to": "G_STRAP.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "H-12-29"
+   ],
+   "note": "Engine to body ground strap.",
+   "sch": [],
+   "route": [
+    [
+     124,
+     16,
+     56
+    ],
+    [
+     110,
+     16,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "w_x_f3",
+   "from": "IGN3.X",
+   "to": "F3.in",
+   "color": "Y",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10",
+    "B-390-50"
+   ],
+   "note": "Drawn straight to fuse 3 for clarity: really the 4.0 Y from switch X into the fuse 2 position, bussed across to fuse 3 inside the block.",
+   "sch": [],
+   "route": [
+    [
+     188,
+     37,
+     79
+    ],
+    [
+     188,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     68,
+     60
+    ],
+    [
+     168,
+     68,
+     57.2
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ]
+   ]
+  },
+  {
+   "id": "w_15i_f12",
+   "from": "IGN3.15I",
+   "to": "F12.in",
+   "color": "BL-Y",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     460,
+     292
+    ],
+    [
+     460,
+     442
+    ],
+    [
+     520,
+     442
+    ]
+   ],
+   "route": [
+    [
+     188,
+     37,
+     79
+    ],
+    [
+     188,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     172,
+     72,
+     32
+    ],
+    [
+     172,
+     68,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_f3",
+   "from": "F3.out",
+   "to": "FSW76.in",
+   "color": "W-SB",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-50"
+   ],
+   "sch": [],
+   "route": [
+    [
+     172,
+     70,
+     57.2
+    ],
+    [
+     172,
+     70,
+     60
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     184,
+     0,
+     75
+    ],
+    [
+     184,
+     8,
+     75
+    ]
+   ],
+   "harness": [
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ]
+   ]
+  },
+  {
+   "id": "w_blw",
+   "from": "FSW76.3",
+   "to": "BLW75.+",
+   "color": "BL",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-50",
+    "HAYNES"
+   ],
+   "sch": [
+    [
+     820,
+     322
+    ],
+    [
+     820,
+     355
+    ],
+    [
+     1000,
+     355
+    ],
+    [
+     1000,
+     262
+    ]
+   ],
+   "route": [
+    [
+     192.5,
+     0,
+     75
+    ],
+    [
+     192.5,
+     0,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "w_fs1",
+   "from": "FSW76.1",
+   "to": "BRES76.1",
+   "color": "GN",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "confidence": "colour estimated",
+   "sch": [],
+   "route": [
+    [
+     192.5,
+     8,
+     62
+    ],
+    [
+     192.5,
+     -8,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "w_fs2",
+   "from": "FSW76.2",
+   "to": "BRES76.2",
+   "color": "BL",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "confidence": "colour estimated",
+   "sch": [],
+   "route": [
+    [
+     192.5,
+     8,
+     62
+    ],
+    [
+     192.5,
+     -8,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "w_res",
+   "from": "BRES76.out",
+   "to": "BLW75.+",
+   "color": "GN",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-50"
+   ],
+   "sch": [],
+   "route": [
+    [
+     170,
+     -8,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "w_blw_g",
+   "from": "BLW75.-",
+   "to": "G_CONR.lug",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-50",
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     1185.0,
+     262
+    ],
+    [
+     1185.0,
+     320
+    ]
+   ],
+   "route": [
+    [
+     164,
+     0,
+     62
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     205,
+     8,
+     30
+    ],
+    [
+     205,
+     8,
+     34
+    ]
+   ],
+   "harness": [
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_f12_ac",
+   "from": "F12.out",
+   "to": "ACS.in",
+   "color": "BL-Y",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-50"
+   ],
+   "sch": [],
+   "route": [
+    [
+     168,
+     68,
+     42.8
+    ],
+    [
+     168,
+     72,
+     42.8
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     184,
+     0,
+     77.5
+    ],
+    [
+     192.5,
+     0,
+     77.5
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ]
+   ]
+  },
+  {
+   "id": "w_f12_acr",
+   "from": "F12.out",
+   "to": "ACR129.30",
+   "color": "BL-Y",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     620,
+     442
+    ],
+    [
+     620,
+     380
+    ],
+    [
+     1020,
+     380
+    ],
+    [
+     1020,
+     442
+    ],
+    [
+     1040,
+     442
+    ]
+   ],
+   "route": [
+    [
+     168,
+     68,
+     42.8
+    ],
+    [
+     168,
+     72,
+     42.8
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     186,
+     8,
+     50
+    ],
+    [
+     200,
+     8,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "id": "w_aclo",
+   "from": "ACS.lo",
+   "to": "FSW76.5",
+   "color": "W-R",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "VF_WR",
+    "BB_ACMS"
+   ],
+   "note": "A/C low-speed override: live whenever the A/C knob is on (key on only, fuse 12).",
+   "confidence": "route and pin number estimated",
+   "sch": [],
+   "route": [
+    [
+     192.5,
+     -11,
+     75
+    ]
+   ]
+  },
+  {
+   "id": "w_ac_ps",
+   "from": "ACS.out",
+   "to": "PS223.a",
+   "color": "GN",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "confidence": "colour estimated",
+   "sch": [],
+   "route": [
+    [
+     192.5,
+     -11,
+     80
+    ],
+    [
+     184,
+     -11,
+     80
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     150,
+     -42,
+     84
+    ],
+    [
+     144,
+     -48,
+     86
+    ],
+    [
+     110,
+     -56,
+     84
+    ],
+    [
+     70,
+     -56,
+     82
+    ],
+    [
+     30,
+     -50,
+     74
+    ],
+    [
+     30,
+     -50,
+     70
+    ],
+    [
+     30,
+     -55,
+     70
+    ]
+   ],
+   "harness": [
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "GR"
+    ],
+    [
+     "GR",
+     "ER3"
+    ],
+    [
+     "ER3",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER1"
+    ],
+    [
+     "ER1",
+     "EF_R"
+    ]
+   ]
+  },
+  {
+   "id": "w_ps_acr",
+   "from": "PS223.b",
+   "to": "ACR129.86",
+   "color": "GN",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     995.0,
+     442
+    ],
+    [
+     995.0,
+     472
+    ]
+   ],
+   "route": [
+    [
+     40,
+     -55,
+     74
+    ],
+    [
+     40,
+     -50,
+     74
+    ],
+    [
+     30,
+     -50,
+     74
+    ],
+    [
+     70,
+     -56,
+     82
+    ],
+    [
+     110,
+     -56,
+     84
+    ],
+    [
+     144,
+     -48,
+     86
+    ],
+    [
+     150,
+     -42,
+     84
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     186,
+     8,
+     50
+    ],
+    [
+     200,
+     8,
+     50
+    ]
+   ],
+   "harness": [
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ]
+   ]
+  },
+  {
+   "id": "w_acr_g",
+   "from": "ACR129.85",
+   "to": "G_CONS.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "confidence": "ground point estimated",
+   "sch": [
+    [
+     1005.0,
+     442
+    ],
+    [
+     1005.0,
+     620
+    ]
+   ],
+   "route": [
+    [
+     200,
+     -15,
+     48
+    ],
+    [
+     186,
+     -15,
+     48
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     205,
+     8,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_clu",
+   "from": "ACR129.87",
+   "to": "CLU105.+",
+   "color": "BL-W",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "confidence": "colour estimated",
+   "sch": [
+    [
+     1095.0,
+     472
+    ],
+    [
+     1095.0,
+     642
+    ]
+   ],
+   "route": [
+    [
+     200,
+     -15,
+     48
+    ],
+    [
+     186,
+     -15,
+     48
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     198,
+     14,
+     34
+    ],
+    [
+     172,
+     -14,
+     38
+    ],
+    [
+     144,
+     -20,
+     42
+    ],
+    [
+     104,
+     -28,
+     52
+    ],
+    [
+     104,
+     -32,
+     52
+    ],
+    [
+     104,
+     -32,
+     40
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "TR2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "ELO2"
+    ],
+    [
+     "ELO2",
+     "ELO1"
+    ]
+   ]
+  },
+  {
+   "id": "w_clu_g",
+   "from": "CLU105.-",
+   "to": "G_COMP.lug",
+   "color": "MET",
+   "size": 1,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "note": "The clutch coil grounds through the compressor body and its bracket.",
+   "sch": [
+    [
+     1200.0,
+     642
+    ],
+    [
+     1200.0,
+     740
+    ]
+   ],
+   "route": [
+    [
+     86,
+     -30,
+     40
+    ],
+    [
+     86,
+     -30,
+     48
+    ]
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "t_fan",
+   "label": "Blower (speed 2): fuse 3 → fan switch → resistor pack → motor → console ground",
+   "for": [
+    "BLW75",
+    "FSW76",
+    "BRES76"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_jb",
+    "JB2",
+    "w_jb_ign",
+    "IGN3",
+    "w_x_f3",
+    "F3",
+    "w_f3",
+    "FSW76",
+    "w_fs2",
+    "BRES76",
+    "w_res",
+    "BLW75",
+    "w_blw_g",
+    "G_CONR",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_ac",
+   "label": "A/C: fuse 12 → button and thermostat → pressure switch → relay → clutch",
+   "for": [
+    "CLU105",
+    "ACS",
+    "PS223",
+    "ACR129"
+   ],
+   "steps": [
+    "IGN3",
+    "w_15i_f12",
+    "F12",
+    "w_f12_ac",
+    "ACS",
+    "w_ac_ps",
+    "PS223",
+    "w_ps_acr",
+    "ACR129",
+    "w_acr_g",
+    "G_CONS",
+    "w_f12_acr",
+    "w_clu",
+    "CLU105",
+    "w_clu_g",
+    "G_COMP",
+    "ENGINE",
+    "w_strap",
+    "G_STRAP"
+   ]
+  },
+  {
+   "id": "t_aclo",
+   "label": "A/C low-speed override: fuse 12 → A/C knob microswitch → W-R → fan switch pin 5 → speed 1 → resistors → motor",
+   "for": [
+    "ACS",
+    "FSW76",
+    "BLW75"
+   ],
+   "steps": [
+    "IGN3",
+    "w_15i_f12",
+    "F12",
+    "w_f12_ac",
+    "ACS",
+    "w_aclo",
+    "FSW76",
+    "w_fs1",
+    "BRES76",
+    "w_res",
+    "BLW75",
+    "w_blw_g",
+    "G_CONR",
+    "BODY",
+    "G_BATT"
+   ]
+  }
+ ],
+ "watch": [
+  "BLW75",
+  "CLU105",
+  "ACR129",
+  "F3",
+  "F12"
+ ],
+ "mystery_pool": [
+  "F3.blown",
+  "BRES76.r",
+  "BLW75.open",
+  "G_CONR.corroded",
+  "PS223.low",
+  "ACS.thermo",
+  "w_clu.open",
+  "w_blw.open"
+ ],
+ "labels3d": [
+  "BLW75",
+  "FSW76",
+  "BRES76",
+  "CLU105",
+  "PS223",
+  "ACR129",
+  "F3"
+ ],
+ "scenarios": [
+  {
+   "id": "bl_res",
+   "circuit": "blower_ac",
+   "title": "Fan only works on high",
+   "complaint": "The heater fan only works on speed 3.",
+   "faults": [
+    "BRES76.r"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": true,
+     "ctl": {
+      "fan": "3"
+     },
+     "same": true
+    }
+   ],
+   "cause": "The blower resistor in the heater box has burnt open. Classic 240 fault.",
+   "checks": [
+    "Resistance across the resistor pack."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    },
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "2",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_r1",
+   "circuit": "blower_ac",
+   "title": "Fan dead on speed 1 only",
+   "complaint": "Speed 1 does nothing, 2 and 3 work.",
+   "faults": [
+    "BRES76.r1"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": true,
+     "ctl": {
+      "fan": "2"
+     },
+     "same": true
+    }
+   ],
+   "cause": "The first resistor coil has burnt open.",
+   "checks": [
+    "Resistance of each coil."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "1",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_melt",
+   "circuit": "blower_ac",
+   "title": "Fan switch hot, fan weak on high",
+   "complaint": "The fan knob is hot to the touch on high and the fan is weaker than it was.",
+   "faults": [
+    "FSW76.melt"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "BLW75.+",
+      "BLW75.-"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "Burnt contacts in the fan switch. Left alone they melt the switch.",
+   "checks": [
+    "Voltage drop across the switch on speed 3."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "3",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_motor",
+   "circuit": "blower_ac",
+   "title": "Fan dead on all speeds",
+   "complaint": "No fan on any speed. Fuse 3 is good.",
+   "faults": [
+    "BLW75.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": false
+    }
+   ],
+   "cause": "The blower motor has failed. On a 240 the motor is buried in the heater box.",
+   "checks": [
+    "Voltage at the motor plug on speed 3."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "3",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_keyoff",
+   "circuit": "blower_ac",
+   "title": "Fan keeps running with the key out",
+   "complaint": "Key out, fan switch on 2: the fan still runs. Other things on the dash may stay lit too.",
+   "faults": [
+    "IGN3.stuckon"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": true
+    }
+   ],
+   "cause": "The ignition side (X, 15, 15I) is still live with the key out. Either the electrical part of the ignition switch is sticking, or a feed was wired wrong during a repair and is backfeeding it. Everything else on those terminals stays on as well: the SRS lamp, the gauges, even the engine. Use Shared parts to see which other systems would act up.",
+   "checks": [
+    "Key out: meter on the X wire (Y) and the 15I wire (BL-Y) at the switch plug. Any voltage means the switch or a backfeed.",
+    "Unplug the switch: if things go dead, replace the switch. If they stay live, hunt the backfeed starting with the last thing that was repaired."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 1988 240DL keeps running with the key off after a blower replacement",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/engine-not-stopping-after-turning-off-key-99654/"
+    },
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "off",
+   "ctl": {
+    "fan": "2",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_aclo",
+   "circuit": "blower_ac",
+   "title": "Fan runs on low with its knob at 0 (key on only)",
+   "complaint": "Key on: the fan runs on speed 1 even with the fan knob at 0 and the A/C off. Key out: it stops.",
+   "faults": [
+    "ACS.micro"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": true
+    },
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": false,
+     "state": "off",
+     "same": true
+    },
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": false,
+     "same": true
+    }
+   ],
+   "cause": "Since 1986 the A/C knob has a microswitch that feeds fan switch pin 5 (W-R wire) so the fan always runs at least on low while the A/C is on. That feed comes from fuse 12, which is only live with the key on, so the fan stops with the key out. A microswitch stuck closed, or an A/C knob loose on its shaft and sitting past its off detent, does exactly this. The ignition switch is not the cause: a stuck ignition switch would keep the fan running with the key out.",
+   "checks": [
+    "Engine running: does the compressor clutch click in? If yes, the A/C knob itself is on (loose knob or past the detent). If no, it is the microswitch or the W-R wire.",
+    "Unplug the W-R wire at fan switch pin 5 (or at the A/C knob). If the fan stops at 0, the override feed is the cause.",
+    "Tighten or replace the A/C knob, or adjust the microswitch tab so it opens at off."
+   ],
+   "sources": [
+    {
+     "title": "Brickboard: A/C knob microswitch keeps the 240 fan running",
+     "url": "https://brickboard.com/RWD/volvo/1103179/220/240/260/280/microswitch_side_ac_switch_inside.html"
+    },
+    {
+     "title": "VolvoForums: 1990 240 blower, W-R wire from the A/C microswitch forces low speed",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/90-240-blower-motor-problem-73272/"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "0",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_acknob",
+   "circuit": "blower_ac",
+   "title": "Fan on low at 0 and the compressor runs with A/C off",
+   "complaint": "Fan knob at 0, A/C knob off: the fan runs on low and the compressor clutch is engaged.",
+   "faults": [
+    "ACS.knob"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": true
+    },
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": true
+    }
+   ],
+   "cause": "The A/C knob is not really off: it has slipped on its shaft or turned past its off detent. The A/C then runs normally and its low-speed override keeps the fan on.",
+   "checks": [
+    "Check the A/C knob is tight on its shaft and clicks into off.",
+    "Unplug the W-R wire at the fan switch: the fan stops, the compressor keeps running."
+   ],
+   "sources": [
+    {
+     "title": "Brickboard: A/C knob microswitch keeps the 240 fan running",
+     "url": "https://brickboard.com/RWD/volvo/1103179/220/240/260/280/microswitch_side_ac_switch_inside.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "0",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_acwelded",
+   "circuit": "blower_ac",
+   "title": "Compressor stays engaged with the A/C off",
+   "complaint": "A/C off, engine running: the compressor clutch stays engaged. The fan is normal.",
+   "faults": [
+    "ACR129.welded"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": true
+    },
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": false,
+     "same": true
+    }
+   ],
+   "cause": "The A/C relay contacts have welded. In this model the relay only feeds the clutch, so a welded relay does not force the fan on: the low-speed override comes from the A/C knob microswitch (forum sources; one write-up says it comes from the relay).",
+   "checks": [
+    "A/C off, engine running: pull the A/C relay. If the clutch drops out, replace the relay."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "0",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "bl_seized",
+   "circuit": "blower_ac",
+   "title": "Fuse 3 keeps blowing",
+   "complaint": "Fuse 3 blows on high after a few minutes. The fan squeals.",
+   "faults": [
+    "BLW75.seized"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "BLW75",
+     "expect": false
+    }
+   ],
+   "cause": "The blower bearings are seizing and the motor draws too much.",
+   "checks": [
+    "Clamp meter on the blower feed."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "3",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "ac_low",
+   "circuit": "blower_ac",
+   "title": "A/C blows warm, compressor never clicks in",
+   "complaint": "The A/C light is on but the compressor never engages.",
+   "faults": [
+    "PS223.low"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": false
+    }
+   ],
+   "cause": "The pressure switch is open because the refrigerant is low.",
+   "checks": [
+    "Bridge the switch briefly: clutch engages = low refrigerant."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "2",
+    "ac": "on"
+   }
+  },
+  {
+   "id": "ac_relay",
+   "circuit": "blower_ac",
+   "title": "A/C dead, pressure switch OK",
+   "complaint": "The compressor won't engage. The pressure switch is closed.",
+   "faults": [
+    "ACR129.dead"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": false
+    }
+   ],
+   "cause": "The A/C relay has failed.",
+   "checks": [
+    "Swap the relay."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "2",
+    "ac": "on"
+   }
+  },
+  {
+   "id": "ac_clutch",
+   "circuit": "blower_ac",
+   "title": "A/C relay clicks, compressor doesn't",
+   "complaint": "Relay clicks, 12 V at the compressor plug, no clutch.",
+   "faults": [
+    "CLU105.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": false
+    }
+   ],
+   "cause": "The clutch coil is open.",
+   "checks": [
+    "Coil resistance about 3–4 Ω."
+   ],
+   "sources": [
+    {
+     "title": "Haynes 240 manual (in the project research notes)"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "2",
+    "ac": "on"
+   }
+  },
+  {
+   "id": "ac_stuck",
+   "circuit": "blower_ac",
+   "title": "Compressor runs with the A/C off",
+   "complaint": "The compressor clicks in even with the A/C button off.",
+   "faults": [
+    "ACR129.stuck"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": true
+    }
+   ],
+   "cause": "The A/C relay contacts have welded.",
+   "checks": [
+    "Pull the relay: clutch drops out = relay."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "2",
+    "ac": "off"
+   }
+  },
+  {
+   "id": "ac_short",
+   "circuit": "blower_ac",
+   "title": "Fuse 12 blows when the A/C comes on",
+   "complaint": "Fuse 12 blows when the A/C is switched on. Windows and belt lamp go dead with it.",
+   "faults": [
+    "CLU105.shorted"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CLU105",
+     "expect": false
+    }
+   ],
+   "cause": "The compressor clutch coil is shorted.",
+   "checks": [
+    "Coil resistance: well under 3 Ω = shorted."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "fan": "2",
+    "ac": "on"
+   }
+  }
+ ]
+}

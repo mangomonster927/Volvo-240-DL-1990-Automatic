@@ -1,0 +1,6950 @@
+{
+ "format": "volvo240-wiring/0.2",
+ "meta": {
+  "id": "injection",
+  "title": "Fuel injection (LH 2.4)",
+  "group": "Power and engine",
+  "summary": "The LH unit powers the main relay, reads the air mass meter, coolant sensor, throttle switch and O2 sensor, and pulses all four injectors together.",
+  "default_state": "on",
+  "subtitle": "1990 Volvo 240 DL wagon",
+  "mystery_state": "crank",
+  "notes": [
+   "The fuel pumps on relay 217's pump side are in the Fuel pump circuit.",
+   "Sensor and pulse signals show as averages here. Use the expected values on each test card."
+  ]
+ },
+ "sheet": {
+  "w": 1300,
+  "h": 1180
+ },
+ "vehicle": {
+  "name": "1990 Volvo 240 DL wagon, US, B230F, LH 2.4 + EZ-116K, automatic",
+  "dims_cm": {
+   "length": 484,
+   "width": 171,
+   "height": 146,
+   "wheelbase": 265,
+   "front_axle_x": 87,
+   "track_front": 143,
+   "track_rear": 136,
+   "wheel_radius": 31
+  },
+  "frame": "Positions are in cm. x = distance back from the front bumper, y = to the left (driver side, + left), z = height above the ground.",
+  "harness": {
+   "nodes": {
+    "EF_L": [
+     30,
+     50,
+     74
+    ],
+    "EF_C": [
+     28,
+     0,
+     84
+    ],
+    "EF_F": [
+     16,
+     0,
+     82
+    ],
+    "EF_R": [
+     30,
+     -50,
+     74
+    ],
+    "EL1": [
+     70,
+     56,
+     82
+    ],
+    "EL2": [
+     110,
+     56,
+     84
+    ],
+    "EL3": [
+     144,
+     48,
+     86
+    ],
+    "ER1": [
+     70,
+     -56,
+     82
+    ],
+    "ER2": [
+     110,
+     -56,
+     84
+    ],
+    "ER3": [
+     144,
+     -48,
+     86
+    ],
+    "EI0": [
+     96,
+     36,
+     86
+    ],
+    "EI1": [
+     104,
+     20,
+     87
+    ],
+    "EI2": [
+     144,
+     20,
+     87
+    ],
+    "ERD": [
+     92,
+     -48,
+     62
+    ],
+    "ELO1": [
+     104,
+     -28,
+     52
+    ],
+    "ELO2": [
+     144,
+     -20,
+     42
+    ],
+    "FWC": [
+     146,
+     0,
+     89
+    ],
+    "XL": [
+     84,
+     44,
+     36
+    ],
+    "XC": [
+     90,
+     0,
+     24
+    ],
+    "XR": [
+     104,
+     -27,
+     26
+    ],
+    "TR1": [
+     172,
+     -14,
+     38
+    ],
+    "TR2": [
+     198,
+     14,
+     34
+    ],
+    "GL": [
+     150,
+     42,
+     84
+    ],
+    "GR": [
+     150,
+     -42,
+     84
+    ],
+    "DL": [
+     164,
+     42,
+     80
+    ],
+    "DC": [
+     164,
+     0,
+     82
+    ],
+    "DR": [
+     164,
+     -42,
+     80
+    ],
+    "COL": [
+     184,
+     37,
+     76
+    ],
+    "DSH": [
+     184,
+     0,
+     80
+    ],
+    "CS": [
+     186,
+     8,
+     48
+    ],
+    "KL": [
+     168,
+     70,
+     60
+    ],
+    "KL2": [
+     168,
+     72,
+     32
+    ],
+    "KR": [
+     168,
+     -68,
+     60
+    ],
+    "KR2": [
+     168,
+     -70,
+     32
+    ],
+    "APB": [
+     160,
+     76,
+     92
+    ],
+    "AP": [
+     196,
+     77,
+     119.5
+    ],
+    "APT": [
+     229,
+     74,
+     139.5
+    ],
+    "RF1": [
+     234,
+     44,
+     140
+    ],
+    "RFC": [
+     234,
+     0,
+     140
+    ],
+    "RFL": [
+     350,
+     73,
+     140
+    ],
+    "RFL2": [
+     440,
+     71,
+     140
+    ],
+    "DFL": [
+     168,
+     82,
+     70
+    ],
+    "DFR": [
+     168,
+     -82,
+     70
+    ],
+    "SBL": [
+     264,
+     76,
+     30
+    ],
+    "SBR": [
+     264,
+     -76,
+     30
+    ],
+    "DRL": [
+     264,
+     82,
+     60
+    ],
+    "DRR": [
+     264,
+     -82,
+     60
+    ],
+    "SL1": [
+     184,
+     74,
+     27
+    ],
+    "SL2": [
+     300,
+     74,
+     27
+    ],
+    "SL3": [
+     400,
+     72,
+     30
+    ],
+    "SR1": [
+     184,
+     -74,
+     27
+    ],
+    "SR2": [
+     300,
+     -74,
+     27
+    ],
+    "SR3": [
+     400,
+     -72,
+     30
+    ],
+    "CON1": [
+     204,
+     8,
+     30
+    ],
+    "CON2": [
+     250,
+     8,
+     30
+    ],
+    "FLC": [
+     240,
+     12,
+     27
+    ],
+    "SEATL": [
+     240,
+     38,
+     28
+    ],
+    "SEATR": [
+     240,
+     -38,
+     28
+    ],
+    "UB1": [
+     330,
+     30,
+     22
+    ],
+    "UB2": [
+     360,
+     -20,
+     22
+    ],
+    "TANKH": [
+     398,
+     40,
+     46
+    ],
+    "RQL": [
+     450,
+     72,
+     50
+    ],
+    "RCL": [
+     478,
+     60,
+     58
+    ],
+    "RCC": [
+     480,
+     0,
+     58
+    ],
+    "RCR": [
+     478,
+     -60,
+     58
+    ],
+    "RQR": [
+     450,
+     -72,
+     50
+    ],
+    "DPB": [
+     477,
+     73,
+     92
+    ],
+    "DPL": [
+     475,
+     74,
+     118
+    ],
+    "DPT": [
+     470,
+     71,
+     140
+    ],
+    "RFT": [
+     471,
+     30,
+     140.5
+    ],
+    "TGH": [
+     472,
+     40,
+     141.5
+    ],
+    "TGS1": [
+     473,
+     61,
+     139
+    ],
+    "TGS2": [
+     482,
+     63.5,
+     98
+    ],
+    "TGHR": [
+     472,
+     -40,
+     141.5
+    ],
+    "TGS1R": [
+     473,
+     -61,
+     139
+    ],
+    "TGS2R": [
+     482,
+     -63.5,
+     98
+    ],
+    "TG2": [
+     481.5,
+     20,
+     90
+    ],
+    "TG3": [
+     481.5,
+     24,
+     66
+    ]
+   },
+   "edges": [
+    [
+     "EF_L",
+     "EF_C"
+    ],
+    [
+     "EF_C",
+     "EF_R"
+    ],
+    [
+     "EF_F",
+     "EF_C"
+    ],
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ERD"
+    ],
+    [
+     "ERD",
+     "ELO1"
+    ],
+    [
+     "ELO1",
+     "ELO2"
+    ],
+    [
+     "ER3",
+     "ELO2"
+    ],
+    [
+     "EL3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "XL"
+    ],
+    [
+     "XL",
+     "XC"
+    ],
+    [
+     "XC",
+     "XR"
+    ],
+    [
+     "XR",
+     "ELO1"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "ELO2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "TR2"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DL",
+     "COL"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CON2"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ],
+    [
+     "FLC",
+     "SEATL"
+    ],
+    [
+     "FLC",
+     "SEATR"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KL",
+     "DFL"
+    ],
+    [
+     "KR",
+     "DFR"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RF1"
+    ],
+    [
+     "RF1",
+     "RFC"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ],
+    [
+     "SL3",
+     "TANKH"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ],
+    [
+     "RCR",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ],
+    [
+     "DPB",
+     "DPL"
+    ],
+    [
+     "DPL",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFL2"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGH"
+    ],
+    [
+     "TGH",
+     "TGS1"
+    ],
+    [
+     "TGS1",
+     "TGS2"
+    ],
+    [
+     "TGS2",
+     "TG2"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ],
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ],
+    [
+     "TG2",
+     "TG3"
+    ]
+   ]
+  }
+ },
+ "states": [
+  {
+   "id": "off",
+   "label": "Key off",
+   "battery_v": 12.6,
+   "help": "Key out or at 0. Only always-hot circuits (fuses 6–10, lights switch) are live."
+  },
+  {
+   "id": "acc",
+   "label": "Key at I",
+   "battery_v": 12.5,
+   "help": "Accessory position: the X terminal is live (fuses 1–3: radio, wipers, horn, blower)."
+  },
+  {
+   "id": "on",
+   "label": "Key on",
+   "battery_v": 12.4,
+   "help": "Position II, engine off: everything on the ignition is live."
+  },
+  {
+   "id": "crank",
+   "label": "Cranking",
+   "battery_v": 10.2,
+   "help": "Position III: the starter cranks. X and 15I drop out to save current; 15 stays on."
+  },
+  {
+   "id": "run",
+   "label": "Engine running",
+   "battery_v": 14.0,
+   "help": "Engine running, alternator charging at about 14 V."
+  }
+ ],
+ "controls": [
+  {
+   "id": "throttle",
+   "label": "Throttle",
+   "default": "idle",
+   "options": [
+    {
+     "id": "idle",
+     "label": "Closed"
+    },
+    {
+     "id": "part",
+     "label": "Part"
+    },
+    {
+     "id": "full",
+     "label": "Floored"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "B-390-50",
+   "title": "Bentley 390-50, 1990 wiring diagram p3 (A–D)",
+   "file": "research/bentley_photos/closeups/390-50_1990_wiring_p3_AtoD_closeup.jpg"
+  },
+  {
+   "id": "B-390-51",
+   "title": "Bentley 390-51, 1990 wiring diagram p4 (D–G)",
+   "file": "research/bentley_photos/closeups/390-51_1990_wiring_p4_DtoG_closeup.jpg"
+  },
+  {
+   "id": "B-390-52",
+   "title": "Bentley 390-52, 1990 wiring diagram p5 (H–L)",
+   "file": "research/bentley_photos/closeups/390-52_1990_wiring_p5_HtoL_closeup.jpg"
+  },
+  {
+   "id": "B-390-1",
+   "title": "Bentley 390-1/390-2, fuse positions (1990 US)",
+   "file": "research/bentley_photos/390-1_fuse_positions.jpg"
+  },
+  {
+   "id": "B-390-3",
+   "title": "Bentley 390-3, relay locations",
+   "file": "research/bentley_photos/390-3_relay_locations.jpg"
+  },
+  {
+   "id": "B-390-4",
+   "title": "Bentley 390-4 to 390-7, ground locations",
+   "file": "research/bentley_photos/390-4_grounds_main.jpg"
+  },
+  {
+   "id": "B-390-10",
+   "title": "Bentley 390-10, ignition switch power distribution 1990",
+   "file": "research/bentley_photos/390-10_ignition_switch_power_1990.jpg"
+  },
+  {
+   "id": "B-280-11",
+   "title": "Bentley 280-11, EZK location and tests",
+   "file": "research/bentley_photos/280-11_ezk_ecu_location_tests.jpg"
+  },
+  {
+   "id": "REG",
+   "title": "Component register for this car (tile-by-tile read of the Bentley 1990 diagram)",
+   "file": "research/transcription/component_register.md"
+  },
+  {
+   "id": "INV",
+   "title": "Electrical inventory for this car",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "H-12-29",
+   "title": "Haynes 12-29, charging and starter circuits (1984 on)",
+   "file": "research/haynes_pages/12-29_charging_and_starter_circuits_1984on.png"
+  },
+  {
+   "id": "H-12-33",
+   "title": "Haynes 12-33, instrument cluster",
+   "file": "research/haynes_pages/12-33_instrument_cluster_circuit_1984on.png"
+  },
+  {
+   "id": "H-4A-25",
+   "title": "Haynes 4A-25, LH 2.4 schematic 1987–91",
+   "file": "research/haynes_pages/4A-25_lh24_schematic_1987-91.png"
+  },
+  {
+   "id": "HAYNES",
+   "title": "Haynes 240 manual notes for this car",
+   "file": "research/charm_notes/05_haynes_240_notes.md"
+  },
+  {
+   "id": "C-CHG",
+   "title": "CHARM charging and starting fault tracing",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "C-LH",
+   "title": "CHARM LH 2.4 / EZ-116K codes, specs and tests",
+   "file": "research/charm_notes/02_lh24_ezk_codes_and_tests.md"
+  },
+  {
+   "id": "C-PINS",
+   "title": "CHARM pin-by-pin voltages, relay checks, TSBs",
+   "file": "research/charm_notes/03_pinout_values_relays_tsbs.md"
+  },
+  {
+   "id": "C-VDROP",
+   "title": "CHARM general diagnostics: voltage-drop limits 0.3 V + / 0.1 V −",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "T-240",
+   "title": "240turbo.com pin functions 1989–93",
+   "file": "research/charm_notes/04_240turbo_pin_functions.md"
+  },
+  {
+   "id": "PDF",
+   "title": "volvo_240__1990.pdf (US circuit diagrams)",
+   "file": "volvo_240__1990.pdf"
+  },
+  {
+   "id": "OWNER",
+   "title": "Chris (photos and notes on this car)",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "EST",
+   "title": "Estimate, not from a source. Confirm on the car."
+  }
+ ],
+ "refs": [
+  {
+   "id": "BODY",
+   "label": "Body / chassis ground",
+   "sch": {
+    "y": 1140,
+    "x1": 30,
+    "x2": 1270
+   },
+   "pos": [
+    250,
+    0,
+    25
+   ],
+   "help": "All sheet metal. The meter's black probe sits here by default (any clean bare-metal point)."
+  },
+  {
+   "id": "ENGINE",
+   "label": "Engine block ground",
+   "sch": {
+    "y": 1098,
+    "x1": 30,
+    "x2": 1270
+   },
+   "pos": [
+    124,
+    16,
+    50
+   ],
+   "help": "The engine and intake manifold. Reaches the battery through the engine ground strap to the body, plus Chris's added alternator-to-battery cable."
+  }
+ ],
+ "components": [
+  {
+   "id": "BAT1",
+   "kind": "battery",
+   "name": "Battery",
+   "short": "Battery",
+   "vnum": "1",
+   "location": {
+    "text": "Engine bay, front left (driver side)",
+    "pos": [
+     55,
+     44,
+     72
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Battery positive",
+     "sch": [
+      130,
+      82
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Battery negative",
+     "sch": [
+      130,
+      112
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "source",
+     "id": "cell",
+     "pos": "pos",
+     "neg": "neg",
+     "rint": 0.015
+    }
+   ],
+   "faults": [
+    {
+     "id": "weak",
+     "label": "Weak battery (10.5 V rested)",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.85
+     }
+    },
+    {
+     "id": "terminal",
+     "label": "Corroded or loose terminal clamp (click, no crank; lights die when you turn the key)",
+     "effect": {
+      "element": "cell",
+      "rint_add": 0.06
+     }
+    },
+    {
+     "id": "sulfated",
+     "label": "Battery worn out (sulfated): slow crank on cold mornings",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.92,
+      "rint_add": 0.03
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rest",
+     "title": "Resting voltage",
+     "how": "Key off, engine off for an hour. Meter across the battery posts.",
+     "expect": "Full 12.7 V · half 12.3 V · flat 11.6 V (CHARM B3)",
+     "sources": [
+      "C-CHG"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "off"
+     }
+    },
+    {
+     "id": "crankv",
+     "title": "Voltage while cranking",
+     "how": "Meter across the posts while someone cranks for up to 10 s.",
+     "expect": "Stays at 9.5 V or more (CHARM B5). Under 9 V and slow = battery, cables or solenoid contacts.",
+     "sources": [
+      "C-CHG",
+      "HAYNES"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "drain",
+     "title": "Parasitic drain",
+     "how": "Everything off, doors shut. Meter on the 10 A range in series with the − cable.",
+     "expect": "Under about 0.05 A. The clock alone draws about 5 mA (CHARM B2).",
+     "sources": [
+      "C-CHG"
+     ]
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4",
+    "C-CHG"
+   ],
+   "sch": {
+    "x": 40,
+    "y": 60,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "F212",
+   "kind": "fuse",
+   "name": "In-line fuse 25A (fuel and ignition system)",
+   "short": "25A in-line fuse",
+   "vnum": "212",
+   "location": {
+    "text": "Left inner fender, engine bay, near the battery (red holder)",
+    "pos": [
+     70,
+     64,
+     82
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "From battery + (4.0 R)",
+     "sch": [
+      190,
+      82.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "To main relay 217, LH pin 4, EZK pin 5",
+     "sch": [
+      260,
+      82.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 25,
+     "ohms": 0.004
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded holder",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.2
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides",
+     "how": "Key off. Meter from each end of the fuse to body.",
+     "expect": "Battery voltage on both. Check this first in any no-start.",
+     "sources": [
+      "C-PINS"
+     ],
+     "probe": {
+      "red": "F212.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "B-280-11",
+    "PDF"
+   ],
+   "rating_a": 25,
+   "sch": {
+    "x": 190,
+    "y": 67,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "S1",
+   "kind": "splice",
+   "name": "Splice after the 25A fuse",
+   "short": "Splice after the 25A fuse",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     92,
+     58,
+     84
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      320,
+      82
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "R217",
+   "kind": "relay",
+   "name": "Main relay (fuel system relay)",
+   "short": "Main relay",
+   "vnum": "217",
+   "location": {
+    "text": "Right side under the dash, just above the LH control unit",
+    "pos": [
+     168,
+     -60,
+     64
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "3",
+     "name": "30",
+     "fn": "Battery feed from the 25A fuse (2.5 R)",
+     "sch": [
+      380,
+      82
+     ]
+    },
+    {
+     "id": "1",
+     "name": "87/1",
+     "fn": "Main output (2.5 OR): LH pin 9, injectors, idle valve, air mass meter",
+     "sch": [
+      490,
+      82
+     ]
+    },
+    {
+     "id": "4",
+     "name": "86/1",
+     "fn": "Main coil, grounded by LH pin 21 (Y-SB)",
+     "sch": [
+      490,
+      112
+     ]
+    },
+    {
+     "id": "6",
+     "name": "85",
+     "fn": "Pump coil, grounded by LH pin 20 (BL-GN)",
+     "sch": [
+      490,
+      142
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "coil",
+     "id": "coilMain",
+     "a": "3",
+     "b": "4",
+     "ohms": 80,
+     "pull_in_v": 6.5
+    },
+    {
+     "type": "contact",
+     "id": "contMain",
+     "a": "3",
+     "b": "1",
+     "coil": "coilMain",
+     "ohms": 0.01,
+     "label": "Main"
+    },
+    {
+     "type": "coil",
+     "id": "coilPump",
+     "a": "1",
+     "b": "6",
+     "ohms": 80,
+     "pull_in_v": 6.5
+    }
+   ],
+   "faults": [
+    {
+     "id": "solder",
+     "label": "Cracked solder joints (relay dead)",
+     "effect": {
+      "element": "coilMain",
+      "open": true
+     },
+     "note": "The classic 240/740 fault: solder joints crack and it stops working, often only when hot or on bumps."
+    }
+   ],
+   "tests": [
+    {
+     "id": "bridge",
+     "title": "Bridge 30 to 87/2",
+     "how": "Pull the relay. Jumper socket 30 to 87/2 with a fused (15 A) jumper.",
+     "expect": "Both pumps run.",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "tap",
+     "title": "Tap test",
+     "how": "Engine idling. Tap the relay with a screwdriver handle.",
+     "expect": "No stumble. If it dies, resolder or replace the relay.",
+     "sources": [
+      "EST"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "B-390-3",
+    "T-240",
+    "C-PINS"
+   ],
+   "part": "Volvo 3523608 (dual relay)",
+   "w": 110,
+   "sch": {
+    "x": 380,
+    "y": 60,
+    "w": 110,
+    "h": 104
+   }
+  },
+  {
+   "id": "S87",
+   "kind": "splice",
+   "name": "Main relay output splice (OR)",
+   "short": "Main relay output splice (OR)",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     168,
+     -50,
+     70
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      560,
+      82
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52"
+   ]
+  },
+  {
+   "id": "JB2",
+   "kind": "junction",
+   "name": "Junction box",
+   "short": "Junction box",
+   "vnum": "2",
+   "location": {
+    "text": "Front left inner fender next to the battery (probably the slim black box behind the step relay)",
+    "pos": [
+     84,
+     64,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "6.0 R from battery +",
+     "sch": [
+      190,
+      342
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Studs: 4.0 R to ignition switch 30, 4.0 R to the fuse block, 1.0 R to the delay relay",
+     "sch": [
+      260,
+      342
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "bus",
+     "a": "in",
+     "b": "out",
+     "ohms": 0.002
+    }
+   ],
+   "faults": [
+    {
+     "id": "loose",
+     "label": "Loose or corroded junction box stud",
+     "effect": {
+      "element": "bus",
+      "ohms_add": 0.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed on both studs",
+     "how": "Cover off. Red on each stud, black on body.",
+     "expect": "Battery voltage",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "JB2.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "OWNER"
+   ],
+   "w": 70,
+   "sch": {
+    "x": 190,
+    "y": 320,
+    "w": 70,
+    "h": 50
+   }
+  },
+  {
+   "id": "IGN3",
+   "kind": "switch",
+   "name": "Ignition switch",
+   "short": "Ignition switch",
+   "vnum": "3",
+   "location": {
+    "text": "Behind the steering column shroud",
+    "pos": [
+     188,
+     34,
+     79
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Battery feed (4.0 R from the junction box)",
+     "sch": [
+      320,
+      342
+     ]
+    },
+    {
+     "id": "15",
+     "name": "15",
+     "fn": "Run and start (2.5 BL): LH 35, EZK 6, coil, power stage, fuse 5",
+     "sch": [
+      410,
+      342
+     ]
+    },
+    {
+     "id": "15I",
+     "name": "15I",
+     "fn": "Run only (4.0 BL-Y): fuses 12 and 13",
+     "sch": [
+      410,
+      372
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "s15",
+     "a": "30",
+     "b": "15",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "crank",
+      "run"
+     ],
+     "label": "15"
+    },
+    {
+     "type": "switch",
+     "id": "s15i",
+     "a": "30",
+     "b": "15I",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "run"
+     ],
+     "label": "15I"
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn15",
+     "label": "Worn contacts on 15 (intermittent stalling)",
+     "effect": {
+      "element": "s15",
+      "ohms_add": 0.8
+     }
+    },
+    {
+     "id": "worn15i",
+     "label": "15I contact burnt (gauges, warning lamps, windows and seat heat dead; engine runs)",
+     "effect": {
+      "element": "s15i",
+      "open": true
+     }
+    },
+    {
+     "id": "stuckon",
+     "label": "Switch contacts stick at ON (X, 15 and 15I stay live with the key out)",
+     "effect": [
+      {
+       "element": "s15",
+       "stuck": true
+      },
+      {
+       "element": "s15i",
+       "stuck": true
+      }
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "t15",
+     "title": "Terminal 15 key on",
+     "how": "Back-probe the BL wire, key on.",
+     "expect": "Battery voltage, also while cranking.",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "IGN3.15",
+      "black": "BODY",
+      "state": "on"
+     }
+    }
+   ],
+   "notes": "Key positions (Bentley 390-10, 1990 on): I = X · II = X, 15I, 15 · III (start) = 15, 50. X and 15I drop out while cranking.",
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "T-240"
+   ],
+   "part": "Volvo 9447805 (1990–93)",
+   "w": 90,
+   "sch": {
+    "x": 320,
+    "y": 320,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "splice",
+   "name": "Ignition 15 splice",
+   "short": "Ignition 15 splice",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     180,
+     20,
+     60
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      470,
+      342
+     ]
+    }
+   ],
+   "sources": [
+    "REG"
+   ]
+  },
+  {
+   "id": "LH214",
+   "kind": "module",
+   "name": "LH 2.4 fuel injection control unit",
+   "short": "LH control unit",
+   "vnum": "214",
+   "location": {
+    "text": "Behind the right (passenger) kick panel",
+    "pos": [
+     170,
+     -66,
+     42
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "4",
+     "name": "4",
+     "fn": "Battery +30 memory",
+     "sch": [
+      600,
+      202
+     ]
+    },
+    {
+     "id": "9",
+     "name": "9",
+     "fn": "Power from main relay 87/1",
+     "sch": [
+      600,
+      230
+     ]
+    },
+    {
+     "id": "35",
+     "name": "35",
+     "fn": "Ignition +15",
+     "sch": [
+      600,
+      258
+     ]
+    },
+    {
+     "id": "21",
+     "name": "21",
+     "fn": "Main relay control",
+     "sch": [
+      600,
+      286
+     ]
+    },
+    {
+     "id": "20",
+     "name": "20",
+     "fn": "Pump relay control",
+     "sch": [
+      600,
+      314
+     ]
+    },
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "Signal ground",
+     "sch": [
+      600,
+      342
+     ]
+    },
+    {
+     "id": "17",
+     "name": "17",
+     "fn": "Power ground",
+     "sch": [
+      600,
+      370
+     ]
+    },
+    {
+     "id": "19",
+     "name": "19",
+     "fn": "Ground",
+     "sch": [
+      600,
+      398
+     ]
+    },
+    {
+     "id": "29",
+     "name": "29",
+     "fn": "Signal ground",
+     "sch": [
+      600,
+      426
+     ]
+    },
+    {
+     "id": "6",
+     "name": "6",
+     "fn": "Air mass meter ground",
+     "sch": [
+      880,
+      202
+     ]
+    },
+    {
+     "id": "7",
+     "name": "7",
+     "fn": "Air mass meter signal",
+     "sch": [
+      880,
+      230
+     ]
+    },
+    {
+     "id": "8",
+     "name": "8",
+     "fn": "Air mass meter burn-off",
+     "sch": [
+      880,
+      258
+     ]
+    },
+    {
+     "id": "18",
+     "name": "18",
+     "fn": "Injector driver (all 4)",
+     "sch": [
+      880,
+      286
+     ]
+    },
+    {
+     "id": "33",
+     "name": "33",
+     "fn": "Idle air valve",
+     "sch": [
+      880,
+      314
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Throttle idle contact",
+     "sch": [
+      880,
+      342
+     ]
+    },
+    {
+     "id": "3",
+     "name": "3",
+     "fn": "Throttle full-load contact",
+     "sch": [
+      880,
+      370
+     ]
+    },
+    {
+     "id": "13",
+     "name": "13",
+     "fn": "Coolant temperature",
+     "sch": [
+      880,
+      398
+     ]
+    },
+    {
+     "id": "24",
+     "name": "24",
+     "fn": "O2 sensor signal",
+     "sch": [
+      880,
+      426
+     ]
+    },
+    {
+     "id": "22",
+     "name": "22",
+     "fn": "CHECK ENGINE lamp",
+     "sch": [
+      880,
+      454
+     ]
+    },
+    {
+     "id": "32",
+     "name": "32",
+     "fn": "Cold-start injector",
+     "sch": [
+      880,
+      482
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "g5",
+     "a": "5",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g17",
+     "a": "17",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g19",
+     "a": "19",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g29",
+     "a": "29",
+     "b": "gnd",
+     "ohms": 0.01
+    },
+    {
+     "type": "resistor",
+     "id": "g6",
+     "a": "6",
+     "b": "gnd",
+     "ohms": 0.05
+    },
+    {
+     "type": "load",
+     "id": "keepalive",
+     "a": "4",
+     "b": "gnd",
+     "ohms": 400
+    },
+    {
+     "type": "load",
+     "id": "ignsense",
+     "a": "35",
+     "b": "gnd",
+     "ohms": 1000
+    },
+    {
+     "type": "logic_switch",
+     "id": "inj",
+     "a": "18",
+     "b": "gnd",
+     "ohms": 16,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "9",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8,
+      "sig": [
+       "1",
+       3,
+       [
+        "crank",
+        "run"
+       ]
+      ]
+     },
+     "note": "Averages the injector pulses (about 4 % duty at idle)"
+    },
+    {
+     "type": "logic_switch",
+     "id": "iac",
+     "a": "33",
+     "b": "gnd",
+     "ohms": 9,
+     "states": [
+      "on",
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "9",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8
+     }
+    },
+    {
+     "type": "load",
+     "id": "csi",
+     "a": "32",
+     "b": "gnd",
+     "ohms": 1000000.0
+    },
+    {
+     "type": "load",
+     "id": "p2",
+     "a": "2",
+     "b": "9",
+     "ohms": 10000
+    },
+    {
+     "type": "load",
+     "id": "p3",
+     "a": "3",
+     "b": "9",
+     "ohms": 10000
+    },
+    {
+     "type": "load",
+     "id": "p7",
+     "a": "7",
+     "b": "gnd",
+     "ohms": 20000
+    },
+    {
+     "type": "load",
+     "id": "p8",
+     "a": "8",
+     "b": "gnd",
+     "ohms": 20000
+    },
+    {
+     "type": "load",
+     "id": "p13",
+     "a": "13",
+     "b": "9",
+     "ohms": 4700
+    },
+    {
+     "type": "load",
+     "id": "p24",
+     "a": "24",
+     "b": "gnd",
+     "ohms": 100000
+    },
+    {
+     "type": "logic_switch",
+     "id": "cel",
+     "a": "22",
+     "b": "gnd",
+     "ohms": 5,
+     "states": [
+      "on"
+     ],
+     "needs": {
+      "supply": "9",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8
+     },
+     "note": "Bulb check at key on; goes out once running with no lamp-type codes"
+    },
+    {
+     "type": "logic_switch",
+     "id": "drvMain",
+     "a": "21",
+     "b": "gnd",
+     "ohms": 8,
+     "states": [
+      "on",
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "4",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8
+     }
+    },
+    {
+     "type": "logic_switch",
+     "id": "drvPump",
+     "a": "20",
+     "b": "gnd",
+     "ohms": 7,
+     "states": [
+      "crank",
+      "run"
+     ],
+     "needs": {
+      "supply": "9",
+      "ign": "35",
+      "gnd": "gnd",
+      "min_v": 8,
+      "sig": [
+       "1",
+       3,
+       [
+        "crank",
+        "run"
+       ]
+      ]
+     },
+     "note": "Primes the pump for a moment at key on; after that it needs the rpm signal on pin 1 (from EZK 17), so a dead rpm sensor stops the pump"
+    }
+   ],
+   "faults": [
+    {
+     "id": "noinj",
+     "label": "Not pulsing the injectors",
+     "effect": {
+      "element": "inj",
+      "open": true
+     }
+    },
+    {
+     "id": "dead",
+     "label": "Module dead (no relay control)",
+     "effect": {
+      "element": "drvMain",
+      "open": true
+     }
+    },
+    {
+     "id": "celcode",
+     "label": "Lamp-type fault code stored (CHECK ENGINE stays on running)",
+     "effect": {
+      "element": "cel",
+      "stuck": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "p9",
+     "title": "Pin 9 key on",
+     "how": "Back-probe the plug from the side. Pin 9 to pin 5, key on.",
+     "expect": "Battery voltage (main relay output).",
+     "sources": [
+      "C-PINS"
+     ],
+     "probe": {
+      "red": "LH214.9",
+      "black": "LH214.5",
+      "state": "on"
+     }
+    },
+    {
+     "id": "p35",
+     "title": "Pin 35 key on",
+     "how": "Pin 35 to pin 5.",
+     "expect": "Battery voltage.",
+     "sources": [
+      "C-PINS"
+     ],
+     "probe": {
+      "red": "LH214.35",
+      "black": "LH214.5",
+      "state": "on"
+     }
+    },
+    {
+     "id": "p18",
+     "title": "Injector driver pin 18, key on",
+     "how": "Pin 18 to pin 17, key on, engine stopped.",
+     "expect": "Battery voltage (the injectors pull it up). Idling: 250–350 mV average.",
+     "sources": [
+      "C-PINS"
+     ],
+     "probe": {
+      "red": "LH214.18",
+      "black": "LH214.17",
+      "state": "on"
+     }
+    },
+    {
+     "id": "inj",
+     "title": "All four injectors from the plug",
+     "how": "Key off, plug off. Ohmmeter pin 9 to pin 18.",
+     "expect": "4 Ω (four 16 Ω in parallel). 5.3 Ω = one open, 8 Ω = two, 16 Ω = three.",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "codes",
+     "title": "Read codes on socket 2",
+     "how": "Diagnostic unit behind the left strut tower: lead in socket 2, key on, press 1 s.",
+     "expect": "1-1-1 = no codes. Only 1-1-2, 1-1-3, 1-2-1, 1-2-3, 2-1-2 and 2-2-1 light the CHECK ENGINE lamp.",
+     "sources": [
+      "C-PINS",
+      "HAYNES"
+     ]
+    }
+   ],
+   "notes": "Probe the plug from the side, never the terminal faces. Pin 1 is top right of the plug face, 18 top left, 19 bottom right, 35 bottom left.",
+   "sources": [
+    "C-PINS",
+    "T-240",
+    "B-390-52",
+    "H-4A-25"
+   ],
+   "w": 150,
+   "sch": {
+    "x": 600,
+    "y": 180,
+    "w": 280,
+    "h": 324
+   }
+  },
+  {
+   "id": "INJ225",
+   "kind": "load",
+   "name": "Fuel injectors ×4 (shown as one)",
+   "short": "Injectors ×4",
+   "vnum": "225",
+   "location": {
+    "text": "Intake manifold, one per cylinder",
+    "pos": [
+     124,
+     26,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "feed",
+     "fn": "Feed from relay 87/1 (1.0 OR)",
+     "sch": [
+      1080,
+      282
+     ]
+    },
+    {
+     "id": "-",
+     "name": "drv",
+     "fn": "To LH pin 18 (1.0 GN-W)",
+     "sch": [
+      1080,
+      312
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "inj",
+     "a": "+",
+     "b": "-",
+     "ohms": 4.0,
+     "min_run_v": 0.15
+    }
+   ],
+   "faults": [
+    {
+     "id": "one",
+     "label": "One injector open (runs on 3)",
+     "effect": {
+      "element": "inj",
+      "ohms": 5.33
+     }
+    },
+    {
+     "id": "all",
+     "label": "Common feed broken (no injection)",
+     "effect": {
+      "element": "inj",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "feed",
+     "title": "Feed at an injector, key on",
+     "how": "Key on. Back-probe the OR wire at any injector.",
+     "expect": "Battery voltage. Missing = main relay 217 (CHARM HA2/HC).",
+     "sources": [
+      "C-LH"
+     ],
+     "probe": {
+      "red": "INJ225.+",
+      "black": "BODY",
+      "state": "on"
+     }
+    },
+    {
+     "id": "pulse",
+     "title": "Pulses while cranking",
+     "how": "Meter across one injector's terminals while cranking.",
+     "expect": "200–700 mV average (200–400 warm, 400–900 cold).",
+     "sources": [
+      "C-LH",
+      "C-PINS"
+     ],
+     "probe": {
+      "red": "INJ225.+",
+      "black": "INJ225.-",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "ohm",
+     "title": "Each injector",
+     "how": "Plug off, ohmmeter across the injector.",
+     "expect": "16 Ω each.",
+     "sources": [
+      "C-LH"
+     ]
+    }
+   ],
+   "notes": "The four injectors are wired in parallel and all fire together from LH pin 18. They are drawn as one part: 4 Ω total.",
+   "sources": [
+    "B-390-52",
+    "C-LH"
+   ],
+   "icon": "solenoid",
+   "active": "inj",
+   "w": 120,
+   "sch": {
+    "x": 1080,
+    "y": 260,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "IAC132",
+   "kind": "load",
+   "name": "Idle air control valve",
+   "short": "Idle valve",
+   "vnum": "132",
+   "location": {
+    "text": "Under the throttle body",
+    "pos": [
+     122,
+     30,
+     76
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed from relay 87/1 (OR)",
+     "sch": [
+      1080,
+      392
+     ]
+    },
+    {
+     "id": "-",
+     "name": "drv",
+     "fn": "To LH pin 33 (GN-R)",
+     "sch": [
+      1080,
+      422
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "coil",
+     "a": "+",
+     "b": "-",
+     "ohms": 8,
+     "min_run_v": 4
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Valve winding open (idle hunts or stalls)",
+     "effect": {
+      "element": "coil",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "ohm",
+     "title": "Resistance",
+     "how": "Plug off, ohmmeter across pins 1–2.",
+     "expect": "About 8 Ω.",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "duty",
+     "title": "Pin 33 at idle",
+     "how": "Back-probe LH pin 33 to pin 5, idling.",
+     "expect": "7.5–9.5 V average (about 42 % duty).",
+     "sources": [
+      "C-PINS"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH",
+    "C-PINS"
+   ],
+   "icon": "solenoid",
+   "active": "coil",
+   "w": 110,
+   "sch": {
+    "x": 1080,
+    "y": 370,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "AMM215",
+   "kind": "load",
+   "name": "Air mass meter (hot wire)",
+   "short": "Air mass meter",
+   "vnum": "215",
+   "location": {
+    "text": "Between the air cleaner and the throttle body",
+    "pos": [
+     62,
+     32,
+     86
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "5",
+     "name": "5",
+     "fn": "Supply from relay 87/1 (1.5 OR)",
+     "sch": [
+      1080,
+      92
+     ]
+    },
+    {
+     "id": "1",
+     "name": "1",
+     "fn": "Ground",
+     "sch": [
+      1080,
+      118
+     ]
+    },
+    {
+     "id": "3",
+     "name": "3",
+     "fn": "Signal to LH 7",
+     "sch": [
+      1080,
+      144
+     ]
+    },
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Ground to LH 6",
+     "sch": [
+      1080,
+      170
+     ]
+    },
+    {
+     "id": "4",
+     "name": "4",
+     "fn": "Burn-off from LH 8",
+     "sch": [
+      1080,
+      196
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "heat",
+     "a": "5",
+     "b": "1",
+     "ohms": 40,
+     "min_run_v": 8
+    },
+    {
+     "type": "resistor",
+     "id": "sig",
+     "a": "5",
+     "b": "3",
+     "ohms": 40000
+    },
+    {
+     "type": "resistor",
+     "id": "sg",
+     "a": "3",
+     "b": "2",
+     "ohms": 5000
+    }
+   ],
+   "faults": [
+    {
+     "id": "dead",
+     "label": "Meter failed (code 1-2-1, limp mode)",
+     "effect": {
+      "element": "sig",
+      "open": true
+     }
+    },
+    {
+     "id": "wire",
+     "label": "Hot wire broken (code 1-2-1, limp mode)",
+     "effect": {
+      "element": "heat",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "r23",
+     "title": "Resistance 2–3",
+     "how": "Plug off. Ohmmeter across meter pins 2 and 3.",
+     "expect": "2.5–4.0 Ω (CHARM).",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "p7",
+     "title": "Signal at LH pin 7",
+     "how": "Back-probe LH 7 to 5.",
+     "expect": "About 1.4 V key on, about 2.3 V idling.",
+     "sources": [
+      "C-PINS"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH",
+    "C-PINS"
+   ],
+   "icon": "sensor",
+   "active": "heat",
+   "w": 110,
+   "sch": {
+    "x": 1080,
+    "y": 70,
+    "w": 120,
+    "h": 148
+   }
+  },
+  {
+   "id": "TPS218",
+   "kind": "switch",
+   "name": "Throttle switch (idle and full-load contacts)",
+   "short": "Throttle switch",
+   "vnum": "218",
+   "location": {
+    "text": "End of the throttle shaft, on the throttle body",
+    "pos": [
+     118,
+     34,
+     88
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "2",
+     "name": "2",
+     "fn": "Idle contact to LH 2 and EZK 7 (BL-W)",
+     "sch": [
+      1080,
+      502
+     ]
+    },
+    {
+     "id": "3",
+     "name": "3",
+     "fn": "Full-load contact to LH 3 (Y-W)",
+     "sch": [
+      1080,
+      532
+     ]
+    },
+    {
+     "id": "18",
+     "name": "18",
+     "fn": "Common ground",
+     "sch": [
+      1080,
+      562
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "idle",
+     "a": "2",
+     "b": "18",
+     "ohms": 0.5,
+     "when": {
+      "throttle": [
+       "idle"
+      ]
+     },
+     "label": "Idle"
+    },
+    {
+     "type": "switch",
+     "id": "full",
+     "a": "3",
+     "b": "18",
+     "ohms": 0.5,
+     "when": {
+      "throttle": [
+       "full"
+      ]
+     },
+     "label": "Full"
+    }
+   ],
+   "faults": [
+    {
+     "id": "stuck",
+     "label": "Idle contact never closes (idle too high)",
+     "effect": {
+      "element": "idle",
+      "open": true
+     }
+    },
+    {
+     "id": "full",
+     "label": "Full-load contact stuck closed (rich at idle, poor mileage)",
+     "effect": {
+      "element": "full",
+      "stuck": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "idle",
+     "title": "Idle contact click",
+     "how": "Key on. Open the throttle slowly from closed.",
+     "expect": "A click just off idle. LH pin 2 is low at idle, over 10 V off idle.",
+     "sources": [
+      "C-PINS",
+      "C-LH"
+     ],
+     "probe": {
+      "red": "LH214.2",
+      "black": "LH214.5",
+      "state": "on"
+     }
+    },
+    {
+     "id": "unplug",
+     "title": "No-start check",
+     "how": "With no injector pulses but a good spark: unplug the switch and crank.",
+     "expect": "If it starts, replace the switch (CHARM HA4).",
+     "sources": [
+      "C-LH"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 1080,
+    "y": 480,
+    "w": 120,
+    "h": 104
+   }
+  },
+  {
+   "id": "CTS221",
+   "kind": "load",
+   "name": "Coolant temperature sensor (dual, for both control units)",
+   "short": "Coolant sensor",
+   "vnum": "221",
+   "location": {
+    "text": "Left side of the cylinder head, below the no. 3 intake port",
+    "pos": [
+     120,
+     22,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lh",
+     "name": "LH",
+     "fn": "To LH pin 13 (BL-R)",
+     "sch": [
+      1080,
+      642
+     ]
+    },
+    {
+     "id": "g",
+     "name": "gnd",
+     "fn": "Ground",
+     "sch": [
+      1200,
+      642
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "ntc1",
+     "a": "lh",
+     "b": "g",
+     "ohms": 330
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Sensor or plug open (hard cold start, code 1-2-3)",
+     "effect": {
+      "element": "ntc1",
+      "open": true
+     }
+    },
+    {
+     "id": "highres",
+     "label": "Sensor reads too cold (rich, black smoke, hard hot start)",
+     "effect": {
+      "element": "ntc1",
+      "ohms_add": 9000
+     }
+    },
+    {
+     "id": "short",
+     "label": "Sensor reads too hot (lean, hard cold start, stalls when cold)",
+     "effect": {
+      "element": "ntc1",
+      "ohms": 50
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "ohm",
+     "title": "Resistance vs temperature",
+     "how": "Unplug, ohmmeter across the LH side.",
+     "expect": "−10 °C 8.3–10.6 kΩ · 0 °C 5.8–6 kΩ · 40 °C 1.05–1.2 kΩ · 80 °C 290–364 Ω.",
+     "sources": [
+      "C-LH"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH"
+   ],
+   "icon": "sensor",
+   "w": 120,
+   "sch": {
+    "x": 1080,
+    "y": 620,
+    "w": 120,
+    "h": 50
+   }
+  },
+  {
+   "id": "O2_162",
+   "kind": "load",
+   "name": "Heated oxygen sensor",
+   "short": "O2 sensor",
+   "vnum": "162",
+   "location": {
+    "text": "Exhaust pipe near the catalytic converter; connector on the firewall",
+    "pos": [
+     138,
+     -24,
+     42
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "s",
+     "name": "sig",
+     "fn": "Signal to LH 24 (GN)",
+     "sch": [
+      1080,
+      752
+     ]
+    },
+    {
+     "id": "hneg",
+     "name": "H−",
+     "fn": "Heater ground (SB)",
+     "sch": [
+      1080,
+      782
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "cell",
+     "a": "s",
+     "b": "hneg",
+     "ohms": 50000
+    }
+   ],
+   "tests": [
+    {
+     "id": "heat",
+     "title": "Heater resistance",
+     "how": "Unplug at the firewall, ohmmeter across the heater pins.",
+     "expect": "3 Ω cold, 13 Ω hot.",
+     "sources": [
+      "C-LH"
+     ]
+    },
+    {
+     "id": "sig",
+     "title": "Signal at LH 24, warm idle",
+     "how": "Back-probe LH 24 to 5.",
+     "expect": "Switching 0.1–0.9 V, average 0.3–0.7 V.",
+     "sources": [
+      "C-PINS"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "C-LH"
+   ],
+   "icon": "heater",
+   "active": "heater",
+   "w": 110,
+   "sch": {
+    "x": 1080,
+    "y": 730,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "CEL110",
+   "kind": "load",
+   "name": "CHECK ENGINE lamp",
+   "short": "CHECK ENGINE lamp",
+   "vnum": "110",
+   "location": {
+    "text": "Instrument cluster",
+    "pos": [
+     190,
+     26,
+     95
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed from fuse 13 (cluster)",
+     "sch": [
+      1080,
+      872
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "To LH pin 22 (P)",
+     "sch": [
+      1080,
+      902
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "lamp",
+     "a": "+",
+     "b": "-",
+     "ohms": 120.0,
+     "min_run_v": 6
+    }
+   ],
+   "faults": [
+    {
+     "id": "bulb",
+     "label": "Bulb burnt out",
+     "effect": {
+      "element": "lamp",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "bulb",
+     "title": "Bulb check",
+     "how": "Key on, engine off.",
+     "expect": "Lamp lit. Goes out once the engine runs, unless a lamp-type code is stored.",
+     "sources": [
+      "HAYNES"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-51",
+    "HAYNES"
+   ],
+   "icon": "lamp",
+   "size3": 1.5,
+   "w": 120,
+   "sch": {
+    "x": 1080,
+    "y": 850,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "CSI95",
+   "kind": "load",
+   "name": "Cold-start injector (check if fitted)",
+   "short": "Cold-start injector",
+   "vnum": "95",
+   "location": {
+    "text": "Intake manifold near the throttle body (if fitted)",
+    "pos": [
+     126,
+     26,
+     90
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "+",
+     "name": "+",
+     "fn": "Feed",
+     "sch": [
+      760,
+      82
+     ]
+    },
+    {
+     "id": "-",
+     "name": "−",
+     "fn": "To LH pin 32 (W-SB)",
+     "sch": [
+      760,
+      112
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "coil",
+     "a": "+",
+     "b": "-",
+     "ohms": 4,
+     "min_run_v": 6
+    }
+   ],
+   "tests": [
+    {
+     "id": "look",
+     "title": "Is it there?",
+     "how": "Look for a small injector with a 2-pin plug and its own fuel line on the intake manifold.",
+     "expect": "All three manuals draw it for LH 2.4; Chris has not seen one yet.",
+     "sources": [
+      "REG"
+     ]
+    }
+   ],
+   "notes": "Only grounds below about −16 °C (LH pin 32).",
+   "sources": [
+    "B-390-52",
+    "REG"
+   ],
+   "icon": "solenoid",
+   "active": "coil",
+   "w": 120,
+   "sch": {
+    "x": 760,
+    "y": 60,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "F13",
+   "kind": "fuse",
+   "name": "Fuse 13, 16A (instruments and warning lamps, heated seats, turn signals)",
+   "short": "Fuse 13",
+   "vnum": "10/13",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 13 counting from the top. Red ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     41.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: ignition 15I, 4.0 BL-Y",
+     "sch": [
+      780,
+      845.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.5 BL-R ×2",
+     "sch": [
+      850,
+      845.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 16,
+     "ohms": 0.006
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F13.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 16,
+   "sch": {
+    "x": 780,
+    "y": 830,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "G_MAN1",
+   "kind": "ground",
+   "name": "Intake manifold ground stud 1",
+   "short": "Intake manifold ground stud 1",
+   "location": {
+    "text": "Intake manifold, stud 1 of 3 (LH control unit, air mass meter, coolant sensor)",
+    "pos": [
+     118,
+     22,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      480,
+      980
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_MAN1.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Haynes calls this area ground point D. First place to check for LH or EZK faults (Bentley 280-11).",
+   "sources": [
+    "B-390-4",
+    "HAYNES"
+   ],
+   "base": "ENGINE",
+   "tag": "Manifold 1"
+  },
+  {
+   "id": "G_MAN2",
+   "kind": "ground",
+   "name": "Intake manifold ground stud 2",
+   "short": "Intake manifold ground stud 2",
+   "location": {
+    "text": "Intake manifold, stud 2 of 3 (EZK unit, O2 heater, throttle switch)",
+    "pos": [
+     124,
+     22,
+     78
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      600,
+      990
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_MAN2.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4",
+    "HAYNES"
+   ],
+   "base": "ENGINE",
+   "tag": "Manifold 2"
+  },
+  {
+   "id": "G_BATT",
+   "kind": "ground",
+   "name": "Battery ground to body",
+   "short": "Battery ground to body",
+   "location": {
+    "text": "Left front wheelhousing, next to the battery",
+    "pos": [
+     70,
+     58.5,
+     66
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      150,
+      1010
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_BATT.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Battery to body"
+  },
+  {
+   "id": "G_STRAP",
+   "kind": "ground",
+   "name": "Engine ground strap",
+   "short": "Engine ground strap",
+   "location": {
+    "text": "Between the engine and the body, left side (exact spot not confirmed)",
+    "pos": [
+     110,
+     42,
+     56
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      300,
+      1030
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_STRAP.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Engine strap"
+  }
+ ],
+ "wires": [
+  {
+   "id": "w_batneg",
+   "from": "BAT1.neg",
+   "to": "G_BATT.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     140.0,
+     112
+    ],
+    [
+     140.0,
+     1010
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     66
+    ],
+    [
+     55,
+     58.5,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "w_strap",
+   "from": "ENGINE",
+   "to": "G_STRAP.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     124,
+     16,
+     56
+    ],
+    [
+     110,
+     16,
+     56
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_f212",
+   "from": "BAT1.pos",
+   "to": "F212.in",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     70,
+     44,
+     82
+    ]
+   ]
+  },
+  {
+   "id": "w_f212_s1",
+   "from": "F212.out",
+   "to": "S1.j",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [],
+   "route": [
+    [
+     70,
+     64,
+     84
+    ],
+    [
+     70,
+     58,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_s1_217",
+   "from": "S1.j",
+   "to": "R217.3",
+   "color": "R",
+   "size": 2.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "sch": [],
+   "route": [
+    [
+     92,
+     56,
+     84
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -68,
+     64
+    ]
+   ],
+   "harness": [
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ]
+   ]
+  },
+  {
+   "id": "w_s1_lh4",
+   "from": "S1.j",
+   "to": "LH214.4",
+   "color": "R",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "sch": [
+    [
+     330,
+     82
+    ],
+    [
+     330,
+     202
+    ]
+   ],
+   "route": [
+    [
+     92,
+     56,
+     84
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_87",
+   "from": "R217.1",
+   "to": "S87.j",
+   "color": "OR",
+   "size": 2.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [],
+   "route": [
+    [
+     168,
+     -60,
+     70
+    ]
+   ]
+  },
+  {
+   "id": "w_87_lh9",
+   "from": "S87.j",
+   "to": "LH214.9",
+   "color": "OR",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "sch": [
+    [
+     560,
+     230
+    ]
+   ],
+   "route": [
+    [
+     164,
+     -50,
+     70
+    ],
+    [
+     164,
+     -42,
+     70
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_87_inj",
+   "from": "S87.j",
+   "to": "INJ225.+",
+   "color": "OR",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     575,
+     82
+    ],
+    [
+     575,
+     12
+    ],
+    [
+     1030,
+     12
+    ],
+    [
+     1030,
+     282
+    ]
+   ],
+   "route": [
+    [
+     164,
+     -50,
+     70
+    ],
+    [
+     164,
+     -42,
+     70
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     84
+    ],
+    [
+     104,
+     26,
+     84
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_87_iac",
+   "from": "S87.j",
+   "to": "IAC132.+",
+   "color": "OR",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     585,
+     82
+    ],
+    [
+     585,
+     19
+    ],
+    [
+     1022,
+     19
+    ],
+    [
+     1022,
+     392
+    ]
+   ],
+   "route": [
+    [
+     164,
+     -50,
+     70
+    ],
+    [
+     164,
+     -42,
+     70
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     30,
+     87
+    ],
+    [
+     104,
+     30,
+     76
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_87_amm",
+   "from": "S87.j",
+   "to": "AMM215.5",
+   "color": "OR",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     595,
+     82
+    ],
+    [
+     595,
+     26
+    ],
+    [
+     1040,
+     26
+    ],
+    [
+     1040,
+     92
+    ]
+   ],
+   "route": [
+    [
+     164,
+     -50,
+     70
+    ],
+    [
+     164,
+     -42,
+     70
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     86
+    ],
+    [
+     62,
+     56,
+     86
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL1"
+    ]
+   ]
+  },
+  {
+   "id": "w_87_csi",
+   "from": "S87.j",
+   "to": "CSI95.+",
+   "color": "OR",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "confidence": "feed to the cold-start injector assumed from relay 87/1 (240turbo)",
+   "sch": [
+    [
+     605,
+     82
+    ],
+    [
+     605,
+     33
+    ],
+    [
+     740,
+     33
+    ],
+    [
+     740,
+     82
+    ]
+   ],
+   "route": [
+    [
+     164,
+     -50,
+     70
+    ],
+    [
+     164,
+     -42,
+     70
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     90
+    ],
+    [
+     144,
+     26,
+     90
+    ]
+   ],
+   "harness": [
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ]
+   ]
+  },
+  {
+   "id": "w_217_21",
+   "from": "R217.4",
+   "to": "LH214.21",
+   "color": "Y-SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "sch": [
+    [
+     520,
+     112
+    ],
+    [
+     520,
+     286
+    ]
+   ],
+   "route": [
+    [
+     170,
+     -60,
+     64
+    ],
+    [
+     170,
+     -66,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "w_217_20",
+   "from": "R217.6",
+   "to": "LH214.20",
+   "color": "BL-GN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "sch": [
+    [
+     530,
+     142
+    ],
+    [
+     530,
+     314
+    ]
+   ],
+   "route": [
+    [
+     170,
+     -60,
+     64
+    ],
+    [
+     170,
+     -66,
+     64
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_jb",
+   "from": "BAT1.pos",
+   "to": "JB2.in",
+   "color": "R",
+   "size": 6.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     150,
+     82
+    ],
+    [
+     150,
+     342
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     55,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     84
+    ],
+    [
+     70,
+     64,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_ign",
+   "from": "JB2.out",
+   "to": "IGN3.30",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     34,
+     76
+    ],
+    [
+     184,
+     34,
+     79
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_ign15",
+   "from": "IGN3.15",
+   "to": "S15.j",
+   "color": "BL",
+   "size": 2.5,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [],
+   "route": [
+    [
+     180,
+     34,
+     79
+    ],
+    [
+     180,
+     20,
+     79
+    ]
+   ]
+  },
+  {
+   "id": "w_15_lh35",
+   "from": "S15.j",
+   "to": "LH214.35",
+   "color": "BL",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-50"
+   ],
+   "note": "Through pin 1 of the white 9-pole connector under the right dash.",
+   "sch": [
+    [
+     480,
+     342
+    ],
+    [
+     480,
+     258
+    ]
+   ],
+   "route": [
+    [
+     186,
+     20,
+     60
+    ],
+    [
+     186,
+     8,
+     60
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "CS",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh5",
+   "from": "LH214.5",
+   "to": "G_MAN1.lug",
+   "color": "SB-BN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     540.0,
+     342
+    ],
+    [
+     540.0,
+     980
+    ]
+   ],
+   "route": [
+    [
+     168,
+     -66,
+     42
+    ],
+    [
+     168,
+     -70,
+     42
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh19",
+   "from": "LH214.19",
+   "to": "G_MAN1.lug",
+   "color": "SB-BN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     540.0,
+     398
+    ],
+    [
+     540.0,
+     980
+    ]
+   ],
+   "route": [
+    [
+     168,
+     -66,
+     42
+    ],
+    [
+     168,
+     -70,
+     42
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh29",
+   "from": "LH214.29",
+   "to": "G_MAN1.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     540.0,
+     426
+    ],
+    [
+     540.0,
+     980
+    ]
+   ],
+   "route": [
+    [
+     168,
+     -66,
+     42
+    ],
+    [
+     168,
+     -70,
+     42
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_lh17",
+   "from": "LH214.17",
+   "to": "G_MAN2.lug",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-4"
+   ],
+   "sch": [],
+   "route": [
+    [
+     168,
+     -66,
+     42
+    ],
+    [
+     168,
+     -70,
+     42
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "KR2",
+     "KR"
+    ],
+    [
+     "KR",
+     "DR"
+    ],
+    [
+     "DR",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "GL"
+    ],
+    [
+     "GL",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_inj",
+   "from": "INJ225.-",
+   "to": "LH214.18",
+   "color": "GN-W",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "T-240"
+   ],
+   "sch": [
+    [
+     990.0,
+     312
+    ],
+    [
+     990.0,
+     286
+    ]
+   ],
+   "route": [
+    [
+     124,
+     26,
+     87
+    ],
+    [
+     124,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_iac",
+   "from": "IAC132.-",
+   "to": "LH214.33",
+   "color": "R-GN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "note": "Bentley 1990 prints GN-R.",
+   "sch": [
+    [
+     980.0,
+     422
+    ],
+    [
+     980.0,
+     314
+    ]
+   ],
+   "route": [
+    [
+     122,
+     20,
+     76
+    ],
+    [
+     122,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_amm7",
+   "from": "AMM215.3",
+   "to": "LH214.7",
+   "color": "R-W",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     980.0,
+     144
+    ],
+    [
+     980.0,
+     230
+    ]
+   ],
+   "route": [
+    [
+     62,
+     32,
+     82
+    ],
+    [
+     70,
+     32,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_amm6",
+   "from": "AMM215.2",
+   "to": "LH214.6",
+   "color": "GN-Y",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     970.0,
+     170
+    ],
+    [
+     970.0,
+     202
+    ]
+   ],
+   "route": [
+    [
+     62,
+     32,
+     82
+    ],
+    [
+     70,
+     32,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_amm8",
+   "from": "AMM215.4",
+   "to": "LH214.8",
+   "color": "W",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-52"
+   ],
+   "note": "Burn-off: the module heats the wire clean for a second after shut-off.",
+   "sch": [
+    [
+     990.0,
+     196
+    ],
+    [
+     990.0,
+     258
+    ]
+   ],
+   "route": [
+    [
+     62,
+     32,
+     82
+    ],
+    [
+     70,
+     32,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_amm1",
+   "from": "AMM215.1",
+   "to": "G_MAN1.lug",
+   "color": "SB-BN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "confidence": "colour from Bentley (BN-SB)",
+   "sch": [
+    [
+     890.0,
+     118
+    ],
+    [
+     890.0,
+     980
+    ]
+   ],
+   "route": [
+    [
+     62,
+     32,
+     82
+    ],
+    [
+     70,
+     32,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     96,
+     36,
+     86
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_tps2",
+   "from": "TPS218.2",
+   "to": "LH214.2",
+   "color": "Y-W",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "note": "Also runs to EZK pin 7.",
+   "sch": [
+    [
+     960.0,
+     502
+    ],
+    [
+     960.0,
+     342
+    ]
+   ],
+   "route": [
+    [
+     118,
+     34,
+     87
+    ],
+    [
+     104,
+     34,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_tps3",
+   "from": "TPS218.3",
+   "to": "LH214.3",
+   "color": "BL-W",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "sch": [
+    [
+     1000.0,
+     532
+    ],
+    [
+     1000.0,
+     370
+    ]
+   ],
+   "route": [
+    [
+     118,
+     34,
+     87
+    ],
+    [
+     104,
+     34,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_tpsg",
+   "from": "TPS218.18",
+   "to": "G_MAN2.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-4",
+    "HAYNES"
+   ],
+   "sch": [
+    [
+     1012,
+     562
+    ],
+    [
+     1012,
+     960
+    ],
+    [
+     600,
+     960
+    ]
+   ],
+   "route": [
+    [
+     124,
+     34,
+     88
+    ],
+    [
+     124,
+     34,
+     78
+    ]
+   ]
+  },
+  {
+   "id": "w_cts",
+   "from": "CTS221.lh",
+   "to": "LH214.13",
+   "color": "R-BL",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "sch": [
+    [
+     970.0,
+     642
+    ],
+    [
+     970.0,
+     398
+    ]
+   ],
+   "route": [
+    [
+     120,
+     20,
+     70
+    ],
+    [
+     104,
+     20,
+     70
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_ctsg",
+   "from": "CTS221.g",
+   "to": "ENGINE",
+   "color": "MET",
+   "size": 4,
+   "layer": "factory",
+   "sources": [
+    "REG"
+   ],
+   "sch": [
+    [
+     1225,
+     642
+    ]
+   ],
+   "route": []
+  },
+  {
+   "id": "w_o2s",
+   "from": "O2_162.s",
+   "to": "LH214.24",
+   "color": "GN",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "note": "Screened lead.",
+   "sch": [
+    [
+     990.0,
+     752
+    ],
+    [
+     990.0,
+     426
+    ]
+   ],
+   "route": [
+    [
+     138,
+     -20,
+     42
+    ],
+    [
+     144,
+     -20,
+     42
+    ],
+    [
+     144,
+     -48,
+     86
+    ],
+    [
+     150,
+     -42,
+     84
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "ELO2",
+     "ER3"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_o2g",
+   "from": "O2_162.hneg",
+   "to": "G_MAN2.lug",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     1004,
+     782
+    ],
+    [
+     1004,
+     960
+    ],
+    [
+     600,
+     960
+    ]
+   ],
+   "route": [
+    [
+     138,
+     -20,
+     42
+    ],
+    [
+     144,
+     -20,
+     42
+    ],
+    [
+     144,
+     -48,
+     86
+    ],
+    [
+     146,
+     0,
+     89
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     104,
+     20,
+     87
+    ],
+    [
+     104,
+     22,
+     87
+    ],
+    [
+     104,
+     22,
+     78
+    ]
+   ],
+   "harness": [
+    [
+     "ELO2",
+     "ER3"
+    ],
+    [
+     "ER3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EI1"
+    ]
+   ]
+  },
+  {
+   "id": "w_cel",
+   "from": "CEL110.-",
+   "to": "LH214.22",
+   "color": "P-W",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240",
+    "B-390-51"
+   ],
+   "sch": [
+    [
+     980.0,
+     902
+    ],
+    [
+     980.0,
+     454
+    ]
+   ],
+   "route": [
+    [
+     184,
+     26,
+     95
+    ],
+    [
+     184,
+     37,
+     95
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  },
+  {
+   "id": "w_f13_cel",
+   "from": "F13.out",
+   "to": "CEL110.+",
+   "color": "BL-R",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "H-12-33"
+   ],
+   "confidence": "cluster feed assumed from fuse 13",
+   "sch": [
+    [
+     965.0,
+     845.0
+    ],
+    [
+     965.0,
+     872
+    ]
+   ],
+   "route": [
+    [
+     168,
+     68,
+     41.2
+    ],
+    [
+     168,
+     72,
+     41.2
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     190,
+     37,
+     76
+    ],
+    [
+     190,
+     26,
+     76
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_f13feed",
+   "from": "IGN3.15I",
+   "to": "F13.in",
+   "color": "BL-Y",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "H-12-29"
+   ],
+   "sch": [
+    [
+     440,
+     372
+    ],
+    [
+     440,
+     845
+    ]
+   ],
+   "route": [
+    [
+     188,
+     37,
+     79
+    ],
+    [
+     188,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     172,
+     72,
+     32
+    ],
+    [
+     172,
+     68,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_csi",
+   "from": "CSI95.-",
+   "to": "LH214.32",
+   "color": "GR-SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "T-240"
+   ],
+   "sch": [
+    [
+     730,
+     112
+    ],
+    [
+     730,
+     160
+    ],
+    [
+     910,
+     160
+    ],
+    [
+     910,
+     482
+    ]
+   ],
+   "route": [
+    [
+     126,
+     26,
+     87
+    ],
+    [
+     126,
+     20,
+     87
+    ],
+    [
+     144,
+     20,
+     87
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     170,
+     -70,
+     32
+    ],
+    [
+     170,
+     -66,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ]
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "t_inj",
+   "label": "Injectors: relay 87/1 → injectors → LH pin 18",
+   "for": [
+    "INJ225"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_f212",
+    "F212",
+    "S1",
+    "w_s1_217",
+    "R217",
+    "w_87",
+    "S87",
+    "w_87_inj",
+    "INJ225",
+    "w_inj",
+    "LH214",
+    "w_lh17",
+    "G_MAN2",
+    "ENGINE"
+   ]
+  },
+  {
+   "id": "t_relay",
+   "label": "Main relay control (pin 21) and LH power",
+   "for": [
+    "R217",
+    "LH214"
+   ],
+   "steps": [
+    "BAT1",
+    "F212",
+    "S1",
+    "w_s1_lh4",
+    "LH214",
+    "w_15_lh35",
+    "S15",
+    "w_217_21",
+    "R217",
+    "w_87_lh9",
+    "w_lh5",
+    "G_MAN1",
+    "ENGINE"
+   ]
+  },
+  {
+   "id": "t_sens",
+   "label": "Sensors into the LH unit",
+   "for": [
+    "AMM215",
+    "TPS218",
+    "CTS221",
+    "O2_162"
+   ],
+   "steps": [
+    "AMM215",
+    "w_amm7",
+    "w_amm6",
+    "w_amm8",
+    "TPS218",
+    "w_tps2",
+    "w_tps3",
+    "CTS221",
+    "w_cts",
+    "O2_162",
+    "w_o2s",
+    "LH214"
+   ]
+  }
+ ],
+ "watch": [
+  "R217",
+  "INJ225",
+  "IAC132",
+  "CEL110"
+ ],
+ "mystery_pool": [
+  "R217.solder",
+  "LH214.noinj",
+  "INJ225.one",
+  "INJ225.all",
+  "IAC132.open",
+  "G_MAN1.loose",
+  "G_MAN2.loose",
+  "F212.blown",
+  "w_87_inj.open",
+  "w_inj.short",
+  "AMM215.dead",
+  "TPS218.stuck"
+ ],
+ "labels3d": [
+  "LH214",
+  "R217",
+  "INJ225",
+  "AMM215",
+  "TPS218",
+  "G_MAN1",
+  "F212",
+  "IAC132"
+ ],
+ "scenarios": [
+  {
+   "id": "inj_cts_open",
+   "circuit": "injection",
+   "title": "Very hard cold start, fine when warm",
+   "complaint": "On cold mornings it cranks and cranks and finally starts rough. Warm, it's fine. Code 1-2-3.",
+   "faults": [
+    "CTS221.open"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "LH214.13",
+      "LH214.5"
+     ],
+     "expect": "higher"
+    }
+   ],
+   "cause": "The coolant temperature sensor or its plug is open, so the LH unit doesn't enrich for a cold engine.",
+   "checks": [
+    "Unplug the sensor and measure: about 5.8 kΩ at 0 °C, 300 Ω hot.",
+    "Check the plug, the wires go brittle."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 temperature sensors",
+     "url": "https://volvoforums.com/forum/general-volvo-chat-5/240-temperature-sensors-17614/"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: engine performance symptoms",
+     "url": "https://volvoclub.org.uk/faq/EnginePerformanceSymptoms.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_cts_cold",
+   "circuit": "injection",
+   "title": "Black smoke, bad mileage, hard hot starts",
+   "complaint": "Mileage dropped to 15 mpg, it smells rich and floods when restarting hot.",
+   "faults": [
+    "CTS221.highres"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "LH214.13",
+      "LH214.5"
+     ],
+     "expect": "higher"
+    }
+   ],
+   "cause": "The coolant sensor reads far too cold, so the LH unit adds fuel all the time.",
+   "checks": [
+    "Sensor resistance hot should be about 300 Ω. Several kΩ on a hot engine = sensor."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 temperature sensors",
+     "url": "https://volvoforums.com/forum/general-volvo-chat-5/240-temperature-sensors-17614/"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_cts_hot",
+   "circuit": "injection",
+   "title": "Starts then dies when cold",
+   "complaint": "Starts on a cold morning, then dies within seconds unless you keep your foot on the gas.",
+   "faults": [
+    "CTS221.short"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "LH214.13",
+      "LH214.5"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "The coolant sensor reads hot when the engine is cold, so the mixture is far too lean.",
+   "checks": [
+    "Sensor resistance cold should be several kΩ."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 temperature sensors",
+     "url": "https://volvoforums.com/forum/general-volvo-chat-5/240-temperature-sensors-17614/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_tps",
+   "circuit": "injection",
+   "title": "Idle hangs high and won't settle",
+   "complaint": "Idle sits at 1500 rpm and the idle valve doesn't seem to do anything.",
+   "faults": [
+    "TPS218.stuck"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "LH214.2",
+      "BODY"
+     ],
+     "expect": "higher"
+    }
+   ],
+   "cause": "The throttle switch idle contact doesn't close, so the LH unit never goes into idle control.",
+   "checks": [
+    "Pin 2 at idle: under 0.5 V. Adjust the switch so it clicks just off idle."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: engine performance symptoms",
+     "url": "https://volvoclub.org.uk/faq/EnginePerformanceSymptoms.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_tps_full",
+   "circuit": "injection",
+   "title": "Rich at idle, sooty plugs",
+   "complaint": "Smells rich at idle, plugs are black, mileage poor.",
+   "faults": [
+    "TPS218.full"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "LH214.3",
+      "BODY"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "The full-load contact in the throttle switch is stuck closed, so the LH unit adds full-load enrichment all the time.",
+   "checks": [
+    "Pin 3 at idle: battery voltage. Low = contact stuck."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: engine performance symptoms",
+     "url": "https://volvoclub.org.uk/faq/EnginePerformanceSymptoms.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_amm",
+   "circuit": "injection",
+   "title": "CHECK ENGINE on, sluggish, code 1-2-1",
+   "complaint": "CHECK ENGINE lamp stays on, the car is sluggish and bogs when accelerating.",
+   "faults": [
+    "AMM215.wire",
+    "LH214.celcode"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CEL110",
+     "expect": true
+    }
+   ],
+   "cause": "The air mass meter hot wire is broken. The LH unit sets code 1-2-1 and runs on a fixed limp-home map.",
+   "checks": [
+    "Read codes on socket 2. Look into the meter: the fine wire should be intact. Pin 7 signal at idle about 2 V."
+   ],
+   "sources": [
+    {
+     "title": "Classic Volvo 240 service and repair tips (Automotive Tech Info)",
+     "url": "https://automotivetechinfo.com/wp-content/uploads/2018/11/Classic-Volvo-240-Service-and-Repair-Tips.pdf"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: engine performance symptoms",
+     "url": "https://volvoclub.org.uk/faq/EnginePerformanceSymptoms.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_iac",
+   "circuit": "injection",
+   "title": "Stalls coming to a stop",
+   "complaint": "The car stalls when you roll to a stop light. Idle hunts up and down.",
+   "faults": [
+    "IAC132.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "IAC132",
+     "expect": false
+    }
+   ],
+   "cause": "The idle air valve winding is open (or the valve is gummed up and stuck).",
+   "checks": [
+    "Key on: the valve should buzz. Resistance across its pins about 8–10 Ω."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    },
+    {
+     "title": "VolvoForums: 240 DL wagon stalls in traffic",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/scarey-240-dl-wagon-stalls-traffic-4329"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_relay",
+   "circuit": "injection",
+   "title": "No injector pulse, no pump",
+   "complaint": "Cranks, no start. A noid light on an injector stays dark.",
+   "faults": [
+    "R217.solder"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "INJ225.+",
+      "BODY"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "The main relay has dropped out (cracked solder joints), so the injectors and LH unit have no power.",
+   "checks": [
+    "Injector feed voltage with the key on: battery voltage. Then check relay 217."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: faulty fuel pump relay caused by cracked solder joint",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/faulty-fuel-pump-relay-caused-cracked-solder-joint-107637"
+    },
+    {
+     "title": "Volvo Owners Club FAQ: hot start problems",
+     "url": "https://volvoclub.org.uk/faq/HotStartProblemQuickReferenceGuide.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_cel",
+   "circuit": "injection",
+   "title": "CHECK ENGINE lamp never lights",
+   "complaint": "The CHECK ENGINE lamp doesn't do its bulb check at key on.",
+   "faults": [
+    "CEL110.bulb"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CEL110",
+     "expect": false
+    }
+   ],
+   "cause": "The bulb in the cluster is burnt out (or someone removed it to hide a fault).",
+   "checks": [
+    "Key on: lamp must light. Check the bulb, then fuse 13."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: engine performance symptoms",
+     "url": "https://volvoclub.org.uk/faq/EnginePerformanceSymptoms.html"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "throttle": "idle"
+   }
+  },
+  {
+   "id": "inj_o2",
+   "circuit": "injection",
+   "title": "CHECK ENGINE on, poor mileage, code 2-1-2",
+   "complaint": "Lamp on, mileage down 20 %, failed emissions on CO.",
+   "faults": [
+    "w_o2s.open",
+    "LH214.celcode"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "CEL110",
+     "expect": true
+    }
+   ],
+   "cause": "The O2 sensor signal wire has broken near the hot exhaust, so the LH unit can't trim the mixture (code 2-1-2). A dead sensor heater (fuse 4) does the same.",
+   "checks": [
+    "Signal at LH pin 24 with the engine warm: swinging 0.1–0.9 V. Flat = sensor or wire. O2 heater resistance about 13 Ω."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: engine performance symptoms",
+     "url": "https://volvoclub.org.uk/faq/EnginePerformanceSymptoms.html"
+    }
+   ],
+   "state": "run",
+   "ctl": {
+    "throttle": "idle"
+   }
+  }
+ ]
+}

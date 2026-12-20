@@ -1,0 +1,4991 @@
+{
+ "format": "volvo240-wiring/0.2",
+ "meta": {
+  "id": "windows",
+  "title": "Power windows",
+  "group": "Body",
+  "summary": "Fuse 10 (always hot) feeds the window relay; fuse 12 (key on) pulls it in. The relay feeds all the window switches, and each switch reverses the polarity on its two motor wires to run the window up or down.",
+  "default_state": "on",
+  "subtitle": "1990 Volvo 240 DL wagon",
+  "mystery_ctl": {
+   "win": "fl_down"
+  },
+  "notes": [
+   "Only the driver console switches are drawn; the individual door switches on the passenger and rear doors are not.",
+   "Neither motor wire is a fixed ground: the switch grounds whichever side is not powered."
+  ]
+ },
+ "sheet": {
+  "w": 1300,
+  "h": 980
+ },
+ "vehicle": {
+  "name": "1990 Volvo 240 DL wagon, US, B230F, LH 2.4 + EZ-116K, automatic",
+  "dims_cm": {
+   "length": 484,
+   "width": 171,
+   "height": 146,
+   "wheelbase": 265,
+   "front_axle_x": 87,
+   "track_front": 143,
+   "track_rear": 136,
+   "wheel_radius": 31
+  },
+  "frame": "Positions are in cm. x = distance back from the front bumper, y = to the left (driver side, + left), z = height above the ground.",
+  "harness": {
+   "nodes": {
+    "EF_L": [
+     30,
+     50,
+     74
+    ],
+    "EF_C": [
+     28,
+     0,
+     84
+    ],
+    "EF_F": [
+     16,
+     0,
+     82
+    ],
+    "EF_R": [
+     30,
+     -50,
+     74
+    ],
+    "EL1": [
+     70,
+     56,
+     82
+    ],
+    "EL2": [
+     110,
+     56,
+     84
+    ],
+    "EL3": [
+     144,
+     48,
+     86
+    ],
+    "ER1": [
+     70,
+     -56,
+     82
+    ],
+    "ER2": [
+     110,
+     -56,
+     84
+    ],
+    "ER3": [
+     144,
+     -48,
+     86
+    ],
+    "EI0": [
+     96,
+     36,
+     86
+    ],
+    "EI1": [
+     104,
+     20,
+     87
+    ],
+    "EI2": [
+     144,
+     20,
+     87
+    ],
+    "ERD": [
+     92,
+     -48,
+     62
+    ],
+    "ELO1": [
+     104,
+     -28,
+     52
+    ],
+    "ELO2": [
+     144,
+     -20,
+     42
+    ],
+    "FWC": [
+     146,
+     0,
+     89
+    ],
+    "XL": [
+     84,
+     44,
+     36
+    ],
+    "XC": [
+     90,
+     0,
+     24
+    ],
+    "XR": [
+     104,
+     -27,
+     26
+    ],
+    "TR1": [
+     172,
+     -14,
+     38
+    ],
+    "TR2": [
+     198,
+     14,
+     34
+    ],
+    "GL": [
+     150,
+     42,
+     84
+    ],
+    "GR": [
+     150,
+     -42,
+     84
+    ],
+    "DL": [
+     164,
+     42,
+     80
+    ],
+    "DC": [
+     164,
+     0,
+     82
+    ],
+    "DR": [
+     164,
+     -42,
+     80
+    ],
+    "COL": [
+     184,
+     37,
+     76
+    ],
+    "DSH": [
+     184,
+     0,
+     80
+    ],
+    "CS": [
+     186,
+     8,
+     48
+    ],
+    "KL": [
+     168,
+     70,
+     60
+    ],
+    "KL2": [
+     168,
+     72,
+     32
+    ],
+    "KR": [
+     168,
+     -68,
+     60
+    ],
+    "KR2": [
+     168,
+     -70,
+     32
+    ],
+    "APB": [
+     160,
+     76,
+     92
+    ],
+    "AP": [
+     196,
+     77,
+     119.5
+    ],
+    "APT": [
+     229,
+     74,
+     139.5
+    ],
+    "RF1": [
+     234,
+     44,
+     140
+    ],
+    "RFC": [
+     234,
+     0,
+     140
+    ],
+    "RFL": [
+     350,
+     73,
+     140
+    ],
+    "RFL2": [
+     440,
+     71,
+     140
+    ],
+    "DFL": [
+     168,
+     82,
+     70
+    ],
+    "DFR": [
+     168,
+     -82,
+     70
+    ],
+    "SBL": [
+     264,
+     76,
+     30
+    ],
+    "SBR": [
+     264,
+     -76,
+     30
+    ],
+    "DRL": [
+     264,
+     82,
+     60
+    ],
+    "DRR": [
+     264,
+     -82,
+     60
+    ],
+    "SL1": [
+     184,
+     74,
+     27
+    ],
+    "SL2": [
+     300,
+     74,
+     27
+    ],
+    "SL3": [
+     400,
+     72,
+     30
+    ],
+    "SR1": [
+     184,
+     -74,
+     27
+    ],
+    "SR2": [
+     300,
+     -74,
+     27
+    ],
+    "SR3": [
+     400,
+     -72,
+     30
+    ],
+    "CON1": [
+     204,
+     8,
+     30
+    ],
+    "CON2": [
+     250,
+     8,
+     30
+    ],
+    "FLC": [
+     240,
+     12,
+     27
+    ],
+    "SEATL": [
+     240,
+     38,
+     28
+    ],
+    "SEATR": [
+     240,
+     -38,
+     28
+    ],
+    "UB1": [
+     330,
+     30,
+     22
+    ],
+    "UB2": [
+     360,
+     -20,
+     22
+    ],
+    "TANKH": [
+     398,
+     40,
+     46
+    ],
+    "RQL": [
+     450,
+     72,
+     50
+    ],
+    "RCL": [
+     478,
+     60,
+     58
+    ],
+    "RCC": [
+     480,
+     0,
+     58
+    ],
+    "RCR": [
+     478,
+     -60,
+     58
+    ],
+    "RQR": [
+     450,
+     -72,
+     50
+    ],
+    "DPB": [
+     477,
+     73,
+     92
+    ],
+    "DPL": [
+     475,
+     74,
+     118
+    ],
+    "DPT": [
+     470,
+     71,
+     140
+    ],
+    "RFT": [
+     471,
+     30,
+     140.5
+    ],
+    "TGH": [
+     472,
+     40,
+     141.5
+    ],
+    "TGS1": [
+     473,
+     61,
+     139
+    ],
+    "TGS2": [
+     482,
+     63.5,
+     98
+    ],
+    "TGHR": [
+     472,
+     -40,
+     141.5
+    ],
+    "TGS1R": [
+     473,
+     -61,
+     139
+    ],
+    "TGS2R": [
+     482,
+     -63.5,
+     98
+    ],
+    "TG2": [
+     481.5,
+     20,
+     90
+    ],
+    "TG3": [
+     481.5,
+     24,
+     66
+    ]
+   },
+   "edges": [
+    [
+     "EF_L",
+     "EF_C"
+    ],
+    [
+     "EF_C",
+     "EF_R"
+    ],
+    [
+     "EF_F",
+     "EF_C"
+    ],
+    [
+     "EF_L",
+     "EL1"
+    ],
+    [
+     "EF_R",
+     "ER1"
+    ],
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ER2"
+    ],
+    [
+     "ER2",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "EI0"
+    ],
+    [
+     "EI0",
+     "EI1"
+    ],
+    [
+     "EI1",
+     "EI2"
+    ],
+    [
+     "EI2",
+     "EL3"
+    ],
+    [
+     "ER1",
+     "ERD"
+    ],
+    [
+     "ERD",
+     "ELO1"
+    ],
+    [
+     "ELO1",
+     "ELO2"
+    ],
+    [
+     "ER3",
+     "ELO2"
+    ],
+    [
+     "EL3",
+     "FWC"
+    ],
+    [
+     "FWC",
+     "ER3"
+    ],
+    [
+     "EL1",
+     "XL"
+    ],
+    [
+     "XL",
+     "XC"
+    ],
+    [
+     "XC",
+     "XR"
+    ],
+    [
+     "XR",
+     "ELO1"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "ER3",
+     "GR"
+    ],
+    [
+     "ELO2",
+     "TR1"
+    ],
+    [
+     "TR1",
+     "TR2"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "GR",
+     "DR"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DL",
+     "COL"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ],
+    [
+     "CON1",
+     "CON2"
+    ],
+    [
+     "CON1",
+     "FLC"
+    ],
+    [
+     "FLC",
+     "SEATL"
+    ],
+    [
+     "FLC",
+     "SEATR"
+    ],
+    [
+     "CON1",
+     "TR2"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KL",
+     "DFL"
+    ],
+    [
+     "KR",
+     "DFR"
+    ],
+    [
+     "KL",
+     "APB"
+    ],
+    [
+     "APB",
+     "AP"
+    ],
+    [
+     "AP",
+     "APT"
+    ],
+    [
+     "APT",
+     "RF1"
+    ],
+    [
+     "RF1",
+     "RFC"
+    ],
+    [
+     "APT",
+     "RFL"
+    ],
+    [
+     "RFL",
+     "RFL2"
+    ],
+    [
+     "KL2",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SL2"
+    ],
+    [
+     "SL2",
+     "SL3"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SR2"
+    ],
+    [
+     "SR2",
+     "SR3"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ],
+    [
+     "SL2",
+     "UB1"
+    ],
+    [
+     "UB1",
+     "UB2"
+    ],
+    [
+     "SL3",
+     "TANKH"
+    ],
+    [
+     "SL3",
+     "RQL"
+    ],
+    [
+     "SR3",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "RCL"
+    ],
+    [
+     "RCL",
+     "RCC"
+    ],
+    [
+     "RCC",
+     "RCR"
+    ],
+    [
+     "RCR",
+     "RQR"
+    ],
+    [
+     "RQL",
+     "DPB"
+    ],
+    [
+     "DPB",
+     "DPL"
+    ],
+    [
+     "DPL",
+     "DPT"
+    ],
+    [
+     "DPT",
+     "RFL2"
+    ],
+    [
+     "DPT",
+     "RFT"
+    ],
+    [
+     "RFT",
+     "TGH"
+    ],
+    [
+     "TGH",
+     "TGS1"
+    ],
+    [
+     "TGS1",
+     "TGS2"
+    ],
+    [
+     "TGS2",
+     "TG2"
+    ],
+    [
+     "RFT",
+     "TGHR"
+    ],
+    [
+     "TGHR",
+     "TGS1R"
+    ],
+    [
+     "TGS1R",
+     "TGS2R"
+    ],
+    [
+     "TGS2R",
+     "TG2"
+    ],
+    [
+     "TG2",
+     "TG3"
+    ]
+   ]
+  }
+ },
+ "states": [
+  {
+   "id": "off",
+   "label": "Key off",
+   "battery_v": 12.6,
+   "help": "Key out or at 0. Only always-hot circuits (fuses 6–10, lights switch) are live."
+  },
+  {
+   "id": "acc",
+   "label": "Key at I",
+   "battery_v": 12.5,
+   "help": "Accessory position: the X terminal is live (fuses 1–3: radio, wipers, horn, blower)."
+  },
+  {
+   "id": "on",
+   "label": "Key on",
+   "battery_v": 12.4,
+   "help": "Position II, engine off: everything on the ignition is live."
+  },
+  {
+   "id": "crank",
+   "label": "Cranking",
+   "battery_v": 10.2,
+   "help": "Position III: the starter cranks. X and 15I drop out to save current; 15 stays on."
+  },
+  {
+   "id": "run",
+   "label": "Engine running",
+   "battery_v": 14.0,
+   "help": "Engine running, alternator charging at about 14 V."
+  }
+ ],
+ "controls": [
+  {
+   "id": "win",
+   "label": "Window switch",
+   "default": "fl_down",
+   "options": [
+    {
+     "id": "none",
+     "label": "None"
+    },
+    {
+     "id": "fl_up",
+     "label": "Driver ↑"
+    },
+    {
+     "id": "fl_down",
+     "label": "Driver ↓"
+    },
+    {
+     "id": "fr_up",
+     "label": "Passenger ↑"
+    },
+    {
+     "id": "fr_down",
+     "label": "Passenger ↓"
+    },
+    {
+     "id": "rl_up",
+     "label": "Rear L ↑"
+    },
+    {
+     "id": "rl_down",
+     "label": "Rear L ↓"
+    },
+    {
+     "id": "rr_up",
+     "label": "Rear R ↑"
+    },
+    {
+     "id": "rr_down",
+     "label": "Rear R ↓"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "B-390-50",
+   "title": "Bentley 390-50, 1990 wiring diagram p3 (A–D)",
+   "file": "research/bentley_photos/closeups/390-50_1990_wiring_p3_AtoD_closeup.jpg"
+  },
+  {
+   "id": "B-390-52",
+   "title": "Bentley 390-52, 1990 wiring diagram p5 (H–L)",
+   "file": "research/bentley_photos/closeups/390-52_1990_wiring_p5_HtoL_closeup.jpg"
+  },
+  {
+   "id": "B-390-1",
+   "title": "Bentley 390-1/390-2, fuse positions (1990 US)",
+   "file": "research/bentley_photos/390-1_fuse_positions.jpg"
+  },
+  {
+   "id": "B-390-3",
+   "title": "Bentley 390-3, relay locations",
+   "file": "research/bentley_photos/390-3_relay_locations.jpg"
+  },
+  {
+   "id": "B-390-4",
+   "title": "Bentley 390-4 to 390-7, ground locations",
+   "file": "research/bentley_photos/390-4_grounds_main.jpg"
+  },
+  {
+   "id": "B-390-10",
+   "title": "Bentley 390-10, ignition switch power distribution 1990",
+   "file": "research/bentley_photos/390-10_ignition_switch_power_1990.jpg"
+  },
+  {
+   "id": "REG",
+   "title": "Component register for this car (tile-by-tile read of the Bentley 1990 diagram)",
+   "file": "research/transcription/component_register.md"
+  },
+  {
+   "id": "INV",
+   "title": "Electrical inventory for this car",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "H-12-37",
+   "title": "Haynes 12-37, speedometer and power windows",
+   "file": "research/haynes_pages/12-37_speedometer_and_power_windows_1984on.png"
+  },
+  {
+   "id": "HAYNES",
+   "title": "Haynes 240 manual notes for this car",
+   "file": "research/charm_notes/05_haynes_240_notes.md"
+  },
+  {
+   "id": "C-CHG",
+   "title": "CHARM charging and starting fault tracing",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "C-VDROP",
+   "title": "CHARM general diagnostics: voltage-drop limits 0.3 V + / 0.1 V −",
+   "file": "research/charm_notes/01_charging_starting_power.md"
+  },
+  {
+   "id": "T-240",
+   "title": "240turbo.com pin functions 1989–93",
+   "file": "research/charm_notes/04_240turbo_pin_functions.md"
+  },
+  {
+   "id": "PDF",
+   "title": "volvo_240__1990.pdf (US circuit diagrams)",
+   "file": "volvo_240__1990.pdf"
+  },
+  {
+   "id": "OWNER",
+   "title": "Chris (photos and notes on this car)",
+   "file": "research/volvo240_1990_electrical_inventory.md"
+  },
+  {
+   "id": "EST",
+   "title": "Estimate, not from a source. Confirm on the car."
+  }
+ ],
+ "refs": [
+  {
+   "id": "BODY",
+   "label": "Body / chassis ground",
+   "sch": {
+    "y": 940,
+    "x1": 30,
+    "x2": 1270
+   },
+   "pos": [
+    250,
+    0,
+    25
+   ],
+   "help": "All sheet metal. The meter's black probe sits here by default (any clean bare-metal point)."
+  }
+ ],
+ "components": [
+  {
+   "id": "BAT1",
+   "kind": "battery",
+   "name": "Battery",
+   "short": "Battery",
+   "vnum": "1",
+   "location": {
+    "text": "Engine bay, front left (driver side)",
+    "pos": [
+     55,
+     44,
+     72
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "pos",
+     "name": "+",
+     "fn": "Battery positive",
+     "sch": [
+      130,
+      102
+     ]
+    },
+    {
+     "id": "neg",
+     "name": "−",
+     "fn": "Battery negative",
+     "sch": [
+      130,
+      132
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "source",
+     "id": "cell",
+     "pos": "pos",
+     "neg": "neg",
+     "rint": 0.015
+    }
+   ],
+   "faults": [
+    {
+     "id": "weak",
+     "label": "Weak battery (10.5 V rested)",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.85
+     }
+    },
+    {
+     "id": "terminal",
+     "label": "Corroded or loose terminal clamp (click, no crank; lights die when you turn the key)",
+     "effect": {
+      "element": "cell",
+      "rint_add": 0.06
+     }
+    },
+    {
+     "id": "sulfated",
+     "label": "Battery worn out (sulfated): slow crank on cold mornings",
+     "effect": {
+      "element": "cell",
+      "emf_scale": 0.92,
+      "rint_add": 0.03
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rest",
+     "title": "Resting voltage",
+     "how": "Key off, engine off for an hour. Meter across the battery posts.",
+     "expect": "Full 12.7 V · half 12.3 V · flat 11.6 V (CHARM B3)",
+     "sources": [
+      "C-CHG"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "off"
+     }
+    },
+    {
+     "id": "crankv",
+     "title": "Voltage while cranking",
+     "how": "Meter across the posts while someone cranks for up to 10 s.",
+     "expect": "Stays at 9.5 V or more (CHARM B5). Under 9 V and slow = battery, cables or solenoid contacts.",
+     "sources": [
+      "C-CHG",
+      "HAYNES"
+     ],
+     "probe": {
+      "red": "BAT1.pos",
+      "black": "BAT1.neg",
+      "state": "crank"
+     }
+    },
+    {
+     "id": "drain",
+     "title": "Parasitic drain",
+     "how": "Everything off, doors shut. Meter on the 10 A range in series with the − cable.",
+     "expect": "Under about 0.05 A. The clock alone draws about 5 mA (CHARM B2).",
+     "sources": [
+      "C-CHG"
+     ]
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4",
+    "C-CHG"
+   ],
+   "sch": {
+    "x": 40,
+    "y": 80,
+    "w": 90,
+    "h": 74
+   }
+  },
+  {
+   "id": "JB2",
+   "kind": "junction",
+   "name": "Junction box",
+   "short": "Junction box",
+   "vnum": "2",
+   "location": {
+    "text": "Front left inner fender next to the battery (probably the slim black box behind the step relay)",
+    "pos": [
+     84,
+     64,
+     84
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "6.0 R from battery +",
+     "sch": [
+      190,
+      172
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Studs: 4.0 R to ignition switch 30, 4.0 R to the fuse block, 1.0 R to the delay relay",
+     "sch": [
+      260,
+      172
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "resistor",
+     "id": "bus",
+     "a": "in",
+     "b": "out",
+     "ohms": 0.002
+    }
+   ],
+   "faults": [
+    {
+     "id": "loose",
+     "label": "Loose or corroded junction box stud",
+     "effect": {
+      "element": "bus",
+      "ohms_add": 0.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Feed on both studs",
+     "how": "Cover off. Red on each stud, black on body.",
+     "expect": "Battery voltage",
+     "sources": [
+      "B-390-10"
+     ],
+     "probe": {
+      "red": "JB2.out",
+      "black": "BODY",
+      "state": "off"
+     }
+    }
+   ],
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "OWNER"
+   ],
+   "w": 70,
+   "sch": {
+    "x": 190,
+    "y": 150,
+    "w": 70,
+    "h": 50
+   }
+  },
+  {
+   "id": "G_BATT",
+   "kind": "ground",
+   "name": "Battery ground to body",
+   "short": "Battery ground to body",
+   "location": {
+    "text": "Left front wheelhousing, next to the battery",
+    "pos": [
+     70,
+     58.5,
+     66
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      180,
+      900
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_BATT.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Battery to body"
+  },
+  {
+   "id": "IGN3",
+   "kind": "switch",
+   "name": "Ignition switch",
+   "short": "Ignition switch",
+   "vnum": "3",
+   "location": {
+    "text": "Behind the steering column shroud",
+    "pos": [
+     188,
+     34,
+     79
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Battery feed (4.0 R from the junction box)",
+     "sch": [
+      330,
+      262
+     ]
+    },
+    {
+     "id": "15I",
+     "name": "15I",
+     "fn": "Run only (4.0 BL-Y): fuses 12 and 13",
+     "sch": [
+      420,
+      262
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "s15i",
+     "a": "30",
+     "b": "15I",
+     "ohms": 0.01,
+     "states": [
+      "on",
+      "run"
+     ],
+     "label": "15I"
+    }
+   ],
+   "notes": "Key positions (Bentley 390-10, 1990 on): I = X · II = X, 15I, 15 · III (start) = 15, 50. X and 15I drop out while cranking.",
+   "sources": [
+    "B-390-10",
+    "B-390-50",
+    "T-240"
+   ],
+   "part": "Volvo 9447805 (1990–93)",
+   "w": 90,
+   "sch": {
+    "x": 330,
+    "y": 240,
+    "w": 90,
+    "h": 50
+   },
+   "faults": [
+    {
+     "id": "worn15i",
+     "label": "15I contact burnt (gauges, warning lamps, windows and seat heat dead; engine runs)",
+     "effect": {
+      "element": "s15i",
+      "open": true
+     }
+    },
+    {
+     "id": "stuckon",
+     "label": "Switch contacts stick at ON (X, 15 and 15I stay live with the key out)",
+     "effect": {
+      "element": "s15i",
+      "stuck": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "F10",
+   "kind": "fuse",
+   "name": "Fuse 10, 16A (power windows)",
+   "short": "Fuse 10",
+   "vnum": "10/10",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 10 counting from the top. Red ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     46.0
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: always hot",
+     "sch": [
+      480,
+      142.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.5 BN to the window relay",
+     "sch": [
+      550,
+      142.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 16,
+     "ohms": 0.006
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F10.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 16,
+   "sch": {
+    "x": 480,
+    "y": 127,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "F12",
+   "kind": "fuse",
+   "name": "Fuse 12, 8A (window relay, A/C relay, seat-belt warning, defroster switch)",
+   "short": "Fuse 12",
+   "vnum": "10/12",
+   "location": {
+    "text": "Fuse block behind the left kick panel cover, position 12 counting from the top. White ceramic fuse.",
+    "pos": [
+     172,
+     68,
+     42.8
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "in",
+     "fn": "Feed: ignition 15I",
+     "sch": [
+      480,
+      262.0
+     ]
+    },
+    {
+     "id": "out",
+     "name": "out",
+     "fn": "Out: 1.0 BL-Y",
+     "sch": [
+      550,
+      262.0
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "fuse",
+     "id": "elem",
+     "a": "in",
+     "b": "out",
+     "rating_a": 8,
+     "ohms": 0.01
+    }
+   ],
+   "faults": [
+    {
+     "id": "blown",
+     "label": "Fuse blown",
+     "effect": {
+      "element": "elem",
+      "open": true
+     }
+    },
+    {
+     "id": "clip",
+     "label": "Corroded fuse clip (green crust)",
+     "effect": {
+      "element": "elem",
+      "ohms_add": 1.5
+     },
+     "note": "Ceramic Bosch fuses corrode at the clips. Turn each fuse in its clip or clean with fine emery."
+    }
+   ],
+   "tests": [
+    {
+     "id": "both",
+     "title": "Both sides of the fuse",
+     "how": "Circuit switched on. Test lamp or meter from each metal end of the fuse to bare metal.",
+     "expect": "Battery voltage on both ends. Voltage on only one end = blown fuse or bad clip.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "F12.out",
+      "black": "BODY",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "B-390-1",
+    "INV"
+   ],
+   "rating_a": 8,
+   "sch": {
+    "x": 480,
+    "y": 247,
+    "w": 70,
+    "h": 30
+   }
+  },
+  {
+   "id": "WR126",
+   "kind": "relay",
+   "name": "Power window relay",
+   "short": "Window relay",
+   "vnum": "126",
+   "location": {
+    "text": "Behind the centre air louvers",
+    "pos": [
+     175,
+     0,
+     88
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "30",
+     "name": "30",
+     "fn": "Feed (1.5 BN) from fuse 10",
+     "sch": [
+      620,
+      142
+     ]
+    },
+    {
+     "id": "86",
+     "name": "86",
+     "fn": "Coil + (BL-Y) from fuse 12",
+     "sch": [
+      620,
+      172
+     ]
+    },
+    {
+     "id": "85",
+     "name": "85",
+     "fn": "Coil ground (SB)",
+     "sch": [
+      730,
+      142
+     ]
+    },
+    {
+     "id": "87",
+     "name": "87",
+     "fn": "Out (1.5 R) to the switches",
+     "sch": [
+      730,
+      172
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "coil",
+     "id": "coil",
+     "a": "86",
+     "b": "85",
+     "ohms": 80,
+     "pull_in_v": 7
+    },
+    {
+     "type": "contact",
+     "id": "cont",
+     "a": "30",
+     "b": "87",
+     "coil": "coil",
+     "ohms": 0.01,
+     "label": "30–87"
+    }
+   ],
+   "faults": [
+    {
+     "id": "dead",
+     "label": "Relay dead (no windows at all)",
+     "effect": {
+      "element": "coil",
+      "open": true
+     }
+    },
+    {
+     "id": "stuck",
+     "label": "Contacts welded (windows work with the key out)",
+     "effect": {
+      "element": "cont",
+      "stuck": true
+     }
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "H-12-37",
+    "B-390-3"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 620,
+    "y": 120,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "SWR",
+   "kind": "splice",
+   "name": "Window feed splice (R)",
+   "short": "Window feed splice (R)",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     210,
+     0,
+     40
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      790,
+      172
+     ]
+    }
+   ],
+   "sources": [
+    "REG"
+   ]
+  },
+  {
+   "id": "SG",
+   "kind": "splice",
+   "name": "Switch ground splice (SB)",
+   "short": "Switch ground splice (SB)",
+   "location": {
+    "text": "Inside the harness (taped splice, not visible without opening the loom).",
+    "pos": [
+     215,
+     10,
+     34
+    ],
+    "confidence": "estimate"
+   },
+   "pins": [
+    {
+     "id": "j",
+     "name": "j",
+     "fn": "Joint",
+     "sch": [
+      790,
+      860
+     ]
+    }
+   ],
+   "sources": [
+    "REG"
+   ]
+  },
+  {
+   "id": "WS_FL",
+   "kind": "switch",
+   "name": "Driver window switch",
+   "short": "Driver window switch",
+   "vnum": "184",
+   "location": {
+    "text": "Driver door armrest switch pod (driver controls all four; 1990 owner's manual)",
+    "pos": [
+     217,
+     70.4,
+     77.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "+",
+     "fn": "Feed (R) from the relay",
+     "sch": [
+      880,
+      82
+     ]
+    },
+    {
+     "id": "g",
+     "name": "−",
+     "fn": "Ground (SB)",
+     "sch": [
+      880,
+      112
+     ]
+    },
+    {
+     "id": "m1",
+     "name": "M1",
+     "fn": "Motor wire 1",
+     "sch": [
+      990,
+      82
+     ]
+    },
+    {
+     "id": "m2",
+     "name": "M2",
+     "fn": "Motor wire 2",
+     "sch": [
+      990,
+      112
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "u1",
+     "a": "in",
+     "b": "m1",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fl_up"
+      ]
+     },
+     "label": "Up"
+    },
+    {
+     "type": "switch",
+     "id": "u2",
+     "a": "m2",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fl_up"
+      ]
+     }
+    },
+    {
+     "type": "switch",
+     "id": "d1",
+     "a": "in",
+     "b": "m2",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fl_down"
+      ]
+     },
+     "label": "Down"
+    },
+    {
+     "type": "switch",
+     "id": "d2",
+     "a": "m1",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fl_down"
+      ]
+     }
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn",
+     "label": "Switch contacts burnt (window slow or dead one way)",
+     "effect": {
+      "element": "d1",
+      "ohms_add": 2.5
+     }
+    },
+    {
+     "id": "upworn",
+     "label": "Up contact burnt (window goes down but not up)",
+     "effect": {
+      "element": "u1",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rev",
+     "title": "Motor wires reverse",
+     "how": "Back-probe both motor wires while pressing the switch each way.",
+     "expect": "Battery voltage one way, then the polarity flips. Neither wire is a fixed ground.",
+     "sources": [
+      "H-12-37"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 880,
+    "y": 60,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "WM_FL",
+   "kind": "load",
+   "name": "Driver window motor",
+   "short": "Driver motor",
+   "vnum": "186",
+   "location": {
+    "text": "Inside the door",
+    "pos": [
+     170,
+     84,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "a",
+     "name": "R",
+     "fn": "Motor wire (R)",
+     "sch": [
+      1100,
+      82
+     ]
+    },
+    {
+     "id": "b",
+     "name": "SB",
+     "fn": "Motor wire (SB)",
+     "sch": [
+      1100,
+      112
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "a",
+     "b": "b",
+     "ohms": 2.0,
+     "min_run_v": 5
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Motor open (worn brushes or burnt winding)",
+     "effect": {
+      "element": "motor",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the motor",
+     "how": "Switch on. Back-probe the motor plug, red on the feed, black on the other terminal.",
+     "expect": "Battery voltage = motor fault if it does not run. No voltage = work back toward the switch and fuse.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "WM_FL.a",
+      "black": "WM_FL.b",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Wired R and SB, but the switch reverses them, so either can be + or −. Door wires break in the hinge boot.",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "icon": "motor",
+   "active": "motor",
+   "w": 120,
+   "size3": 8,
+   "sch": {
+    "x": 1100,
+    "y": 60,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "WS_FR",
+   "kind": "switch",
+   "name": "Passenger window switch",
+   "short": "Passenger window switch",
+   "vnum": "184/185",
+   "location": {
+    "text": "Driver door armrest switch pod (driver controls all four; 1990 owner's manual)",
+    "pos": [
+     220.5,
+     70.4,
+     77.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "+",
+     "fn": "Feed (R) from the relay",
+     "sch": [
+      880,
+      282
+     ]
+    },
+    {
+     "id": "g",
+     "name": "−",
+     "fn": "Ground (SB)",
+     "sch": [
+      880,
+      312
+     ]
+    },
+    {
+     "id": "m1",
+     "name": "M1",
+     "fn": "Motor wire 1",
+     "sch": [
+      990,
+      282
+     ]
+    },
+    {
+     "id": "m2",
+     "name": "M2",
+     "fn": "Motor wire 2",
+     "sch": [
+      990,
+      312
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "u1",
+     "a": "in",
+     "b": "m1",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fr_up"
+      ]
+     },
+     "label": "Up"
+    },
+    {
+     "type": "switch",
+     "id": "u2",
+     "a": "m2",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fr_up"
+      ]
+     }
+    },
+    {
+     "type": "switch",
+     "id": "d1",
+     "a": "in",
+     "b": "m2",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fr_down"
+      ]
+     },
+     "label": "Down"
+    },
+    {
+     "type": "switch",
+     "id": "d2",
+     "a": "m1",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "fr_down"
+      ]
+     }
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn",
+     "label": "Switch contacts burnt (window slow or dead one way)",
+     "effect": {
+      "element": "d1",
+      "ohms_add": 2.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rev",
+     "title": "Motor wires reverse",
+     "how": "Back-probe both motor wires while pressing the switch each way.",
+     "expect": "Battery voltage one way, then the polarity flips. Neither wire is a fixed ground.",
+     "sources": [
+      "H-12-37"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 880,
+    "y": 260,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "WM_FR",
+   "kind": "load",
+   "name": "Passenger window motor",
+   "short": "Passenger motor",
+   "vnum": "187",
+   "location": {
+    "text": "Inside the door",
+    "pos": [
+     170,
+     -84,
+     70
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "a",
+     "name": "R",
+     "fn": "Motor wire (R)",
+     "sch": [
+      1100,
+      282
+     ]
+    },
+    {
+     "id": "b",
+     "name": "SB",
+     "fn": "Motor wire (SB)",
+     "sch": [
+      1100,
+      312
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "a",
+     "b": "b",
+     "ohms": 2.0,
+     "min_run_v": 5
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Motor open (worn brushes or burnt winding)",
+     "effect": {
+      "element": "motor",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the motor",
+     "how": "Switch on. Back-probe the motor plug, red on the feed, black on the other terminal.",
+     "expect": "Battery voltage = motor fault if it does not run. No voltage = work back toward the switch and fuse.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "WM_FR.a",
+      "black": "WM_FR.b",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Wired R and SB, but the switch reverses them, so either can be + or −. Door wires break in the hinge boot.",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "icon": "motor",
+   "active": "motor",
+   "w": 120,
+   "size3": 8,
+   "sch": {
+    "x": 1100,
+    "y": 260,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "WS_RL",
+   "kind": "switch",
+   "name": "Rear left window switch",
+   "short": "Rear left window switch",
+   "vnum": "184/137",
+   "location": {
+    "text": "Driver door armrest switch pod (driver controls all four; 1990 owner's manual)",
+    "pos": [
+     224,
+     70.4,
+     77.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "+",
+     "fn": "Feed (R) from the relay",
+     "sch": [
+      880,
+      482
+     ]
+    },
+    {
+     "id": "g",
+     "name": "−",
+     "fn": "Ground (SB)",
+     "sch": [
+      880,
+      512
+     ]
+    },
+    {
+     "id": "m1",
+     "name": "M1",
+     "fn": "Motor wire 1",
+     "sch": [
+      990,
+      482
+     ]
+    },
+    {
+     "id": "m2",
+     "name": "M2",
+     "fn": "Motor wire 2",
+     "sch": [
+      990,
+      512
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "u1",
+     "a": "in",
+     "b": "m1",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rl_up"
+      ]
+     },
+     "label": "Up"
+    },
+    {
+     "type": "switch",
+     "id": "u2",
+     "a": "m2",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rl_up"
+      ]
+     }
+    },
+    {
+     "type": "switch",
+     "id": "d1",
+     "a": "in",
+     "b": "m2",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rl_down"
+      ]
+     },
+     "label": "Down"
+    },
+    {
+     "type": "switch",
+     "id": "d2",
+     "a": "m1",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rl_down"
+      ]
+     }
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn",
+     "label": "Switch contacts burnt (window slow or dead one way)",
+     "effect": {
+      "element": "d1",
+      "ohms_add": 2.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rev",
+     "title": "Motor wires reverse",
+     "how": "Back-probe both motor wires while pressing the switch each way.",
+     "expect": "Battery voltage one way, then the polarity flips. Neither wire is a fixed ground.",
+     "sources": [
+      "H-12-37"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 880,
+    "y": 460,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "WM_RL",
+   "kind": "load",
+   "name": "Rear left window motor",
+   "short": "Rear left motor",
+   "vnum": "138",
+   "location": {
+    "text": "Inside the door",
+    "pos": [
+     265,
+     84,
+     65
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "a",
+     "name": "R",
+     "fn": "Motor wire (R)",
+     "sch": [
+      1100,
+      482
+     ]
+    },
+    {
+     "id": "b",
+     "name": "SB",
+     "fn": "Motor wire (SB)",
+     "sch": [
+      1100,
+      512
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "a",
+     "b": "b",
+     "ohms": 2.0,
+     "min_run_v": 5
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Motor open (worn brushes or burnt winding)",
+     "effect": {
+      "element": "motor",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the motor",
+     "how": "Switch on. Back-probe the motor plug, red on the feed, black on the other terminal.",
+     "expect": "Battery voltage = motor fault if it does not run. No voltage = work back toward the switch and fuse.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "WM_RL.a",
+      "black": "WM_RL.b",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Wired R and SB, but the switch reverses them, so either can be + or −. Door wires break in the hinge boot.",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "icon": "motor",
+   "active": "motor",
+   "w": 120,
+   "size3": 8,
+   "sch": {
+    "x": 1100,
+    "y": 460,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "WS_RR",
+   "kind": "switch",
+   "name": "Rear right window switch",
+   "short": "Rear right window switch",
+   "vnum": "184/139",
+   "location": {
+    "text": "Driver door armrest switch pod (driver controls all four; 1990 owner's manual)",
+    "pos": [
+     227.5,
+     70.4,
+     77.2
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "in",
+     "name": "+",
+     "fn": "Feed (R) from the relay",
+     "sch": [
+      880,
+      682
+     ]
+    },
+    {
+     "id": "g",
+     "name": "−",
+     "fn": "Ground (SB)",
+     "sch": [
+      880,
+      712
+     ]
+    },
+    {
+     "id": "m1",
+     "name": "M1",
+     "fn": "Motor wire 1",
+     "sch": [
+      990,
+      682
+     ]
+    },
+    {
+     "id": "m2",
+     "name": "M2",
+     "fn": "Motor wire 2",
+     "sch": [
+      990,
+      712
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "switch",
+     "id": "u1",
+     "a": "in",
+     "b": "m1",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rr_up"
+      ]
+     },
+     "label": "Up"
+    },
+    {
+     "type": "switch",
+     "id": "u2",
+     "a": "m2",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rr_up"
+      ]
+     }
+    },
+    {
+     "type": "switch",
+     "id": "d1",
+     "a": "in",
+     "b": "m2",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rr_down"
+      ]
+     },
+     "label": "Down"
+    },
+    {
+     "type": "switch",
+     "id": "d2",
+     "a": "m1",
+     "b": "g",
+     "ohms": 0.05,
+     "when": {
+      "win": [
+       "rr_down"
+      ]
+     }
+    }
+   ],
+   "faults": [
+    {
+     "id": "worn",
+     "label": "Switch contacts burnt (window slow or dead one way)",
+     "effect": {
+      "element": "d1",
+      "ohms_add": 2.5
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "rev",
+     "title": "Motor wires reverse",
+     "how": "Back-probe both motor wires while pressing the switch each way.",
+     "expect": "Battery voltage one way, then the polarity flips. Neither wire is a fixed ground.",
+     "sources": [
+      "H-12-37"
+     ]
+    }
+   ],
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "w": 110,
+   "sch": {
+    "x": 880,
+    "y": 660,
+    "w": 110,
+    "h": 74
+   }
+  },
+  {
+   "id": "WM_RR",
+   "kind": "load",
+   "name": "Rear right window motor",
+   "short": "Rear right motor",
+   "vnum": "140",
+   "location": {
+    "text": "Inside the door",
+    "pos": [
+     265,
+     -84,
+     65
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "a",
+     "name": "R",
+     "fn": "Motor wire (R)",
+     "sch": [
+      1100,
+      682
+     ]
+    },
+    {
+     "id": "b",
+     "name": "SB",
+     "fn": "Motor wire (SB)",
+     "sch": [
+      1100,
+      712
+     ]
+    }
+   ],
+   "internal": [
+    {
+     "type": "load",
+     "id": "motor",
+     "a": "a",
+     "b": "b",
+     "ohms": 2.0,
+     "min_run_v": 5
+    }
+   ],
+   "faults": [
+    {
+     "id": "open",
+     "label": "Motor open (worn brushes or burnt winding)",
+     "effect": {
+      "element": "motor",
+      "open": true
+     }
+    }
+   ],
+   "tests": [
+    {
+     "id": "v",
+     "title": "Voltage at the motor",
+     "how": "Switch on. Back-probe the motor plug, red on the feed, black on the other terminal.",
+     "expect": "Battery voltage = motor fault if it does not run. No voltage = work back toward the switch and fuse.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "WM_RR.a",
+      "black": "WM_RR.b",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Wired R and SB, but the switch reverses them, so either can be + or −. Door wires break in the hinge boot.",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "icon": "motor",
+   "active": "motor",
+   "w": 120,
+   "size3": 8,
+   "sch": {
+    "x": 1100,
+    "y": 660,
+    "w": 120,
+    "h": 74
+   }
+  },
+  {
+   "id": "G_302",
+   "kind": "ground",
+   "name": "Ground G302, left side of the centre console",
+   "short": "Ground G302, left side of the centre console",
+   "location": {
+    "text": "Left side of the centre console",
+    "pos": [
+     215,
+     14,
+     34
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      900,
+      900
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_302.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "sources": [
+    "PDF",
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "G302 console"
+  },
+  {
+   "id": "G_CONS",
+   "kind": "ground",
+   "name": "Floor ground left of the gear lever",
+   "short": "Floor ground left of the gear lever",
+   "location": {
+    "text": "Passenger compartment floor, left of the gear lever, under the dash harness",
+    "pos": [
+     205,
+     12,
+     30
+    ],
+    "confidence": "documented"
+   },
+   "pins": [
+    {
+     "id": "lug",
+     "name": "lug",
+     "fn": "Ground ring terminal",
+     "sch": [
+      620,
+      400
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "vd",
+     "title": "Voltage drop to battery −",
+     "how": "Load on. Red probe on the ground terminal, black on the battery − post.",
+     "expect": "Under 0.1 V (CHARM). More = clean the ring terminal and the metal under it.",
+     "sources": [
+      "C-VDROP"
+     ],
+     "probe": {
+      "red": "G_CONS.lug",
+      "black": "BAT1.neg",
+      "state": null
+     }
+    }
+   ],
+   "notes": "Headlight relay, bulb-failure sensor, wiper relay, instruments, flasher, defroster, tailgate wiper switch, radio, window switches, horn, cigar lighter, speedometer all ground here.",
+   "sources": [
+    "B-390-4"
+   ],
+   "base": "BODY",
+   "tag": "Console floor"
+  }
+ ],
+ "wires": [
+  {
+   "id": "w_batneg",
+   "from": "BAT1.neg",
+   "to": "G_BATT.lug",
+   "color": "SB",
+   "size": 16,
+   "layer": "factory",
+   "sources": [
+    "B-390-4"
+   ],
+   "sch": [
+    [
+     155.0,
+     132
+    ],
+    [
+     155.0,
+     900
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     66
+    ],
+    [
+     55,
+     58.5,
+     66
+    ]
+   ]
+  },
+  {
+   "id": "w_bat_jb",
+   "from": "BAT1.pos",
+   "to": "JB2.in",
+   "color": "R",
+   "size": 6.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     170.0,
+     102
+    ],
+    [
+     170.0,
+     172
+    ]
+   ],
+   "route": [
+    [
+     55,
+     44,
+     82
+    ],
+    [
+     55,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     84
+    ],
+    [
+     70,
+     64,
+     84
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_ign",
+   "from": "JB2.out",
+   "to": "IGN3.30",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [
+    [
+     295.0,
+     172
+    ],
+    [
+     295.0,
+     262
+    ]
+   ],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     34,
+     76
+    ],
+    [
+     184,
+     34,
+     79
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_jb_f10",
+   "from": "JB2.out",
+   "to": "F10.in",
+   "color": "R",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "note": "Always-hot busbar in the fuse block.",
+   "sch": [
+    [
+     370.0,
+     172
+    ],
+    [
+     370.0,
+     142.0
+    ]
+   ],
+   "route": [
+    [
+     84,
+     64,
+     82
+    ],
+    [
+     84,
+     56,
+     82
+    ],
+    [
+     70,
+     56,
+     82
+    ],
+    [
+     110,
+     56,
+     84
+    ],
+    [
+     144,
+     48,
+     86
+    ],
+    [
+     150,
+     42,
+     84
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     68,
+     60
+    ],
+    [
+     172,
+     68,
+     60
+    ]
+   ],
+   "harness": [
+    [
+     "EL1",
+     "EL2"
+    ],
+    [
+     "EL2",
+     "EL3"
+    ],
+    [
+     "EL3",
+     "GL"
+    ],
+    [
+     "GL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ]
+   ]
+  },
+  {
+   "id": "w_15i_f12",
+   "from": "IGN3.15I",
+   "to": "F12.in",
+   "color": "BL-Y",
+   "size": 4.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-10"
+   ],
+   "sch": [],
+   "route": [
+    [
+     188,
+     37,
+     79
+    ],
+    [
+     188,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     172,
+     72,
+     32
+    ],
+    [
+     172,
+     68,
+     32
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "KL2"
+    ]
+   ]
+  },
+  {
+   "id": "w_f10",
+   "from": "F10.out",
+   "to": "WR126.30",
+   "color": "BN",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "sch": [],
+   "route": [
+    [
+     172,
+     70,
+     46.0
+    ],
+    [
+     168,
+     70,
+     46.0
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     184,
+     0,
+     88
+    ]
+   ],
+   "harness": [
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ]
+   ]
+  },
+  {
+   "id": "w_f12",
+   "from": "F12.out",
+   "to": "WR126.86",
+   "color": "BL-Y",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     585.0,
+     262.0
+    ],
+    [
+     585.0,
+     172
+    ]
+   ],
+   "route": [
+    [
+     168,
+     68,
+     42.8
+    ],
+    [
+     168,
+     72,
+     42.8
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     184,
+     0,
+     88
+    ]
+   ],
+   "harness": [
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ]
+   ]
+  },
+  {
+   "id": "w_wr_g",
+   "from": "WR126.85",
+   "to": "G_CONS.lug",
+   "color": "SB",
+   "size": 0.75,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     675.0,
+     142
+    ],
+    [
+     675.0,
+     400
+    ]
+   ],
+   "route": [
+    [
+     175,
+     0,
+     80
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     205,
+     8,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_87",
+   "from": "WR126.87",
+   "to": "SWR.j",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "sch": [],
+   "route": [
+    [
+     175,
+     0,
+     80
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     210,
+     8,
+     30
+    ],
+    [
+     210,
+     0,
+     30
+    ]
+   ],
+   "harness": [
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_sg",
+   "from": "SG.j",
+   "to": "G_302.lug",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "PDF"
+   ],
+   "confidence": "ground point estimated",
+   "sch": [
+    [
+     845.0,
+     860
+    ],
+    [
+     845.0,
+     900
+    ]
+   ],
+   "route": []
+  },
+  {
+   "id": "w_fl_in",
+   "from": "SWR.j",
+   "to": "WS_FL.in",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     845.0,
+     172
+    ],
+    [
+     845.0,
+     82
+    ]
+   ],
+   "route": [
+    [
+     204,
+     0,
+     40
+    ],
+    [
+     204,
+     8,
+     40
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     184,
+     37,
+     77.2
+    ],
+    [
+     217,
+     37,
+     77.2
+    ]
+   ],
+   "harness": [
+    [
+     "CON1",
+     "CS"
+    ],
+    [
+     "CS",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "DC"
+    ],
+    [
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "COL"
+    ]
+   ]
+  },
+  {
+   "id": "w_fl_g",
+   "from": "WS_FL.g",
+   "to": "SG.j",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     835.0,
+     112
+    ],
+    [
+     835.0,
+     860
+    ]
+   ],
+   "route": [
+    [
+     217,
+     70.4,
+     76
+    ],
+    [
+     184,
+     70.4,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     184,
+     0,
+     80
+    ],
+    [
+     186,
+     8,
+     48
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     204,
+     10,
+     30
+    ],
+    [
+     204,
+     10,
+     34
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DSH"
+    ],
+    [
+     "DSH",
+     "CS"
+    ],
+    [
+     "CS",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_fl_m1",
+   "from": "WS_FL.m1",
+   "to": "WM_FL.a",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     217,
+     70.4,
+     76
+    ],
+    [
+     184,
+     70.4,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     82,
+     70
+    ],
+    [
+     170,
+     82,
+     70
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "DFL"
+    ]
+   ]
+  },
+  {
+   "id": "w_fl_m2",
+   "from": "WS_FL.m2",
+   "to": "WM_FL.b",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     217,
+     70.4,
+     76
+    ],
+    [
+     184,
+     70.4,
+     76
+    ],
+    [
+     184,
+     37,
+     76
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     168,
+     82,
+     70
+    ],
+    [
+     170,
+     82,
+     70
+    ]
+   ],
+   "harness": [
+    [
+     "COL",
+     "DL"
+    ],
+    [
+     "DL",
+     "KL"
+    ],
+    [
+     "KL",
+     "DFL"
+    ]
+   ]
+  },
+  {
+   "id": "w_fr_in",
+   "from": "SWR.j",
+   "to": "WS_FR.in",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     845.0,
+     172
+    ],
+    [
+     845.0,
+     282
+    ]
+   ],
+   "route": [
+    [
+     204,
+     0,
+     40
+    ],
+    [
+     204,
+     8,
+     40
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     70.4,
+     60
+    ],
+    [
+     264,
+     70.4,
+     77.2
+    ]
+   ],
+   "harness": [
+    [
+     "CON1",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ]
+   ]
+  },
+  {
+   "id": "w_fr_g",
+   "from": "WS_FR.g",
+   "to": "SG.j",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     835.0,
+     312
+    ],
+    [
+     835.0,
+     860
+    ]
+   ],
+   "route": [
+    [
+     220.5,
+     82,
+     77.2
+    ],
+    [
+     220.5,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     204,
+     10,
+     30
+    ],
+    [
+     204,
+     10,
+     34
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_fr_m1",
+   "from": "WS_FR.m1",
+   "to": "WM_FR.a",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     220.5,
+     82,
+     77.2
+    ],
+    [
+     220.5,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -82,
+     70
+    ],
+    [
+     170,
+     -82,
+     70
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "KL2"
+    ],
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "DFR"
+    ]
+   ]
+  },
+  {
+   "id": "w_fr_m2",
+   "from": "WS_FR.m2",
+   "to": "WM_FR.b",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     220.5,
+     82,
+     77.2
+    ],
+    [
+     220.5,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -82,
+     70
+    ],
+    [
+     170,
+     -82,
+     70
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "KL2"
+    ],
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "DFR"
+    ]
+   ]
+  },
+  {
+   "id": "w_rl_in",
+   "from": "SWR.j",
+   "to": "WS_RL.in",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     845.0,
+     172
+    ],
+    [
+     845.0,
+     482
+    ]
+   ],
+   "route": [
+    [
+     204,
+     0,
+     40
+    ],
+    [
+     204,
+     8,
+     40
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     70.4,
+     60
+    ],
+    [
+     264,
+     70.4,
+     77.2
+    ]
+   ],
+   "harness": [
+    [
+     "CON1",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ]
+   ]
+  },
+  {
+   "id": "w_rl_g",
+   "from": "WS_RL.g",
+   "to": "SG.j",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     835.0,
+     512
+    ],
+    [
+     835.0,
+     860
+    ]
+   ],
+   "route": [
+    [
+     224,
+     82,
+     77.2
+    ],
+    [
+     224,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     204,
+     10,
+     30
+    ],
+    [
+     204,
+     10,
+     34
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_rl_m1",
+   "from": "WS_RL.m1",
+   "to": "WM_RL.a",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     224,
+     82,
+     77.2
+    ],
+    [
+     224,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     265,
+     82,
+     60
+    ],
+    [
+     265,
+     84,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "w_rl_m2",
+   "from": "WS_RL.m2",
+   "to": "WM_RL.b",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     224,
+     82,
+     77.2
+    ],
+    [
+     224,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     265,
+     82,
+     60
+    ],
+    [
+     265,
+     84,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "w_rr_in",
+   "from": "SWR.j",
+   "to": "WS_RR.in",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     845.0,
+     172
+    ],
+    [
+     845.0,
+     682
+    ]
+   ],
+   "route": [
+    [
+     204,
+     0,
+     40
+    ],
+    [
+     204,
+     8,
+     40
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     70.4,
+     60
+    ],
+    [
+     264,
+     70.4,
+     77.2
+    ]
+   ],
+   "harness": [
+    [
+     "CON1",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "DRL"
+    ]
+   ]
+  },
+  {
+   "id": "w_rr_g",
+   "from": "WS_RR.g",
+   "to": "SG.j",
+   "color": "SB",
+   "size": 1.0,
+   "layer": "factory",
+   "sources": [
+    "B-390-52"
+   ],
+   "sch": [
+    [
+     835.0,
+     712
+    ],
+    [
+     835.0,
+     860
+    ]
+   ],
+   "route": [
+    [
+     227.5,
+     82,
+     77.2
+    ],
+    [
+     227.5,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     204,
+     8,
+     30
+    ],
+    [
+     204,
+     10,
+     30
+    ],
+    [
+     204,
+     10,
+     34
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "CON1"
+    ]
+   ]
+  },
+  {
+   "id": "w_rr_m1",
+   "from": "WS_RR.m1",
+   "to": "WM_RR.a",
+   "color": "R",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     227.5,
+     82,
+     77.2
+    ],
+    [
+     227.5,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     184,
+     -74,
+     27
+    ],
+    [
+     264,
+     -76,
+     30
+    ],
+    [
+     264,
+     -82,
+     60
+    ],
+    [
+     265,
+     -82,
+     60
+    ],
+    [
+     265,
+     -84,
+     60
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "KL2"
+    ],
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ]
+   ]
+  },
+  {
+   "id": "w_rr_m2",
+   "from": "WS_RR.m2",
+   "to": "WM_RR.b",
+   "color": "SB",
+   "size": 1.5,
+   "layer": "factory",
+   "sources": [
+    "B-390-52",
+    "H-12-37"
+   ],
+   "confidence": "door wire colours simplified",
+   "sch": [],
+   "route": [
+    [
+     227.5,
+     82,
+     77.2
+    ],
+    [
+     227.5,
+     82,
+     60
+    ],
+    [
+     264,
+     82,
+     60
+    ],
+    [
+     264,
+     76,
+     30
+    ],
+    [
+     184,
+     74,
+     27
+    ],
+    [
+     168,
+     72,
+     32
+    ],
+    [
+     168,
+     70,
+     60
+    ],
+    [
+     164,
+     42,
+     80
+    ],
+    [
+     164,
+     0,
+     82
+    ],
+    [
+     164,
+     -42,
+     80
+    ],
+    [
+     168,
+     -68,
+     60
+    ],
+    [
+     168,
+     -70,
+     32
+    ],
+    [
+     184,
+     -74,
+     27
+    ],
+    [
+     264,
+     -76,
+     30
+    ],
+    [
+     264,
+     -82,
+     60
+    ],
+    [
+     265,
+     -82,
+     60
+    ],
+    [
+     265,
+     -84,
+     60
+    ]
+   ],
+   "harness": [
+    [
+     "DRL",
+     "SBL"
+    ],
+    [
+     "SBL",
+     "SL1"
+    ],
+    [
+     "SL1",
+     "KL2"
+    ],
+    [
+     "KL2",
+     "KL"
+    ],
+    [
+     "KL",
+     "DL"
+    ],
+    [
+     "DL",
+     "DC"
+    ],
+    [
+     "DC",
+     "DR"
+    ],
+    [
+     "DR",
+     "KR"
+    ],
+    [
+     "KR",
+     "KR2"
+    ],
+    [
+     "KR2",
+     "SR1"
+    ],
+    [
+     "SR1",
+     "SBR"
+    ],
+    [
+     "SBR",
+     "DRR"
+    ]
+   ]
+  }
+ ],
+ "traces": [
+  {
+   "id": "t_fl",
+   "label": "Driver window down: fuse 10 → relay → switch → motor → switch → ground",
+   "for": [
+    "WM_FL",
+    "WS_FL",
+    "WR126"
+   ],
+   "steps": [
+    "BAT1",
+    "w_bat_jb",
+    "JB2",
+    "w_jb_f10",
+    "F10",
+    "w_f10",
+    "WR126",
+    "w_87",
+    "SWR",
+    "w_fl_in",
+    "WS_FL",
+    "w_fl_m2",
+    "WM_FL",
+    "w_fl_m1",
+    "w_fl_g",
+    "SG",
+    "w_sg",
+    "G_302",
+    "BODY",
+    "G_BATT"
+   ]
+  },
+  {
+   "id": "t_ctrl",
+   "label": "Relay coil: key on → fuse 12 → coil → ground",
+   "for": [
+    "WR126"
+   ],
+   "steps": [
+    "JB2",
+    "w_jb_ign",
+    "IGN3",
+    "w_15i_f12",
+    "F12",
+    "w_f12",
+    "WR126",
+    "w_wr_g",
+    "G_CONS"
+   ]
+  }
+ ],
+ "watch": [
+  "WM_FL",
+  "WM_FR",
+  "WM_RL",
+  "WM_RR",
+  "WR126",
+  "F10"
+ ],
+ "mystery_pool": [
+  "F10.blown",
+  "WR126.dead",
+  "WS_FL.worn",
+  "WM_FL.open",
+  "w_fl_m1.open",
+  "w_sg.open",
+  "G_302.corroded",
+  "w_87.open"
+ ],
+ "labels3d": [
+  "WR126",
+  "WS_FL",
+  "WM_FL",
+  "WM_FR",
+  "WM_RL",
+  "WM_RR",
+  "F10",
+  "G_302"
+ ],
+ "scenarios": [
+  {
+   "id": "wn_relay",
+   "circuit": "windows",
+   "title": "No windows at all",
+   "complaint": "None of the four windows work from any switch.",
+   "faults": [
+    "WR126.dead"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "WM_RR",
+     "expect": false,
+     "ctl": {
+      "win": "rr_up"
+     }
+    }
+   ],
+   "cause": "The power window relay has failed.",
+   "checks": [
+    "Voltage out of the relay (87) with the key on."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 electric windows",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/240-electric-windows-91054/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "win": "fl_down"
+   }
+  },
+  {
+   "id": "wn_hinge",
+   "circuit": "windows",
+   "title": "Driver window dead both ways",
+   "complaint": "The driver window doesn't move up or down. The others are fine.",
+   "faults": [
+    "w_fl_m1.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": false
+    },
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": false,
+     "ctl": {
+      "win": "fl_up"
+     }
+    }
+   ],
+   "cause": "A wire broken in the rubber boot between the door and the A-pillar. The wires flex every time the door opens.",
+   "checks": [
+    "Open the boot and flex the wires while watching a test lamp at the motor.",
+    "Splice with flexible wire."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: '92 240 wagon, fixing a dead power window",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/92-240-wagon-fixing-dead-power-window-3394/"
+    },
+    {
+     "title": "VolvoForums: 240 electric windows",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/240-electric-windows-91054/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "win": "fl_down"
+   }
+  },
+  {
+   "id": "wn_sw",
+   "circuit": "windows",
+   "title": "Driver window slow going down",
+   "complaint": "The driver window goes up normally but crawls going down.",
+   "faults": [
+    "WS_FL.worn"
+   ],
+   "observe": [
+    {
+     "kind": "v",
+     "what": [
+      "WM_FL.b",
+      "WM_FL.a"
+     ],
+     "expect": "lower"
+    }
+   ],
+   "cause": "Burnt contacts in the window switch.",
+   "checks": [
+    "Voltage at the motor while pressing the switch each way."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 electric windows",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/240-electric-windows-91054/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "win": "fl_down"
+   }
+  },
+  {
+   "id": "wn_up",
+   "circuit": "windows",
+   "title": "Driver window goes down but not up",
+   "complaint": "The window went down at the drive-through and won't come back up.",
+   "faults": [
+    "WS_FL.upworn"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": false
+    }
+   ],
+   "cause": "The up contact in the window switch has burnt out.",
+   "checks": [
+    "Voltage at the motor wires with the switch pressed up."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 electric windows",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/240-electric-windows-91054/"
+    },
+    {
+     "title": "VolvoForums: '92 240 wagon, fixing a dead power window",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/92-240-wagon-fixing-dead-power-window-3394/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "win": "fl_up"
+   }
+  },
+  {
+   "id": "wn_motor",
+   "circuit": "windows",
+   "title": "Driver window dead, 12 V at the motor",
+   "complaint": "The switch sends 12 V both ways to the motor but nothing moves.",
+   "faults": [
+    "WM_FL.open"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": false
+    }
+   ],
+   "cause": "The window motor is dead.",
+   "checks": [
+    "Voltage at the motor plug both ways: present = motor."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: '92 240 wagon, fixing a dead power window",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/92-240-wagon-fixing-dead-power-window-3394/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "win": "fl_down"
+   }
+  },
+  {
+   "id": "wn_stuck",
+   "circuit": "windows",
+   "title": "Windows work with the key out",
+   "complaint": "The windows work with the key out, and the battery is low in the morning.",
+   "faults": [
+    "WR126.stuck"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": true
+    }
+   ],
+   "cause": "The window relay contacts have welded shut.",
+   "checks": [
+    "Pull the relay: windows stop = relay."
+   ],
+   "sources": [
+    {
+     "title": "Volvo Owners Club FAQ: electrical circuits and relays",
+     "url": "https://volvoclub.org.uk/faq/ElectricalCircuitsRelays.html"
+    },
+    {
+     "title": "VolvoForums: basic battery drain troubleshooting",
+     "url": "https://volvoforums.com/forum/volvo-850-16/basic-battery-drain-troubleshooting-101-a-42655/"
+    }
+   ],
+   "state": "off",
+   "ctl": {
+    "win": "fl_down"
+   }
+  },
+  {
+   "id": "wn_gnd",
+   "circuit": "windows",
+   "title": "All windows dead after console work",
+   "complaint": "No windows work since the console was apart.",
+   "faults": [
+    "G_302.loose"
+   ],
+   "observe": [
+    {
+     "kind": "run",
+     "what": "WM_FL",
+     "expect": false
+    }
+   ],
+   "cause": "The switch panel ground is loose.",
+   "checks": [
+    "Voltage drop on the switch ground."
+   ],
+   "sources": [
+    {
+     "title": "VolvoForums: 240 electric windows",
+     "url": "https://volvoforums.com/forum/volvo-240-740-940-12/240-electric-windows-91054/"
+    }
+   ],
+   "state": "on",
+   "ctl": {
+    "win": "fl_down"
+   }
+  }
+ ]
+}
